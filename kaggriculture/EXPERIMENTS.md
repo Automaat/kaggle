@@ -1482,3 +1482,93 @@ Both were added and swept against 1.6.0. On a single seed all three arms beat th
 The survivor, charging fertilizer, confirms at **-$395 +/- $2,013**. Dropped.
 
 This is the fourth valuation refinement in three rounds to land inside the noise, after our own standing supply in round 15 and the horizon, discount and certainty-equivalent terms in round 19. The planner's marginal pricing — walking the quote down the glut curve for every tile it allocates in the same pass — appears to dominate whatever these terms add. The remaining lever on crop choice is not a better price for a tile; it is what happens to the harvest afterwards.
+
+# Round 21: logistics ideas re-gated against 1.6.0
+
+This round started from 1.5.0 in an isolated worktree. While the first screens
+ran, 1.6.0 shipped under `agents_1.0.x/v1_6_0_motion.py`. It already includes
+underfoot work, balanced-axis walking and the cash-budget planner. Every
+decision below therefore comes from a fresh rebase and tests against the frozen
+1.6.0 champion. The earlier 1.5.0 numbers are retained only as evidence of the
+interaction.
+
+## Separate mechanisms against 1.6.0
+
+Each mechanism used 60 paired, seat-swapped seeds. None passed the gate.
+
+| Mechanism | Seeds | Points | Seat-pair difference | Result |
+| :--- | :--- | ---: | ---: | :--- |
+| Cargo-aware feeders | 600000..600059 | 38% | -$1,269 +/- $1,575 | dropped |
+| Finish animal work underfoot | 600100..600159 | 50% | $0 +/- $0 | exact no-op |
+| Dynamic cow/sheep mix | 600200..600259 | 41% | -$826 +/- $1,747 | dropped |
+| Full daily route queue | 600300..600359 | 18% | -$4,965 +/- $1,254 | rejected |
+| Reserved animal-service units | 600400..600459 | 22% | -$4,739 +/- $1,495 | rejected |
+
+Cargo-aware feeders choose only enough units to carry four wheat each. The
+animal-series rule promotes all remaining work on the animal under a unit's
+feet. The dynamic herd preserves committed animals and prices each remaining
+cow or sheep slot on marginal lifetime revenue. The full-route rule gives each
+unit a stable nearest-neighbour queue for the day. The service rule reserves
+enough units for four daily actions per animal.
+
+The exact no-op is informative. 1.6.0 already promotes every non-emergency job
+under a unit's feet. A narrower version for animal tiles cannot change an
+action. The two structural schedulers lose for the same reason earlier hard
+zones lost: they protect animal work by taking away the flexibility that keeps
+plants alive.
+
+## Combination screen against 1.6.0
+
+Seven interactions and the default entered sequential halving, with 40 paired
+seeds per round.
+
+| Round-one arm, seeds 601000..601039 | Points | Difference |
+| :--- | ---: | ---: |
+| Cargo feeders + dynamic herd | 51% | +$136 +/- $2,060 |
+| 1.6.0 default | 50% | $0 +/- $0 |
+| Dynamic herd + service units | 31% | -$3,557 +/- $2,082 |
+| Cargo feeders + service units | 30% | -$5,188 +/- $2,537 |
+| Full route + service units | 28% | -$5,469 +/- $2,277 |
+| Sixteen animals + cargo feeders | 19% | -$5,575 +/- $1,692 |
+| Sixteen animals | 18% | -$6,921 +/- $2,444 |
+| Cargo feeders + full route | 5% | -$17,475 +/- $2,670 |
+
+Cargo feeders plus the dynamic herd survived three noisy blocks: +$136 +/-
+$2,060, +$4 +/- $2,170 and +$1,279 +/- $1,889. Confirmation on seeds
+601120..601219 ended at **+$1,209 +/- $1,383**, 58% points against 50% for the
+default. The interval includes zero, so the arm is dropped.
+
+The sixteen-animal result is the sharpest reversal. Against 1.5.0, cargo-aware
+feeders turned the large herd from -$6,557 +/- $1,934 into a confirmed +$2,232
++/- $1,335. Against 1.6.0 the same combination loses $5,575 +/- $1,692. A
+mechanism that fixed the old delivery limit does not compose with the new
+motion and budget planner.
+
+## Superseded 1.5.0 screen
+
+These 60-seed screens used the old champion and do not select the current
+agent. They explain why every candidate was re-run after the baseline changed.
+
+| Mechanism | Points | Difference |
+| :--- | ---: | ---: |
+| Cargo-aware feeders | 72% | +$4,018 +/- $1,653 |
+| Finish animal work underfoot | 78% | +$4,807 +/- $1,518 |
+| Dynamic cow/sheep mix | 15% | -$9,452 +/- $2,183 |
+| Full daily route queue | 11% | -$7,228 +/- $1,508 |
+| Reserved animal-service units | 31% | -$3,053 +/- $1,493 |
+| General work underfoot | 65% | +$2,560 +/- $1,337 |
+| Balanced-axis walking | 76% | +$3,927 +/- $1,296 |
+
+All six pairs of the four positive arms were screened. Animal-series plus
+balanced-axis walking led the first block at +$5,562 +/- $1,765. Cargo feeders
+plus underfoot work led the second at +$4,653 +/- $1,331 and confirmed twice:
++$4,872 +/- $1,012 and +$4,949 +/- $1,052. Adding animal-series to that pair
+was byte-identical. Adding balanced-axis walking reduced it to +$2,331 +/-
+$2,315. The whole four-arm mixture scored the same reduced result.
+
+## Status
+
+No agent change. All five new flags and their support code were removed. The
+frozen 1.6.0 agent remains the champion. The useful result is negative: its
+underfoot and motion changes already absorb the local animal-series gain, and
+the remaining delivery, route and herd mechanisms do not improve it.
