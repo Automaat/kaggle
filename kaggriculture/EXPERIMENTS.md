@@ -2108,3 +2108,69 @@ The second quadrant does not fail on acreage, on weeds, on the crop mix or on hi
 Every knob in this round trades one for the other. What would actually reconcile them is fewer watering-days per unit of yield — which is the crop mix, and every mix experiment in this log has lost — or more usable turns, and movement is already down to 56% with walks averaging 1.87 tiles.
 
 All knobs from this round were removed; `main.py` reproduces 1.12.0 byte for byte.
+
+# Round 32: grow the herd around the board centre
+
+The baseline is frozen 1.13.0. Strong ladder farms appear to move their herd toward the centre as land opens. The rules do not permit literal relocation: an occupied structure cannot be dug, and no action picks up or sells a placed animal. The visible migration must come from where later animals are placed.
+
+The current `NEAR_SHED_HERD` geometry considers only the original northwest quadrant. It excludes central tiles in newly unlocked quadrants even when they are one step from the shed.
+
+The following hypotheses were registered before implementation:
+
+1. Place only future animals on the nearest available tiles across every unlocked quadrant, while preserving every occupied animal and structure.
+2. Keep the final four or six herd slots unbuilt until the first land purchase, then place those animals on the expanded central ring.
+3. Dig only empty outer structures after central land becomes available, then rebuild their missing slots near the centre.
+
+Each mechanism will run alone against frozen 1.13.0 on seat-swapped seeds. Deliberately starving occupied animals is excluded because it destroys the animal, its care bank, its production time, and its purchase cost.
+
+Baseline geometry over 32 episodes:
+
+- all 357 final animals remained in the northwest quadrant
+- the first land purchase occurred on mean day 9.875
+- animals placed before land purchase had mean central distance 1.821
+- animals placed after land purchase had mean central distance 3.286
+
+Initial screen against frozen 1.13.0 used 40 paired seeds `742100..742139` and 80 games per arm:
+
+| Arm | Mean paired delta | Points | Result |
+|---|---:|---:|---|
+| Future animals use unlocked central tiles | +$77 +/- $814 | 49% | neutral |
+| Keep four slots for expanded land | -$10,809 +/- $2,010 | 10% | reject |
+| Keep six slots for expanded land | -$9,215 +/- $1,566 | 0% | reject |
+| Central future animals plus empty-structure rebuild | +$193 +/- $967 | 52% | neutral |
+
+Delaying herd purchases loses early milk, wool, and care accumulation. Central placement and empty-structure rebuild remain unproven and require a larger fresh-seed comparison before selection.
+
+The larger fresh-seed confirmation used 100 paired seeds `742200..742299`:
+
+| Arm | Mean paired delta | Points | Result |
+|---|---:|---:|---|
+| Future animals use unlocked central tiles | +$232 +/- $721 | 52% | neutral |
+| Central future animals plus empty-structure rebuild | +$100 +/- $614 | 46% | neutral |
+
+A separate 32-episode geometry sample showed that the first central implementation reduced mean central distance from 2.249 to 1.857 and left 23 final animals in the northeast quadrant. Final herd count fell from 362 to 301, so type-specific accounting was tested before interpreting the number.
+
+The next arm was registered before implementation: compute the remaining cow and sheep slots independently from occupied and empty matching structures, then assign those exact deficits to central empty tiles. It must retain baseline herd count before it can qualify for a score comparison.
+
+That correction still finished with only 305 animals. A traced low-count seed bought and placed all five sheep. They left later because the existing economic deadline stops feeding an animal with no remaining production before season end. Final herd count therefore does not measure placement completion.
+
+A third arm was considered before implementation: freeze the type-specific central destinations for the whole day. The trace refuted its mechanism, so it was not implemented. The correct follow-up measures every placement event, animal output, and movement instead of only the final board.
+
+The event trace found the real transient loss. Frozen 1.13.0 places the final six animals over days 9 to 11. Central placement puts all six down on day 9. The feed reserve still sees the old six-animal herd, then has no wheat or spare cash on day 10. Two animals leave on day 12 and replacements are bought.
+
+General three-, four-, and six-day feed buffers were already rejected in rounds 2, 17, and 20 because they occupy shed capacity all season. The new standalone arm is narrower: reserve two days of wheat only for animals currently held or affordable in the current market order, and include that reserve in the animal affordability check. It will be tested without central placement first. Only a positive standalone result can be combined with the central arm.
+
+The two-day incoming-animal reserve lost **-$3,141 +/- $1,203** with 16% points on 40 paired seeds `742600..742639`. It delays productive livestock too much. A final narrower arm was registered before implementation: reserve one day of feed per incoming animal, matching the observed 2-to-6-unit transient shortage, and test it without central placement.
+
+The one-day incoming-animal reserve also lost **-$2,209 +/- $1,087** with 34% points on 40 paired seeds `742700..742739`. It is rejected and was not combined with central placement.
+
+The corrected event diagnostic over 32 episodes found:
+
+| Agent | Placements | Northeast placements | Mean central distance | Mean post-land distance |
+|---|---:|---:|---:|---:|
+| Frozen 1.13.0 | 384 | 0 | 2.333 | 3.295 |
+| Central future placement | 403 | 91 | 1.849 | 1.780 |
+
+The central geometry works, but it accelerates the final herd expansion into one cash-constrained day. The resulting feed shock causes early departures and replacement purchases. Delaying slots, rebuilding structures, and reserving incoming feed all lose or remain neutral. Literal relocation remains unavailable in the rules because occupied animal structures cannot be dug and placed animals cannot be picked up or sold.
+
+No Round 32 arm qualifies for release. Frozen 1.13.0 remains the champion.
