@@ -103,6 +103,9 @@ UNDERFOOT = _enabled("KAGG_UNDERFOOT", True)
 BUDGET_PLAN = _enabled("KAGG_BUDGET_PLAN", True)
 DIAGONAL_STEP = _enabled("KAGG_DIAGONAL_STEP", True)
 HIRE_LAST_DAY = _enabled("KAGG_HIRE_LAST_DAY", True)
+FINAL_EARLY_RETURN = _enabled("KAGG_FINAL_EARLY_RETURN", True)
+PROTECT_UNDERFOOT = _enabled("KAGG_PROTECT_UNDERFOOT", True)
+FEED_DEADLINE = _enabled("KAGG_FEED_DEADLINE", True)
 ROUTE_CLUSTERS = _enabled("KAGG_ROUTE_CLUSTERS", True)
 ZONE_PENALTY = int(os.environ.get("KAGG_ZONE_PENALTY", "1"))
 
@@ -871,6 +874,12 @@ def _fertilize_pays(tile, crop, age, day):
     return any(age < p <= age + FERTILIZE_DAYS for p in PRODUCTION_AGES[crop])
 
 
+def _animal_production_days(tile):
+    data = ANIMALS[tile["animal"]]
+    first = tile["placed_day"] + data["first_yield_day"]
+    return range(first, LAST_DAY + 1, data["interval"])
+
+
 def _animal_tasks(tile, day):
     """Every job this animal still wants today, not just the most urgent one.
 
@@ -879,8 +888,12 @@ def _animal_tasks(tile, day):
     CARE and COLLECT_FERTILIZER — the two that pay best — were rarely reached.
     """
     jobs = []
+    feed_pays = not FEED_DEADLINE or any(
+        production >= day + 1 for production in _animal_production_days(tile)
+    )
     if not tile["fed_today"]:
-        jobs.append(("FEED!" if tile.get("consecutive_unfed", 0) >= 1 else "FEED", None))
+        if feed_pays:
+            jobs.append(("FEED!" if tile.get("consecutive_unfed", 0) >= 1 else "FEED", None))
     else:
         # Care only banks on a day the animal was actually fed.
         if not tile["cared_today"] and day < LAST_DAY:
@@ -1024,6 +1037,18 @@ def _can_do(task, item, carried):
     return True
 
 
+def _protected_underfoot_tasks(tasks, units, inventories):
+    protected = {}
+    for unit_index in range(1, len(units)):
+        position = tuple(units[unit_index])
+        carried = inventories[unit_index] if unit_index < len(inventories) else {}
+        for task_index, (priority, x, y, (task, item)) in enumerate(tasks):
+            if priority > 0 and position == (x, y) and task_index not in protected and _can_do(task, item, carried):
+                protected[task_index] = unit_index
+                break
+    return protected
+
+
 def _pickup_op(pos, carried, shed, hungry, unplaced, n_units, board_size, needs_fertilizer):
     """Load up before leaving the shed: feed and livestock only move in hand."""
     if not _is_shed_adjacent(pos, board_size):
@@ -1165,7 +1190,8 @@ def agent(obs):
         """
         shed_tile = _shed_tile(board_size)
         walk = abs(pos[0] - shed_tile[0]) + abs(pos[1] - shed_tile[1])
-        return day >= LAST_DAY and hour >= LAST_HOUR - walk - 1
+        lead = 2 if FINAL_EARLY_RETURN else 1
+        return day >= LAST_DAY and hour >= LAST_HOUR - walk - lead
 
     wanted_animals = _herd_deficit(tiles)
     stock = dict(shed)
@@ -1200,6 +1226,7 @@ def agent(obs):
     targets = _route_targets(player, obs.get("step", day * 24 + hour))
     zones = (_cluster_plan(player, day, obs.get("step", day * 24 + hour), tiles, len(units), board_size)
              if ROUTE_CLUSTERS else {})
+    protected = _protected_underfoot_tasks(tasks, units, inventories) if PROTECT_UNDERFOOT else {}
     for idx, pos in enumerate(units):
         carried = dict(inventories[idx]) if idx < len(inventories) else {}
         if _must_leave(pos):
@@ -1227,6 +1254,8 @@ def agent(obs):
         best = None
         for i, (prio, x, y, (task, item)) in enumerate(tasks):
             if i in taken or not _can_do(task, item, carried):
+                continue
+            if protected.get(i, idx) != idx:
                 continue
             dist = abs(pos[0] - x) + abs(pos[1] - y)
             zone = zones.get((x, y)) if zones else None

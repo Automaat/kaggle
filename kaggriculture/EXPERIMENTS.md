@@ -1501,7 +1501,7 @@ day 29 hour  0   29 units standing      hour 22   29
 
 Days 27 and 28 are cleared. Day 29 does not move at all, because one unit cannot reach twenty-nine units of yield spread over fifty tiles. Twelve of those were strawberry at about $200 and eight were milk and wool.
 
-Hiring on the last day as on any other costs $376 for twelve hands and takes the standing yield from twenty-nine units to five. It confirms at **+$1,356 +/- $166**, 97% of match points against 93%, and holds at +$1,142 +/- $117 against 1.6.0 over 200 held-out paired seeds — the tightest interval in the log. On the pool it is positive against all thirteen opponents.
+Hiring on the last day as on any other costs $143 for ten hands and takes the standing yield from twenty-nine units to five. It confirms at **+$1,356 +/- $166**, 97% of match points against 93%, and holds at +$1,142 +/- $117 against 1.6.0 over 200 held-out paired seeds — the tightest interval in the log. On the pool it is positive against all thirteen opponents.
 
 Frozen as `agents_1.0.x/v1_7_0_lastday.py`, 1.7.0.
 
@@ -1615,3 +1615,68 @@ Buying animals before seed on the opening turns took three attempts to even take
 The description of the target is now firm and comes from the real top of the ladder rather than from our own rating neighbourhood: 75 tiles, wheat as the volume crop, melon marginal, animals on day zero, fertilizer as the opening income.
 
 The gap is not knowledge of the target. Their configuration scores half our match points when we adopt it, which means the constraint is still whatever makes our 75-tile farm earn less than our 50-tile farm — measured in round 15, unexplained since. Everything in this round was an attempt to buy that ceiling with a better opening, and the ceiling did not move.
+# Round 25: finish work before the simulation stops
+
+The 1.7.0 last-day hire removed most standing yield, but it did not realize all of the value. On seed 42 the final shed still held eight strawberry and four fertilizer. Their sell order was emitted on the state after the last processed turn. Across seeds 0 through 4, the final shed held 9.4 units worth about $918 at the final quoted prices. The final-day trace also spent turns on feeding, watering, digging and passing while saleable goods were still outside the shed.
+
+Fourteen changes were first measured independently against frozen 1.7.0 on sixty fresh paired seeds each:
+
+| Independent change | Seat-pair result | Points | Decision after screen |
+| :--- | ---: | ---: | :--- |
+| Protect an executable underfoot task for a later unit | +$5,296 +/- $1,515 | 82% | confirm |
+| Stable daily work zones | +$1,629 +/- $1,409 | 56% | confirm |
+| Fifteen animals | +$3,019 +/- $1,704 | 63% | confirm |
+| Feed only production that can still finish | +$1,292 +/- $290 | 78% | confirm |
+| Return to the shed one turn earlier on day 29 | +$1,110 +/- $202 | 83% | confirm |
+| Prune final-day work with no terminal value | +$476 +/- $289 | 64% | confirm |
+| Care only production that can still finish | +$436 +/- $354 | 62% | confirm |
+| Reject final tasks that cannot fit before the deadline | +$202 +/- $107 | 64% | confirm |
+| Count owned seeds as sunk choices in the crop planner | +$126 +/- $1,350 | 49% | drop |
+| Choose the nearest shed dynamically | -$12 +/- $153 | 44% | drop |
+| Double animal weight when assigning work zones | -$1,581 +/- $1,483 | 38% | drop |
+| Ignore zone penalties for raw underfoot work | -$2,677 +/- $1,718 | 38% | drop |
+| Four real feeder units | -$2,924 +/- $1,482 | 30% | drop standalone |
+| Freeze empty-tile crop intent for a day | -$3,323 +/- $1,627 | 35% | drop |
+
+The positive screens were then repeated on one hundred new paired seeds each:
+
+| Change | Fresh confirmation | Points | Decision |
+| :--- | ---: | ---: | :--- |
+| Protect underfoot work | +$7,495 +/- $998 | 92% | keep |
+| Stable daily work zones | +$1,488 +/- $1,179 | 64% | keep |
+| Feed production deadline | +$1,555 +/- $228 | 83% | keep |
+| Earlier final return | +$1,094 +/- $163 | 80% | keep |
+| Care production deadline | +$432 +/- $229 | 57% | keep |
+| Final task deadline | +$249 +/- $95 | 58% | keep |
+| Final task pruning | +$227 +/- $167 | 60% | keep |
+| Fifteen animals | +$483 +/- $1,319 | 50% | drop standalone |
+
+The underfoot result is the main finding. A unit that stands on useful work currently consumes that task even when its zone score sends it elsewhere. Reserving one executable task for a later unit removes this coordination loss and reproduces strongly on a fresh block. The terminal and production-deadline changes are smaller, but their intervals stay above zero. The larger herd does not reproduce against 1.7.0, so the round 20 result is not sufficient to change the default.
+
+## Mixing the confirmed changes
+
+Eight combinations and the default entered sequential halving. The first forty-seed round ranked the full seven-change package first at +$8,867, the underfoot/return/feed package second at +$8,454, underfoot/feed third at +$7,626 and underfoot/return fourth at +$7,022. Those four advanced. On the next block the full package scored +$8,790 and the three-change package +$8,532. On the third block they scored +$8,648 and +$8,403. The full package then confirmed against 1.7.0 at **+$8,351 +/- $1,013 and 94% points** on one hundred new seeds.
+
+The rank did not prove that all seven changes were useful. A direct one-hundred-seed ablation of the full package against the three-change package gave **+$88 +/- $872**. The four extra mechanisms were therefore removed as a group.
+
+Each plausible addition was also screened directly against the three-change package on the same forty new seeds:
+
+| Addition to underfoot, return and feed deadline | Result |
+| :--- | ---: |
+| Stable work zones | +$2,334 +/- $1,582 |
+| Fifteen animals | +$286 +/- $1,624 |
+| Care deadline | +$144 +/- $171 |
+| Final task deadline | +$18 +/- $13 |
+| Final task pruning | -$69 +/- $101 |
+| Fifteen animals and three feeder units | -$3,155 +/- $1,846 |
+| Fifteen animals and four feeder units | -$3,709 +/- $2,231 |
+
+Only stable zones cleared the screen. It failed on the fresh one-hundred-seed confirmation at **-$418 +/- $1,086** and was removed. The feeder interaction is decisively negative, not a hidden route to the larger herd.
+
+The cleaned three-change agent then beat frozen 1.7.0 on two hundred untouched paired seeds at **+$8,884 +/- $768 and 96% points**, with 383 wins in 400 games and no failures.
+
+The regression-pool gate used forty more paired seeds per opponent. The agent was positive against all fourteen opponents, won 1,114 of 1,120 games for 99% points, and had no failures. Against 1.7.0 inside that gate it scored +$9,692 +/- $1,581.
+
+**Kept:** protect one executable underfoot task for a later unit, return to the shed one turn earlier on day 29, and stop feeding when no production can complete before the simulation ends.
+
+Frozen as `agents_1.0.x/v1_8_0_endgame.py`, 1.8.0.
