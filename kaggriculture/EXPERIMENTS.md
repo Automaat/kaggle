@@ -2300,3 +2300,32 @@ Regression pool over 10 paired seeds per opponent, 400 games total: 390 wins, 98
 Selected candidate: land-first ordering and central future-herd placement default on. All rejected Round 35 timing limits and feed gates were removed. The cleaned default is score-identical to the tested two-flag candidate over a final five-seed equivalence check. The suite passes 140 tests and Ruff.
 
 Frozen as `agents_1.0.x/v1_14_0_central_herd.py`, 1.14.0.
+
+# Round 38: measure routing regret before changing behavior
+
+The baseline is frozen release 1.14.0 at `b74a3ea`. Earlier results removed generic sticky targets, route resume, radius reservations, persistent queues, same-tile bundles and work-weighted zones from the new search space.
+
+`tools/route_switches.py` wraps the frozen selector and returns its original choice exactly once. Twenty paired seeds `3800000..3800019`, both seats, produced 40 exact action traces, exact rewards and exact statuses. There were no prediction mismatches across 196,072 selector calls.
+
+The selector changed tile target 99,009 times, but only 73 changes abandoned real progress toward a still-legal target with equal nonzero priority and equal safe class. Fifty-nine later returned to that target. Median abandoned progress was one step. This qualified a narrow sunk-walk experiment but showed that generic target memory would mostly protect stale or completed work.
+
+Equal-length axis choice had 521 opportunities. Most alternative tiles carried low-priority fertilizer collection, which explained why a broad path-to-work rule needed a conservative priority gate.
+
+A second shadow diagnostic on paired seeds `3830000..3830011`, both seats, found 222 legal pair-assignment swaps in 198 turns. Two hundred twenty preserved or improved the total frozen RL score. Median raw-distance saving was two steps and the maximum was eight. All 24 action traces remained exact because shadow mode changed no behavior.
+
+Artifacts:
+
+- `research/round38_switch_diagnostics.json`
+- `research/round38_switch_events.jsonl.gz`
+- `research/round38_pair_diagnostics.json`
+- `research/round38_pair_events.jsonl.gz`
+
+The diagnostics qualified three isolated behavior experiments: sunk-walk hysteresis, equal-length path choice and score-safe pair assignment. No diagnostic arm was selected as a release change.
+
+## Round 38 outcome
+
+All behavior work ran in separate worktrees. Sunk-walk thresholds scored 30% to 40% points. Equal-length steps scored 34% broadly and 48% with a priority gate. Pair assignment scored 46% at a two-step threshold and 50% at four steps. None passed the confirmation gate.
+
+The current top-replay profile also reopened 75-tile scale. Uncapped scale scored 5% and -$16,063 +/- $2,105. A 42-plant cap recovered most of that loss but remained at 18% and -$3,313 +/- $1,131. Fourteen animals and forced wheat did not close the gap.
+
+No positive arms existed to combine. Frozen 1.14.0 remains the best measured agent.

@@ -1,0 +1,344 @@
+{
+  "baseline": "champion",
+  "comparisons": [
+    {
+      "baseline_trace_sha256": "cdb770cfc48c52f4a58bb39fa805405ab2d7ac85f359c7f1331a9d1189fe42f3",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "cdb770cfc48c52f4a58bb39fa805405ab2d7ac85f359c7f1331a9d1189fe42f3",
+      "seat": 0,
+      "seed": 3830000
+    },
+    {
+      "baseline_trace_sha256": "7d3fa1dd3463197c595e60d7bae4c8823150a499dde1dd438edb13dcabcb1a7d",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "7d3fa1dd3463197c595e60d7bae4c8823150a499dde1dd438edb13dcabcb1a7d",
+      "seat": 1,
+      "seed": 3830000
+    },
+    {
+      "baseline_trace_sha256": "bcd66b0fb191b450aeeb71a2ec1b616287edf588a5fc160de2451f767d28b9f0",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "bcd66b0fb191b450aeeb71a2ec1b616287edf588a5fc160de2451f767d28b9f0",
+      "seat": 0,
+      "seed": 3830001
+    },
+    {
+      "baseline_trace_sha256": "ba128c350b329bbc8865ce6334e6d93de8d4763b3a88bad647365521e66d92be",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "ba128c350b329bbc8865ce6334e6d93de8d4763b3a88bad647365521e66d92be",
+      "seat": 1,
+      "seed": 3830001
+    },
+    {
+      "baseline_trace_sha256": "045e0b21131113f4629cbc6cc8c9637f2ad4d5ce143a0a9160aece3a8c6b068d",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "045e0b21131113f4629cbc6cc8c9637f2ad4d5ce143a0a9160aece3a8c6b068d",
+      "seat": 0,
+      "seed": 3830002
+    },
+    {
+      "baseline_trace_sha256": "1a46d9b87e0ba08de597fbddc4928c30b505b4d611a6401d72e70e02615d887b",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "1a46d9b87e0ba08de597fbddc4928c30b505b4d611a6401d72e70e02615d887b",
+      "seat": 1,
+      "seed": 3830002
+    },
+    {
+      "baseline_trace_sha256": "7ceb5bdce7ac8c8d715e49c1be520030ab4309e3d2398031628a34f136b6eb4d",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "7ceb5bdce7ac8c8d715e49c1be520030ab4309e3d2398031628a34f136b6eb4d",
+      "seat": 0,
+      "seed": 3830003
+    },
+    {
+      "baseline_trace_sha256": "7ceb5bdce7ac8c8d715e49c1be520030ab4309e3d2398031628a34f136b6eb4d",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "7ceb5bdce7ac8c8d715e49c1be520030ab4309e3d2398031628a34f136b6eb4d",
+      "seat": 1,
+      "seed": 3830003
+    },
+    {
+      "baseline_trace_sha256": "7781373976d201cc9e7c3021315aea63817a19eec108dc6684b1eba904dc5205",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "7781373976d201cc9e7c3021315aea63817a19eec108dc6684b1eba904dc5205",
+      "seat": 0,
+      "seed": 3830004
+    },
+    {
+      "baseline_trace_sha256": "94e8d55bec5d03c0377ca47ca3d5b505be56fd2fa99b3bb9e68ef84fa4f2794a",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "94e8d55bec5d03c0377ca47ca3d5b505be56fd2fa99b3bb9e68ef84fa4f2794a",
+      "seat": 1,
+      "seed": 3830004
+    },
+    {
+      "baseline_trace_sha256": "802967512b9cf0ff71bf09f8109ea0f2c50c60f872f30ec9230d611b88ea0cf1",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "802967512b9cf0ff71bf09f8109ea0f2c50c60f872f30ec9230d611b88ea0cf1",
+      "seat": 0,
+      "seed": 3830005
+    },
+    {
+      "baseline_trace_sha256": "0a4af8540dee9f69ca44d36c11f7c9cd62c25b087f433b03c2f6cca69e0e855d",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "0a4af8540dee9f69ca44d36c11f7c9cd62c25b087f433b03c2f6cca69e0e855d",
+      "seat": 1,
+      "seed": 3830005
+    },
+    {
+      "baseline_trace_sha256": "3496581b422053172538d30e8eae7a1ff64d2f9aa63a18ca144fd274742e13f1",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "3496581b422053172538d30e8eae7a1ff64d2f9aa63a18ca144fd274742e13f1",
+      "seat": 0,
+      "seed": 3830006
+    },
+    {
+      "baseline_trace_sha256": "696ae9495aea6167ace0bf459f1092b49983c02b37049e8fc795c4a201e4c574",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "696ae9495aea6167ace0bf459f1092b49983c02b37049e8fc795c4a201e4c574",
+      "seat": 1,
+      "seed": 3830006
+    },
+    {
+      "baseline_trace_sha256": "e3b85f0dfabc9ca044026bab24cd1565cae33fbe353db6d7f7d9c7803d11dffb",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "e3b85f0dfabc9ca044026bab24cd1565cae33fbe353db6d7f7d9c7803d11dffb",
+      "seat": 0,
+      "seed": 3830007
+    },
+    {
+      "baseline_trace_sha256": "06405f5521777b93ff7636aa5a15a3fb04501d5535024010a0f59814cd287ebd",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "06405f5521777b93ff7636aa5a15a3fb04501d5535024010a0f59814cd287ebd",
+      "seat": 1,
+      "seed": 3830007
+    },
+    {
+      "baseline_trace_sha256": "69d36130f4db2baac4c86a2076349d5e789269ff1666072a3adde3bfa3007280",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "69d36130f4db2baac4c86a2076349d5e789269ff1666072a3adde3bfa3007280",
+      "seat": 0,
+      "seed": 3830008
+    },
+    {
+      "baseline_trace_sha256": "69d36130f4db2baac4c86a2076349d5e789269ff1666072a3adde3bfa3007280",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "69d36130f4db2baac4c86a2076349d5e789269ff1666072a3adde3bfa3007280",
+      "seat": 1,
+      "seed": 3830008
+    },
+    {
+      "baseline_trace_sha256": "01c8e2c164e5debbb9bd6077701536d108bd2a7fe8843c32ecd46dfd52fc8b7a",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "01c8e2c164e5debbb9bd6077701536d108bd2a7fe8843c32ecd46dfd52fc8b7a",
+      "seat": 0,
+      "seed": 3830009
+    },
+    {
+      "baseline_trace_sha256": "01c8e2c164e5debbb9bd6077701536d108bd2a7fe8843c32ecd46dfd52fc8b7a",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "01c8e2c164e5debbb9bd6077701536d108bd2a7fe8843c32ecd46dfd52fc8b7a",
+      "seat": 1,
+      "seed": 3830009
+    },
+    {
+      "baseline_trace_sha256": "b27fdec09a3b3714095cb59d3cdb97f220359d06c03580ccf509e6da6e5582cb",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "b27fdec09a3b3714095cb59d3cdb97f220359d06c03580ccf509e6da6e5582cb",
+      "seat": 0,
+      "seed": 3830010
+    },
+    {
+      "baseline_trace_sha256": "e47540d68f285ca77f5e7d2e43caa4dedb005ececea1807c0b45f66de9d17fcf",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "e47540d68f285ca77f5e7d2e43caa4dedb005ececea1807c0b45f66de9d17fcf",
+      "seat": 1,
+      "seed": 3830010
+    },
+    {
+      "baseline_trace_sha256": "535d684b0b50be6df2b215bfb88f5d1cdec664ce2915a14464cd03176e52f450",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "535d684b0b50be6df2b215bfb88f5d1cdec664ce2915a14464cd03176e52f450",
+      "seat": 0,
+      "seed": 3830011
+    },
+    {
+      "baseline_trace_sha256": "535d684b0b50be6df2b215bfb88f5d1cdec664ce2915a14464cd03176e52f450",
+      "exact_action_trace": true,
+      "exact_rewards": true,
+      "exact_statuses": true,
+      "instrumented_trace_sha256": "535d684b0b50be6df2b215bfb88f5d1cdec664ce2915a14464cd03176e52f450",
+      "seat": 1,
+      "seed": 3830011
+    }
+  ],
+  "events_file": "/tmp/round38-pair-switch-events.jsonl.gz",
+  "events_sha256": "7e0588a05d3b63d9d9d190cfe8dd81565ae322ff1e3b0495f5f890f4f540dde4",
+  "pair_events_file": "research/round38_pair_events.jsonl.gz",
+  "pair_events_sha256": "ceffcae417ce674c992e9da93021becb53f729035c9b2d5b64335f698b247533",
+  "seats": [
+    0,
+    1
+  ],
+  "seed_start": 3830000,
+  "seeds": 12,
+  "summary": {
+    "equal_length_path_by_task": {
+      "CARE": 22,
+      "COLLECT_FERTILIZER": 40,
+      "FEED": 48,
+      "FERTILIZE": 5,
+      "HARVEST": 55,
+      "PLANT": 7,
+      "WATER": 134
+    },
+    "equal_length_path_opportunities": 311,
+    "equivalence": {
+      "exact_action_traces": 24,
+      "exact_rewards": 24,
+      "exact_statuses": 24,
+      "games": 24
+    },
+    "pair_swap_candidates": 222,
+    "pair_swap_distance_saving": {
+      "max": 8,
+      "median": 2,
+      "min": 2,
+      "p25": 2,
+      "p75": 4
+    },
+    "pair_swap_steps": 198,
+    "prediction_mismatches": 0,
+    "reasons": {
+      "discretionary_switch": 804,
+      "no_old_target": 264,
+      "old_target_missing": 34448,
+      "priority_change": 10593,
+      "safe_class_change": 2703,
+      "same_target": 57937,
+      "selector_interruption": 10835
+    },
+    "score_safe_pair_distance_saving": {
+      "max": 8,
+      "median": 2,
+      "min": 2,
+      "p25": 2,
+      "p75": 4
+    },
+    "score_safe_pair_steps": 196,
+    "score_safe_pair_swaps": 220,
+    "selection_action_changes": 1162,
+    "selector_calls": 117584,
+    "sunk_walk_action_changes": 63,
+    "sunk_walk_hysteresis_opportunities": 64,
+    "sunk_walk_progress": {
+      "max": 3,
+      "median": 1,
+      "min": 1,
+      "p25": 1,
+      "p75": 1
+    },
+    "sunk_walk_returned_later": 37,
+    "sunk_walk_score_gap": {
+      "max": 4.847445400000002,
+      "median": 0.9784948900000003,
+      "min": 0.0,
+      "p25": 0.42909276999999957,
+      "p75": 1.5576369799999998
+    },
+    "switches_by_day": {
+      "0": 888,
+      "1": 984,
+      "10": 2013,
+      "11": 2447,
+      "12": 2315,
+      "13": 2218,
+      "14": 2231,
+      "15": 2144,
+      "16": 2348,
+      "17": 2328,
+      "18": 2760,
+      "19": 2756,
+      "2": 912,
+      "20": 2581,
+      "21": 2797,
+      "22": 2806,
+      "23": 2747,
+      "24": 2796,
+      "25": 2777,
+      "26": 2817,
+      "27": 2470,
+      "28": 2187,
+      "29": 1454,
+      "3": 888,
+      "4": 845,
+      "5": 1056,
+      "6": 864,
+      "7": 912,
+      "8": 1104,
+      "9": 1938
+    },
+    "switches_by_new_task": {
+      "BUILD": 282,
+      "CARE": 3640,
+      "COLLECT_FERTILIZER": 8009,
+      "DIG": 1743,
+      "FEED": 6517,
+      "FEED!": 691,
+      "FERTILIZE": 2911,
+      "HARVEST": 6358,
+      "PLACE": 309,
+      "PLANT": 2830,
+      "WATER": 25774,
+      "WATER!": 319
+    },
+    "target_changes": 59383,
+    "task_changes": 42345
+  }
+}
