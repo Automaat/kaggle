@@ -119,6 +119,8 @@ ROUTE_RL_TRAIN = _enabled("KAGG_ROUTE_RL_TRAIN")
 ROUTE_RL_MODE = os.environ.get("KAGG_ROUTE_RL_MODE", "zones")
 ROUTE_RL_TEMPERATURE = float(os.environ.get("KAGG_ROUTE_RL_TEMPERATURE", "1"))
 ROUTE_RL_SEED = int(os.environ.get("KAGG_ROUTE_RL_SEED", "0"))
+ROUTE_OPPORTUNISTIC_STEP = _enabled("KAGG_ROUTE_OPPORTUNISTIC_STEP")
+ROUTE_OPPORTUNISTIC_MODE = os.environ.get("KAGG_ROUTE_OPPORTUNISTIC_MODE", "any")
 ROUTE_RL_WEIGHTS = tuple(
     float(value) for value in os.environ.get(
         "KAGG_ROUTE_RL_WEIGHTS",
@@ -1026,6 +1028,53 @@ def _step_toward(src, dst):
     return None
 
 
+def _moved_position(position, action):
+    deltas = {
+        "NORTH": (0, -1),
+        "SOUTH": (0, 1),
+        "EAST": (1, 0),
+        "WEST": (-1, 0),
+    }
+    delta = deltas[action[0]]
+    return position[0] + delta[0], position[1] + delta[1]
+
+
+def _opportunistic_step(position, target, frozen, candidates, priority):
+    if frozen is None or priority == 0:
+        return frozen
+    x_step = None
+    y_step = None
+    if position[0] < target[0]:
+        x_step = ["EAST"]
+    elif position[0] > target[0]:
+        x_step = ["WEST"]
+    if position[1] < target[1]:
+        y_step = ["SOUTH"]
+    elif position[1] > target[1]:
+        y_step = ["NORTH"]
+    if x_step is None or y_step is None:
+        return frozen
+    alternative = y_step if frozen == x_step else x_step
+    frozen_position = _moved_position(position, frozen)
+    alternative_position = _moved_position(position, alternative)
+    frozen_tasks = [
+        candidate for candidate in candidates
+        if (candidate[2], candidate[3]) == frozen_position
+    ]
+    alternative_tasks = [
+        candidate for candidate in candidates
+        if (candidate[2], candidate[3]) == alternative_position
+    ]
+    if frozen_tasks or not alternative_tasks:
+        return frozen
+    if (
+        ROUTE_OPPORTUNISTIC_MODE == "priority"
+        and min(candidate[1] for candidate in alternative_tasks) > priority
+    ):
+        return frozen
+    return alternative
+
+
 def _route_targets(player, step):
     """Per unit, the tile it was walking to last turn, cleared between episodes."""
     state = _routes.get(player)
@@ -1453,9 +1502,12 @@ def agent(obs):
             ops.append(["PASS"])
             continue
         taken.add(chosen)
-        _, x, y, (task, crop) = tasks[chosen]
+        prio, x, y, (task, crop) = tasks[chosen]
         targets[idx] = (x, y)
-        ops.append(_step_toward(pos, (x, y)) or _act(task, crop))
+        route_step = _step_toward(pos, (x, y))
+        if ROUTE_OPPORTUNISTIC_STEP and ROUTE_RL:
+            route_step = _opportunistic_step(pos, (x, y), route_step, candidates, prio)
+        ops.append(route_step or _act(task, crop))
 
     market_orders = orders[:MAX_ORDERS]
     _remember_market_orders(player, market_orders)

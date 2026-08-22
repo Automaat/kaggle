@@ -2300,3 +2300,18 @@ Regression pool over 10 paired seeds per opponent, 400 games total: 390 wins, 98
 Selected candidate: land-first ordering and central future-herd placement default on. All rejected Round 35 timing limits and feed gates were removed. The cleaned default is score-identical to the tested two-flag candidate over a final five-seed equivalence check. The suite passes 140 tests and Ruff.
 
 Frozen as `agents_1.0.x/v1_14_0_central_herd.py`, 1.14.0.
+
+# Round 38B: equal-length opportunistic steps
+
+When both axes reduced Manhattan distance to the frozen target, this experiment could take the alternative axis if its next tile carried executable work. It did not change the target, route length, urgent work or underfoot work.
+
+The screen used 40 paired seeds `3821000..3821039`, both seats, against frozen 1.14.0.
+
+| Arm | Points | Paired money | Decision |
+|:---|---:|---:|:---|
+| Any executable work | 34% | -$2,120 +/- $1,355 | reject |
+| Work with no worse priority | 48% | +$242 +/- $865 | reject |
+
+The broad rule mostly stepped onto fertilizer collection and interrupted more valuable routes. The priority gate removed most of the loss, but it produced 24 tied games and did not clear 50% points. A strict-better-priority refinement had zero shadow opportunities. A same-operation refinement had only 44 opportunities in 40 games, below the minimum effect gate, so neither was score-tested.
+
+The suite passes 146 tests. Disabled mode reproduced exact 1.14.0 traces in both seats. Results are stored in `research/round38b_screen.json`. No arm received confirmation or combination testing.
