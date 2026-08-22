@@ -1,0 +1,53 @@
+[
+  {
+    "candidate": "variant:KAGG_LAND=2;KAGG_PLANT_CAP=42",
+    "failures": 0,
+    "games": 80,
+    "margin": 1130.6904565718535,
+    "mean_diff": -3313.35,
+    "mean_score": 75267.1,
+    "opponent": "champion",
+    "points": 0.18125,
+    "seed_end": 3851039,
+    "seed_start": 3851000,
+    "seeds": 40,
+    "ties": 1,
+    "win_hi": 0.28938570978529354,
+    "win_lo": 0.07311429021470646,
+    "wins": 14
+  },
+  {
+    "candidate": "variant:KAGG_LAND=2;KAGG_PLANT_CAP=45",
+    "failures": 0,
+    "games": 80,
+    "margin": 1062.5539794548597,
+    "mean_diff": -3849.525,
+    "mean_score": 71445.2375,
+    "opponent": "champion",
+    "points": 0.1375,
+    "seed_end": 3851039,
+    "seed_start": 3851000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.22336210620553915,
+    "win_lo": 0.051637893794460876,
+    "wins": 11
+  },
+  {
+    "candidate": "variant:KAGG_LAND=2;KAGG_PLANT_CAP=48",
+    "failures": 0,
+    "games": 80,
+    "margin": 1148.6654492259313,
+    "mean_diff": -5636.925,
+    "mean_score": 71348.125,
+    "opponent": "champion",
+    "points": 0.0625,
+    "seed_end": 3851039,
+    "seed_start": 3851000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.12514751821470294,
+    "win_lo": 0.0,
+    "wins": 5
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "candidate": "variant:KAGG_LAND=2;KAGG_PLANT_CAP=42;KAGG_HERD_EXPERIMENT=COW:8,SHEEP:6",
+    "failures": 0,
+    "games": 80,
+    "margin": 1444.040395675626,
+    "mean_diff": -1732.0875,
+    "mean_score": 72606.2375,
+    "opponent": "champion",
+    "points": 0.2875,
+    "seed_end": 3852039,
+    "seed_start": 3852000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.41826478687773505,
+    "win_lo": 0.15673521312226488,
+    "wins": 23
+  },
+  {
+    "candidate": "variant:KAGG_LAND=2;KAGG_PLANT_CAP=42;KAGG_HERD_EXPERIMENT=COW:7,SHEEP:7",
+    "failures": 0,
+    "games": 80,
+    "margin": 2045.3487660432656,
+    "mean_diff": -5756.8125,
+    "mean_score": 71040.1125,
+    "opponent": "champion",
+    "points": 0.1625,
+    "seed_end": 3852039,
+    "seed_start": 3852000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.2641237088731178,
+    "win_lo": 0.0608762911268822,
+    "wins": 13
+  }
+]

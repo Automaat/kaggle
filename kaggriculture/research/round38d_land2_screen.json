@@ -1,0 +1,19 @@
+[
+  {
+    "candidate": "variant:KAGG_LAND=2",
+    "failures": 0,
+    "games": 80,
+    "margin": 2104.981871783436,
+    "mean_diff": -16063.225,
+    "mean_score": 66627.1,
+    "opponent": "champion",
+    "points": 0.05,
+    "seed_end": 3850039,
+    "seed_start": 3850000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.10871617957249724,
+    "win_lo": 0.0,
+    "wins": 4
+  }
+]

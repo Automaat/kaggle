@@ -2300,3 +2300,32 @@ Regression pool over 10 paired seeds per opponent, 400 games total: 390 wins, 98
 Selected candidate: land-first ordering and central future-herd placement default on. All rejected Round 35 timing limits and feed gates were removed. The cleaned default is score-identical to the tested two-flag candidate over a final five-seed equivalence check. The suite passes 140 tests and Ruff.
 
 Frozen as `agents_1.0.x/v1_14_0_central_herd.py`, 1.14.0.
+
+# Round 38D: retest 75-tile scale on 1.14.0
+
+The newest replay rollup changed the evidence. Among the twenty highest non-Marcin results from episode 96,000,000 onward, sixteen held 75 tiles. Mean hands were 11.5 and median herd size was fourteen. The best result earned $150,764 with 75 tiles, twelve hands, eight cows, six sheep and 853 wheat sold. The aggregate is stored in `research/round38d_replay_scale.json`.
+
+Central future-herd placement and land-first ordering shipped only in 1.14.0, so the old scale conclusion was retested against frozen 1.14.0. Every screen used 40 paired seeds and both seats.
+
+| Arm | Points | Paired money | Decision |
+|:---|---:|---:|:---|
+| 75 tiles unchanged | 5% | -$16,063 +/- $2,105 | reject |
+| 75 tiles, plant cap 42 | 18% | -$3,313 +/- $1,131 | reject |
+| 75 tiles, plant cap 45 | 14% | -$3,850 +/- $1,063 | reject |
+| 75 tiles, plant cap 48 | 6% | -$5,637 +/- $1,149 | reject |
+| Cap 42, herd 8 cows and 6 sheep | 29% | -$1,732 +/- $1,444 | reject |
+| Cap 42, herd 7 cows and 7 sheep | 16% | -$5,757 +/- $2,045 | reject |
+| Cap 42, wheat quota 8 | 18% | -$11,989 +/- $3,319 | reject |
+| Cap 42, wheat quota 12 | 12% | -$16,513 +/- $3,716 | reject |
+| Cap 42, wheat quota 16 | 5% | -$29,248 +/- $3,889 | reject |
+
+Plant cap 42 recovered about $12,750 of the uncapped scale loss. The larger 8/6 herd recovered another $1,581 on its separate seed block, but both remained negative and were not combined. Forced wheat was strongly negative and monotone in quota.
+
+The suite passes 143 tests. Results are stored in:
+
+- `research/round38d_land2_screen.json`
+- `research/round38d_plant_caps_screen.json`
+- `research/round38d_herd14_screen.json`
+- `research/round38d_wheat_screen.json`
+
+Copying the leaderboard configuration is not sufficient. Frozen 1.14.0 remains the selected agent.

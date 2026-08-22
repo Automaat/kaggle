@@ -97,6 +97,8 @@ BATCH_CROP_HARVEST = _enabled("KAGG_BATCH_CROP_HARVEST")
 BATCH_ANIMAL_HARVEST = _enabled("KAGG_BATCH_ANIMAL_HARVEST")
 INTEGRATED_CROP_VALUE = _enabled("KAGG_INTEGRATED_CROP_VALUE")
 MELON_TILE_CAP = int(os.environ.get("KAGG_MELON_TILE_CAP", "0"))
+PLANT_CAP = int(os.environ.get("KAGG_PLANT_CAP", "0"))
+WHEAT_QUOTA = int(os.environ.get("KAGG_WHEAT_QUOTA", "0"))
 ALWAYS_SELL = _enabled("KAGG_ALWAYS_SELL")
 ALWAYS_HOLD = _enabled("KAGG_ALWAYS_HOLD")
 ANIMAL_BUY_CAP = int(os.environ.get("KAGG_ANIMAL_BUY_CAP", "0"))
@@ -686,6 +688,9 @@ def _dynamic_plan(tiles, day, inventory, shops, board_size=10, budget=None, seed
         if not ready:
             plan[(x, y)] = None
             continue
+        if PLANT_CAP > 0 and sum(standing.values()) + sum(allocated.values()) >= PLANT_CAP:
+            plan[(x, y)] = None
+            continue
         eligible = ready
         if MELON_TILE_CAP > 0 and standing.get("MELON", 0) + allocated.get("MELON", 0) >= MELON_TILE_CAP:
             eligible = [crop for crop in ready if crop != "MELON"] or ready
@@ -697,7 +702,13 @@ def _dynamic_plan(tiles, day, inventory, shops, board_size=10, budget=None, seed
                 if (0 if owned.get(c, 0) > 0 else CROPS[c]["seed"]) <= budget
             ]
             eligible = affordable or eligible
-        if SEASONAL_PLANNER:
+        if (
+            WHEAT_QUOTA > 0
+            and "WHEAT" in eligible
+            and standing["WHEAT"] + allocated["WHEAT"] < WHEAT_QUOTA
+        ):
+            best = "WHEAT"
+        elif SEASONAL_PLANNER:
             best = _seasonal_crop(eligible, standing, allocated, projected, day)
         else:
             best = max(eligible, key=lambda c: _crop_value(c, projected, day))

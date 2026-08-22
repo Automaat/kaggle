@@ -1,0 +1,37 @@
+{
+  "episode_floor": 96000000,
+  "excluded_player": "Marcin Skalski",
+  "selection": "top 20 by final money",
+  "count": 20,
+  "mean_money": 113295.35,
+  "mean_tiles": 72.5,
+  "mean_hands": 11.5,
+  "mean_weeds": 13.15,
+  "mean_animals": 13.95,
+  "median_animals": 14,
+  "tile_counts": {
+    "50": 3,
+    "75": 16,
+    "100": 1
+  },
+  "best": {
+    "episode": 96168287,
+    "player": "Mominul Islam Hemal",
+    "money": 150764.0,
+    "tiles": 75,
+    "hands": 12,
+    "weeds": 9,
+    "animals": {
+      "COW": 8,
+      "SHEEP": 6
+    },
+    "sold": {
+      "FERTILIZER": 229,
+      "MELON": 119,
+      "MILK": 230,
+      "STRAWBERRY": 291,
+      "WHEAT": 853,
+      "WOOL": 168
+    }
+  }
+}
