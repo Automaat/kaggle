@@ -1,0 +1,53 @@
+[
+  {
+    "candidate": "variant:KAGG_ROUTE_SUNK_HYSTERESIS=1;KAGG_ROUTE_SUNK_ALPHA=0.5",
+    "failures": 0,
+    "games": 80,
+    "margin": 766.7179772082648,
+    "mean_diff": -436.275,
+    "mean_score": 81603.35,
+    "opponent": "champion",
+    "points": 0.4,
+    "seed_end": 3810039,
+    "seed_start": 3810000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.5274869525752462,
+    "win_lo": 0.2725130474247538,
+    "wins": 32
+  },
+  {
+    "candidate": "variant:KAGG_ROUTE_SUNK_HYSTERESIS=1;KAGG_ROUTE_SUNK_ALPHA=1.0",
+    "failures": 0,
+    "games": 80,
+    "margin": 860.7310991865861,
+    "mean_diff": -753.075,
+    "mean_score": 82166.9875,
+    "opponent": "champion",
+    "points": 0.35,
+    "seed_end": 3810039,
+    "seed_start": 3810000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.4774869525752462,
+    "win_lo": 0.22251304742475378,
+    "wins": 28
+  },
+  {
+    "candidate": "variant:KAGG_ROUTE_SUNK_HYSTERESIS=1;KAGG_ROUTE_SUNK_ALPHA=2.0",
+    "failures": 0,
+    "games": 80,
+    "margin": 818.9693991804851,
+    "mean_diff": -1014.3375,
+    "mean_score": 81057.4875,
+    "opponent": "champion",
+    "points": 0.3,
+    "seed_end": 3810039,
+    "seed_start": 3810000,
+    "seeds": 40,
+    "ties": 0,
+    "win_hi": 0.4255404725831883,
+    "win_lo": 0.17445952741681167,
+    "wins": 24
+  }
+]

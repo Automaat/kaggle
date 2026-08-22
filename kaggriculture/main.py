@@ -119,6 +119,8 @@ ROUTE_RL_TRAIN = _enabled("KAGG_ROUTE_RL_TRAIN")
 ROUTE_RL_MODE = os.environ.get("KAGG_ROUTE_RL_MODE", "zones")
 ROUTE_RL_TEMPERATURE = float(os.environ.get("KAGG_ROUTE_RL_TEMPERATURE", "1"))
 ROUTE_RL_SEED = int(os.environ.get("KAGG_ROUTE_RL_SEED", "0"))
+ROUTE_SUNK_HYSTERESIS = _enabled("KAGG_ROUTE_SUNK_HYSTERESIS")
+ROUTE_SUNK_ALPHA = float(os.environ.get("KAGG_ROUTE_SUNK_ALPHA", "1"))
 ROUTE_RL_WEIGHTS = tuple(
     float(value) for value in os.environ.get(
         "KAGG_ROUTE_RL_WEIGHTS",
@@ -188,6 +190,7 @@ _routes = {}
 _day_plans = {}
 _route_rl_stats = {}
 _route_rl_rng = {}
+_route_progress = {}
 
 
 def _town_consumption(step, shops):
@@ -1118,6 +1121,28 @@ def _route_rl_state(player, step):
     return state
 
 
+def _route_progress_units(player, step):
+    state = _route_progress.get(player)
+    if state is None or step < state["step"]:
+        state = {"step": step, "units": {}}
+        _route_progress[player] = state
+    state["step"] = max(step, state["step"])
+    return state["units"]
+
+
+def _route_progress_update(units, step, unit_index, candidate, previous, continuous):
+    target = candidate[2], candidate[3]
+    if previous is not None and previous["target"] == target and continuous:
+        initial_distance = previous["initial_distance"]
+    else:
+        initial_distance = candidate[5]
+    units[unit_index] = {
+        "target": target,
+        "initial_distance": initial_distance,
+        "step": step,
+    }
+
+
 def _route_rl_choice(player, step, candidates, tasks, taken, unit_index, targets):
     safe_class = min(candidate[-1] for candidate in candidates)
     eligible = [candidate for candidate in candidates if candidate[-1] == safe_class]
@@ -1127,7 +1152,40 @@ def _route_rl_choice(player, step, candidates, tasks, taken, unit_index, targets
     ]
     scores = [sum(weight * value for weight, value in zip(ROUTE_RL_WEIGHTS, row)) for row in features]
     if not ROUTE_RL_TRAIN:
-        return eligible[max(range(len(scores)), key=lambda index: scores[index])][0]
+        selected_position = max(range(len(scores)), key=lambda index: scores[index])
+        selected = eligible[selected_position]
+        if not ROUTE_SUNK_HYSTERESIS:
+            return selected[0]
+        units = _route_progress_units(player, step)
+        previous = units.get(unit_index)
+        continuous = bool(
+            previous is not None
+            and previous["step"] == step - 1
+            and previous["step"] // 24 == step // 24
+            and targets.get(unit_index) == previous["target"]
+        )
+        old_candidates = [
+            (position, candidate)
+            for position, candidate in enumerate(eligible)
+            if previous is not None
+            and (candidate[2], candidate[3]) == previous["target"]
+            and candidate[1] == selected[1]
+        ]
+        if (
+            continuous
+            and selected[1] > 0
+            and selected[5] > 0
+            and old_candidates
+            and old_candidates[0][1][5] > 0
+        ):
+            old_position, old = max(old_candidates, key=lambda item: scores[item[0]])
+            progress = max(0, previous["initial_distance"] - old[5])
+            score_gap = scores[selected_position] - scores[old_position]
+            move_cost = abs(ROUTE_RL_WEIGHTS[1]) + abs(ROUTE_RL_WEIGHTS[2])
+            if progress > 0 and score_gap <= ROUTE_SUNK_ALPHA * move_cost * progress:
+                selected = old
+        _route_progress_update(units, step, unit_index, selected, previous, continuous)
+        return selected[0]
     state = _route_rl_state(player, step)
     ceiling = max(scores)
     temperature = max(ROUTE_RL_TEMPERATURE, 1e-6)

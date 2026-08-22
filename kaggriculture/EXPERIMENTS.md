@@ -2300,3 +2300,19 @@ Regression pool over 10 paired seeds per opponent, 400 games total: 390 wins, 98
 Selected candidate: land-first ordering and central future-herd placement default on. All rejected Round 35 timing limits and feed gates were removed. The cleaned default is score-identical to the tested two-flag candidate over a final five-seed equivalence check. The suite passes 140 tests and Ruff.
 
 Frozen as `agents_1.0.x/v1_14_0_central_herd.py`, 1.14.0.
+
+# Round 38A: sunk-walk hysteresis
+
+The generic sticky-target and route-resume experiments had already failed. This narrower rule considered the old target only after the unit had made real progress toward it. The old task had to remain legal with equal nonzero priority and equal safe class. Priority-zero work, underfoot work, selector interruptions and day boundaries stayed frozen.
+
+Three thresholds were frozen from the shadow score-gap distribution before score testing. The common screen used 40 paired seeds `3810000..3810039`, both seats, against frozen 1.14.0.
+
+| Alpha | Points | Paired money | Decision |
+|---:|---:|---:|:---|
+| 0.5 | 40% | -$436 +/- $767 | reject |
+| 1.0 | 35% | -$753 +/- $861 | reject |
+| 2.0 | 30% | -$1,014 +/- $819 | reject |
+
+Stronger commitment was monotonically worse. The unit often had a valid reason to abandon work even after one step. No arm passed the positive-money and above-50%-points screen, so none received confirmation or combination testing.
+
+The suite passes 146 tests. Results are stored in `research/round38a_screen.json`. The behavior remains opt-in and is rejected.
