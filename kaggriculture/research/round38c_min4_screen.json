@@ -1,0 +1,19 @@
+[
+  {
+    "candidate": "variant:KAGG_ROUTE_PAIR_SWAP=1;KAGG_ROUTE_PAIR_MIN_SAVING=4",
+    "failures": 0,
+    "games": 80,
+    "margin": 474.77395105108724,
+    "mean_diff": 130.0125,
+    "mean_score": 79065.3375,
+    "opponent": "champion",
+    "points": 0.5,
+    "seed_end": 3843039,
+    "seed_start": 3843000,
+    "seeds": 40,
+    "ties": 18,
+    "win_hi": 0.5928384314762715,
+    "win_lo": 0.40716156852372853,
+    "wins": 31
+  }
+]

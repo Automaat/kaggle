@@ -2300,3 +2300,24 @@ Regression pool over 10 paired seeds per opponent, 400 games total: 390 wins, 98
 Selected candidate: land-first ordering and central future-herd placement default on. All rejected Round 35 timing limits and feed gates were removed. The cleaned default is score-identical to the tested two-flag candidate over a final five-seed equivalence check. The suite passes 140 tests and Ruff.
 
 Frozen as `agents_1.0.x/v1_14_0_central_herd.py`, 1.14.0.
+
+# Round 38C: score-safe pair assignment
+
+The frozen selector first completed every unit choice. A post-pass then considered swapping exactly one pair of selected tasks. Both tasks required equal nonzero priority, legal cross-assignment, unchanged per-unit safe class, no underfoot work, lower total raw distance and nonnegative total frozen RL score in one common state. The final task set remained unchanged.
+
+Shadow diagnostics found 220 score-safe swaps in 24 games. The implementation passed the runtime gate at 1.074x frozen agent CPU, with no p99 increase. The suite passes 146 tests and disabled mode reproduces exact 1.14.0 traces.
+
+| Minimum saving | Seeds | Points | Paired money | Decision |
+|---:|---:|---:|---:|:---|
+| 2 steps | `3842000..3842039` | 46% | +$327 +/- $500 | reject |
+| 4 steps | `3843000..3843039` | 50% | +$130 +/- $475 | reject |
+
+The four-step arm produced 18 tied games. A six-step threshold had only seven shadow opportunities in 24 games and did not meet the minimum effect gate. Neither tested arm exceeded 50% points, so neither received confirmation or combination testing.
+
+Artifacts:
+
+- `research/round38c_runtime.json`
+- `research/round38c_screen.json`
+- `research/round38c_min4_screen.json`
+
+Pair assignment is mechanically valid and close to neutral, but it does not improve frozen 1.14.0.

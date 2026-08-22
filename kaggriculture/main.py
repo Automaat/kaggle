@@ -119,6 +119,8 @@ ROUTE_RL_TRAIN = _enabled("KAGG_ROUTE_RL_TRAIN")
 ROUTE_RL_MODE = os.environ.get("KAGG_ROUTE_RL_MODE", "zones")
 ROUTE_RL_TEMPERATURE = float(os.environ.get("KAGG_ROUTE_RL_TEMPERATURE", "1"))
 ROUTE_RL_SEED = int(os.environ.get("KAGG_ROUTE_RL_SEED", "0"))
+ROUTE_PAIR_SWAP = _enabled("KAGG_ROUTE_PAIR_SWAP")
+ROUTE_PAIR_MIN_SAVING = int(os.environ.get("KAGG_ROUTE_PAIR_MIN_SAVING", "2"))
 ROUTE_RL_WEIGHTS = tuple(
     float(value) for value in os.environ.get(
         "KAGG_ROUTE_RL_WEIGHTS",
@@ -1155,6 +1157,118 @@ def _route_rl_choice(player, step, candidates, tasks, taken, unit_index, targets
     return eligible[selected][0]
 
 
+def _route_candidate_for_unit(task_index, task_entry, position, carried, protected, unit_index, zones):
+    priority, x, y, task = task_entry
+    if not _can_do(*task, carried):
+        return None
+    if protected.get(task_index, unit_index) != unit_index:
+        return None
+    raw_distance = abs(position[0] - x) + abs(position[1] - y)
+    distance = raw_distance
+    zone = zones.get((x, y)) if zones else None
+    if zone is not None and zone != unit_index and priority > 0:
+        distance += ZONE_PENALTY
+    key = _task_key(priority, distance)
+    if UNDERFOOT and distance == 0 and priority > 0:
+        key = (0, 1, 0)
+    if priority == 0:
+        safe_class = (0, 0)
+    elif key[0] == 0:
+        safe_class = (0, 1)
+    else:
+        safe_class = (key[0], 0)
+    return (
+        task_index, priority, x, y, task, raw_distance, distance, zone, safe_class
+    )
+
+
+def _route_score(candidate, tasks, taken, unit_index, targets):
+    features = _route_rl_features(candidate[:-1], tasks, taken, unit_index, targets)
+    return sum(weight * value for weight, value in zip(ROUTE_RL_WEIGHTS, features))
+
+
+def _route_pair_swap(assignments, tasks, taken, targets, protected, zones):
+    swaps = []
+    for left_index, left in enumerate(assignments):
+        left_candidate = left["candidate"]
+        for right in assignments[left_index + 1:]:
+            right_candidate = right["candidate"]
+            if left_candidate[1] == 0 or left_candidate[1] != right_candidate[1]:
+                continue
+            right_for_left = _route_candidate_for_unit(
+                right_candidate[0], tasks[right_candidate[0]], left["position"],
+                left["carried"], protected, left["unit"], zones,
+            )
+            left_for_right = _route_candidate_for_unit(
+                left_candidate[0], tasks[left_candidate[0]], right["position"],
+                right["carried"], protected, right["unit"], zones,
+            )
+            if right_for_left is None or left_for_right is None:
+                continue
+            if right_for_left[-1] != left_candidate[-1] or left_for_right[-1] != right_candidate[-1]:
+                continue
+            if min(
+                left_candidate[5], right_candidate[5], right_for_left[5], left_for_right[5]
+            ) == 0:
+                continue
+            saving = (
+                left_candidate[5] + right_candidate[5]
+                - right_for_left[5] - left_for_right[5]
+            )
+            if saving < ROUTE_PAIR_MIN_SAVING:
+                continue
+            pair_taken = set(taken) - {left_candidate[0], right_candidate[0]}
+            current_score = (
+                _route_score(left_candidate, tasks, pair_taken, left["unit"], targets)
+                + _route_score(right_candidate, tasks, pair_taken, right["unit"], targets)
+            )
+            swapped_score = (
+                _route_score(right_for_left, tasks, pair_taken, left["unit"], targets)
+                + _route_score(left_for_right, tasks, pair_taken, right["unit"], targets)
+            )
+            score_delta = swapped_score - current_score
+            if score_delta < -1e-12:
+                continue
+            swaps.append((
+                -saving,
+                -score_delta,
+                left["unit"],
+                right["unit"],
+                left_candidate[0],
+                right_candidate[0],
+                left,
+                right,
+                right_for_left,
+                left_for_right,
+            ))
+    if not swaps:
+        return None
+    selected = min(swaps)
+    return selected[6:]
+
+
+def _apply_route_pair_swap(
+    assignments, tasks, taken, score_targets, route_targets, protected, zones, ops
+):
+    selected = _route_pair_swap(
+        assignments, tasks, taken, score_targets, protected, zones
+    )
+    if selected is None:
+        return False
+    left, right, right_for_left, left_for_right = selected
+    left_task = right_for_left[4]
+    right_task = left_for_right[4]
+    ops[left["unit"]] = _step_toward(
+        left["position"], (right_for_left[2], right_for_left[3])
+    ) or _act(*left_task)
+    ops[right["unit"]] = _step_toward(
+        right["position"], (left_for_right[2], left_for_right[3])
+    ) or _act(*right_task)
+    route_targets[left["unit"]] = right_for_left[2], right_for_left[3]
+    route_targets[right["unit"]] = left_for_right[2], left_for_right[3]
+    return True
+
+
 def _act(task, item):
     if task == "PLANT":
         return ["PLANT", item]
@@ -1378,9 +1492,11 @@ def agent(obs):
     ops = []
     taken = set()
     targets = _route_targets(player, obs.get("step", day * 24 + hour))
+    original_targets = dict(targets)
     zones = (_cluster_plan(player, day, obs.get("step", day * 24 + hour), tiles, len(units), board_size)
              if ROUTE_CLUSTERS else {})
     protected = _protected_underfoot_tasks(tasks, units, inventories) if PROTECT_UNDERFOOT else {}
+    assignments = []
     for idx, pos in enumerate(units):
         carried = dict(inventories[idx]) if idx < len(inventories) else {}
         if _must_leave(pos):
@@ -1456,6 +1572,22 @@ def agent(obs):
         _, x, y, (task, crop) = tasks[chosen]
         targets[idx] = (x, y)
         ops.append(_step_toward(pos, (x, y)) or _act(task, crop))
+        if ROUTE_PAIR_SWAP and ROUTE_RL and not ROUTE_RL_TRAIN:
+            selected_candidate = next(
+                candidate for candidate in candidates if candidate[0] == chosen
+            )
+            assignments.append({
+                "unit": idx,
+                "position": tuple(pos),
+                "carried": carried,
+                "candidate": selected_candidate,
+            })
+
+    if ROUTE_PAIR_SWAP and ROUTE_RL and not ROUTE_RL_TRAIN:
+        _apply_route_pair_swap(
+            assignments, tasks, taken, original_targets, targets,
+            protected, zones, ops,
+        )
 
     market_orders = orders[:MAX_ORDERS]
     _remember_market_orders(player, market_orders)
