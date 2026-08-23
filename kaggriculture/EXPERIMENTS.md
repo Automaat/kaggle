@@ -3311,3 +3311,57 @@ Only then should a separate arm re-solve and execute a rolling daily plan.
 
 Decision: keep the day-0 MILP portfolio as a positive candidate. Do not release
 it or enable continuous control from this two-game result.
+
+## Round 39.13: intent-driven space planner
+
+Status: accepted standalone shadow model. It changes no live agent action and
+makes no simulator score claim.
+
+Plan commit: `21634e2`. Implementation commit: `d94dc2b`. Review fixes:
+`71f54f8` and `6f31241`.
+
+The MILP receives only concrete animal purchase intents. With no intent it
+creates no candidate, reservation or task, so the crop planner can use every
+profitable cell. For each intent it evaluates empty cells, matching structures,
+weeds, low-value crop removal, natural crop release and future unlocked land.
+Plants are never moved.
+
+The objective subtracts destroyed crop value, transition work and expected
+lifetime service travel from the animal value that remains after placement.
+Intent, cell and daily action-capacity constraints can defer a placement when
+the purchase day has insufficient work capacity. Ordered output tasks are
+`DIG`, `BUILD_COOP`, `BUILD_PASTURE` and `PLACE`; each task records its work.
+
+Registered command:
+
+```bash
+uv run python -m tools.economics.run_space_planner --time-limit 30 \
+  --mip-rel-gap 0 --output research/round39_13_space_planner.json
+```
+
+| Gate | Result |
+|:---|---:|
+| Registered cases | 8 / 8 |
+| Maximum relative gap | 0.0 |
+| Post-solve verification errors | 0 |
+| Total solver wall time | 0.006 s |
+| Model SHA-256 | `03668b7ba1cc6e9cdad80c1c2da4b20e09a8388482c30cff43e39aa9ef08c768` |
+
+The exact cases prove no reservation without intent, near-shed placement,
+removal of a low-value crop, waiting for a high-value crop, reuse of a matching
+structure, unique cells with deferred work, use of later central land and
+rejection of a negative late placement. All 23 focused tests pass.
+All 331 repository tests and Ruff for changed files pass.
+
+The adversarial review first found nonfinite solver settings and an incomplete
+task-work contract. Both were fixed. The final Code Adversary and Findings
+Adversary passes returned `CLEAN`.
+
+This experiment does not choose animal counts, crops or land purchases. It
+does not move existing animals or generate unit routes. Integration must supply
+current crop opportunity values, executable release days, land unlock days and
+action capacity, then pass selected tasks to the route planner.
+
+Decision: accept the standalone space planner. Use its transition contract in
+the Agent 2.0 coordinator, but make no live promotion until combined simulator
+games pass against frozen 1.14.0.

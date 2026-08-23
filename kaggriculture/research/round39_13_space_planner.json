@@ -1,0 +1,789 @@
+{
+  "case_count": 8,
+  "cases": [
+    {
+      "input": {
+        "action_capacity": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          },
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              4,
+              5
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 0,
+        "intents": [],
+        "placement_actions": 1,
+        "terminal_day": 9
+      },
+      "name": "no_intent",
+      "result": {
+        "assignments": [],
+        "constraint_count": 12,
+        "input_sha256": "b730acebb14e6ca35a5b7f5013c21f0ea0b3f042f445999458aec750763b8dae",
+        "message": "no candidates",
+        "mip_gap": 0.0,
+        "objective_value": 0.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 0,
+        "wall_seconds": 0.0
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              0,
+              0
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          },
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 2,
+        "intents": [
+          {
+            "animal": "GOOSE",
+            "daily_value": 100,
+            "identifier": "goose",
+            "purchase_day": 0
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 9
+      },
+      "name": "near_shed",
+      "result": {
+        "assignments": [
+          {
+            "animal": "GOOSE",
+            "destroyed_crop_value": 0.0,
+            "distance": 0,
+            "intent": "goose",
+            "mode": "use_empty",
+            "net_value": 998.0,
+            "placement_day": 0,
+            "position": [
+              4,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "BUILD_COOP",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              },
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "PLACE",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              }
+            ],
+            "transition_actions": 2
+          }
+        ],
+        "constraint_count": 13,
+        "input_sha256": "16cd8ce7b7deae24f130f868d50f0df2c8ee3b9e7caa343004086175cfe35363",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 998.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 20,
+        "wall_seconds": 0.0008103750005830079
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": "CARROT",
+            "kind": "PLANT",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": 5,
+            "remaining_crop_value": 5,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 0,
+        "intents": [
+          {
+            "animal": "GOOSE",
+            "daily_value": 100,
+            "identifier": "goose",
+            "purchase_day": 0
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 9
+      },
+      "name": "dig_low_value_crop",
+      "result": {
+        "assignments": [
+          {
+            "animal": "GOOSE",
+            "destroyed_crop_value": 5.0,
+            "distance": 0,
+            "intent": "goose",
+            "mode": "dig_crop",
+            "net_value": 992.0,
+            "placement_day": 0,
+            "position": [
+              4,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "DIG",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "CARROT"
+              },
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "BUILD_COOP",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              },
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "PLACE",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              }
+            ],
+            "transition_actions": 3
+          }
+        ],
+        "constraint_count": 12,
+        "input_sha256": "9ff7e9c4256a6f763900e93782f8b098196b44402cddc2fd8951b2d6445012f7",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 992.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 6,
+        "wall_seconds": 0.0003821669961325824
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": "STRAWBERRY",
+            "kind": "PLANT",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": 5,
+            "remaining_crop_value": 1000,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 0,
+        "intents": [
+          {
+            "animal": "GOOSE",
+            "daily_value": 100,
+            "identifier": "goose",
+            "purchase_day": 0
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 9
+      },
+      "name": "wait_high_value_crop",
+      "result": {
+        "assignments": [
+          {
+            "animal": "GOOSE",
+            "destroyed_crop_value": 0.0,
+            "distance": 0,
+            "intent": "goose",
+            "mode": "wait_crop",
+            "net_value": 498.0,
+            "placement_day": 5,
+            "position": [
+              4,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 5,
+                "operation": "BUILD_COOP",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              },
+              {
+                "action_count": 1,
+                "day": 5,
+                "operation": "PLACE",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              }
+            ],
+            "transition_actions": 2
+          }
+        ],
+        "constraint_count": 12,
+        "input_sha256": "f3077248df8f3d64b34f2f82ffe9308555d28eede56cdca15688c898b7b15ed2",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 498.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 6,
+        "wall_seconds": 0.0003518330049701035
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": null,
+            "kind": "COOP",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          },
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              4,
+              5
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 0,
+        "intents": [
+          {
+            "animal": "GOOSE",
+            "daily_value": 100,
+            "identifier": "goose",
+            "purchase_day": 0
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 9
+      },
+      "name": "reuse_matching_structure",
+      "result": {
+        "assignments": [
+          {
+            "animal": "GOOSE",
+            "destroyed_crop_value": 0.0,
+            "distance": 0,
+            "intent": "goose",
+            "mode": "use_structure",
+            "net_value": 999.0,
+            "placement_day": 0,
+            "position": [
+              4,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "PLACE",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "GOOSE"
+              }
+            ],
+            "transition_actions": 1
+          }
+        ],
+        "constraint_count": 13,
+        "input_sha256": "561974a21e928541f258e04a61bcd6bf30329d2c0d6a8f3e17dc137e84d9511b",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 999.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 20,
+        "wall_seconds": 0.0003794160147663206
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          },
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              5,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 0,
+        "intents": [
+          {
+            "animal": "COW",
+            "daily_value": 110,
+            "identifier": "cow",
+            "purchase_day": 0
+          },
+          {
+            "animal": "SHEEP",
+            "daily_value": 100,
+            "identifier": "sheep",
+            "purchase_day": 0
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 3
+      },
+      "name": "defer_for_action_capacity",
+      "result": {
+        "assignments": [
+          {
+            "animal": "COW",
+            "destroyed_crop_value": 0.0,
+            "distance": 0,
+            "intent": "cow",
+            "mode": "use_empty",
+            "net_value": 438.0,
+            "placement_day": 0,
+            "position": [
+              5,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "BUILD_PASTURE",
+                "position": [
+                  5,
+                  4
+                ],
+                "subject": "COW"
+              },
+              {
+                "action_count": 1,
+                "day": 0,
+                "operation": "PLACE",
+                "position": [
+                  5,
+                  4
+                ],
+                "subject": "COW"
+              }
+            ],
+            "transition_actions": 2
+          },
+          {
+            "animal": "SHEEP",
+            "destroyed_crop_value": 0.0,
+            "distance": 0,
+            "intent": "sheep",
+            "mode": "use_empty",
+            "net_value": 298.0,
+            "placement_day": 1,
+            "position": [
+              4,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 1,
+                "operation": "BUILD_PASTURE",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "SHEEP"
+              },
+              {
+                "action_count": 1,
+                "day": 1,
+                "operation": "PLACE",
+                "position": [
+                  4,
+                  4
+                ],
+                "subject": "SHEEP"
+              }
+            ],
+            "transition_actions": 2
+          }
+        ],
+        "constraint_count": 8,
+        "input_sha256": "5efa403878706e64fe21fe82c162bd648b76a634a167eeec66fa433c1e2675fe",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 736.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 16,
+        "wall_seconds": 0.0034647499851416796
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              0,
+              0
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          },
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              5,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 10
+          }
+        ],
+        "current_day": 0,
+        "daily_service_trips": 2,
+        "intents": [
+          {
+            "animal": "GOOSE",
+            "daily_value": 100,
+            "identifier": "late_goose",
+            "purchase_day": 10
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 20
+      },
+      "name": "future_central_land",
+      "result": {
+        "assignments": [
+          {
+            "animal": "GOOSE",
+            "destroyed_crop_value": 0.0,
+            "distance": 0,
+            "intent": "late_goose",
+            "mode": "future_land",
+            "net_value": 1098.0,
+            "placement_day": 10,
+            "position": [
+              5,
+              4
+            ],
+            "tasks": [
+              {
+                "action_count": 1,
+                "day": 10,
+                "operation": "BUILD_COOP",
+                "position": [
+                  5,
+                  4
+                ],
+                "subject": "GOOSE"
+              },
+              {
+                "action_count": 1,
+                "day": 10,
+                "operation": "PLACE",
+                "position": [
+                  5,
+                  4
+                ],
+                "subject": "GOOSE"
+              }
+            ],
+            "transition_actions": 2
+          }
+        ],
+        "constraint_count": 24,
+        "input_sha256": "ba67e6a5f744ac2a1f0a9ec2afd80625b1a03ac558803abd98d8fa1d006627e0",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 1098.0,
+        "rejected_intents": [],
+        "status": 0,
+        "success": true,
+        "variable_count": 22,
+        "wall_seconds": 0.00042141700396314263
+      },
+      "verification_errors": []
+    },
+    {
+      "input": {
+        "action_capacity": [
+          10
+        ],
+        "action_value": 1.0,
+        "build_actions": 1,
+        "cells": [
+          {
+            "crop": null,
+            "kind": "EMPTY",
+            "position": [
+              4,
+              4
+            ],
+            "release_day": null,
+            "remaining_crop_value": 0.0,
+            "unlock_day": 0
+          }
+        ],
+        "current_day": 29,
+        "daily_service_trips": 0,
+        "intents": [
+          {
+            "animal": "GOOSE",
+            "daily_value": 1,
+            "identifier": "late_goose",
+            "purchase_day": 29
+          }
+        ],
+        "placement_actions": 1,
+        "terminal_day": 29
+      },
+      "name": "skip_negative_late_animal",
+      "result": {
+        "assignments": [],
+        "constraint_count": 3,
+        "input_sha256": "7bd126967169f7b8513008f621eb8b4c75f6d419a6a9b1ddb6edff297c2ef474",
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_value": 0,
+        "rejected_intents": [
+          "late_goose"
+        ],
+        "status": 0,
+        "success": true,
+        "variable_count": 1,
+        "wall_seconds": 0.00027795799542218447
+      },
+      "verification_errors": []
+    }
+  ],
+  "live_agent_changed": false,
+  "maximum_mip_gap": 0.0,
+  "model_sha256": "03668b7ba1cc6e9cdad80c1c2da4b20e09a8388482c30cff43e39aa9ef08c768",
+  "realized_simulator_score": null,
+  "registered_seed": 3980000,
+  "schema": 1,
+  "scope": "agent2-space-planner-shadow",
+  "successful_cases": 8,
+  "total_solver_wall_seconds": 0.006087916000979021,
+  "verification_error_count": 0
+}
