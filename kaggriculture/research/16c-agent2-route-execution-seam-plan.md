@@ -60,7 +60,8 @@ farmer, then `hand-0`, `hand-1` and later hands.
 Convert the current handoff and board into executable `RouteTask` values:
 
 - current-day empty crop target: `PLANT`, then dependent `WATER`;
-- existing plant: required `WATER` and mature positive-yield `HARVEST`;
+- existing plant: required `WATER`, economically active `FERTILIZE` and mature
+  positive-yield `HARVEST`;
 - every weed: urgent `DIG`;
 - current animal space target: optional `DIG`, required structure build,
   `PLACE`, dependent `FEED` and dependent `CARE`;
@@ -75,9 +76,11 @@ across the expected state sequence. Exact task requirements and production
 match simulator semantics. Handoff market orders execute only at their exact
 source step and remain limited to ten entries.
 
-The provider does not add discretionary fertilizer use because the current
-handoff has no fertilizer intent. It also does not move or destroy a crop for
-a `wait_crop` target.
+The provider derives fertilizer timing from the crop specification and current
+plant state. An ongoing crop gets a fertilizer task only when the current
+three-day effect reaches its next production and the existing effect has
+expired. The task consumes one carried fertilizer. It also does not move or
+destroy a crop for a `wait_crop` target.
 
 ## Route lifecycle
 
@@ -118,6 +121,8 @@ Required gates:
 - Ruff passes for changed Python files;
 - one daily plan persists across expected progress;
 - unexpected topology or inventory changes rebuild before dispatch;
+- the real 39.16B replay parses all 720 observations and covers empty,
+  plant, structure, animal, weed, locked and multiple-unit states;
 - no control-arm fallback exists;
 - adversarial review returns `CLEAN`;
 - signed conventional commits;
