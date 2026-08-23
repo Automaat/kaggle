@@ -3421,3 +3421,60 @@ can Agent 2.0 play a complete 30-day game against frozen 1.14.0.
 Decision: accept the rolling contract. Continue with a real whole-farm backend,
 complete routes and an offline replay executor. Kaggle packaging is out of
 scope for this comparison.
+
+## Round 39.16B: offline execution and replay harness
+
+Status: accepted harness-only experiment. It makes no Agent 2.0 score claim.
+
+Plan commits: `a7b8a86`, `e92e100`, `4d362d7`. Implementation commit:
+`ce02405`. Review fix commit: `00923f5`.
+
+The harness accepts an in-process `OfflineActionProvider`, resets it at episode
+boundaries, caches exact duplicate observations without overage time and
+validates the simulator action envelope. Provider errors remain typed and do
+not fall back to frozen code.
+
+The registered smoke uses a fresh provider that delegates both planning and
+action selection to frozen 1.14.0. It runs both seat orders twice on seed
+3,980,000. This isolates full-season execution, deterministic replay storage
+and the future provider seam. It does not test Agent 2.0 logic.
+
+Registered command:
+
+```bash
+.venv/bin/python tools/run_offline_executor_smoke.py \
+  --output research/round39_16b_offline_executor.json \
+  --replay-dir replays/round39_16b
+```
+
+| Gate | Result |
+|:---|---:|
+| Registered full games | 4 |
+| Stored seat-order games | 2 |
+| Steps per replay | 720 |
+| Failed players | 0 |
+| Candidate reward, both seats | $59,949 |
+| Comparator reward, both seats | $59,949 |
+| Repeated run equal | yes |
+| Focused tests | 18 passed |
+| Full tests | 396 passed |
+| Deterministic SHA-256 | `c8a59d3476443cb74446d5b3191a5b126172d37312655b321345aa7b7843980f` |
+| Executor SHA-256 | `281d23af95ab9842d3da582d680ed3816c92259a035245872962bf4ba7b8bb5c` |
+
+The two deterministic gzip replays are 208,501 and 208,500 bytes. Their
+SHA-256 values are
+`25e1c50a1d55ece323f3b44726b39c248e5f38e569e1c67822367a7bae1349f1`
+and
+`ac7a54c156025b9161a0211177c51ef9015a653ebba1a958b7d1a752358dc945`.
+Only the random top-level environment UUID is replaced with a stable identity;
+all viewer fields and 720 steps remain intact.
+
+Adversarial review found that the runner trusted a hard-coded comparator hash
+without checking the loaded file. The final runner verifies frozen 1.14.0
+before starting a game. The final code and findings passes returned `CLEAN`.
+Ruff for changed files passes.
+
+Decision: accept the offline harness. The first real comparison will plug in
+the hybrid provider labelled `strategy-2.0-execution-1.14`, store its decision
+trace and reuse this exact two-seat replay path. The full-route provider remains
+a separate experiment.

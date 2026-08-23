@@ -1,0 +1,47 @@
+{
+  "comparator": {
+    "commit": "b74a3ea",
+    "path": "agents_1.0.x/v1_14_0_central_herd.py",
+    "sha256": "86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699"
+  },
+  "deterministic_sha256": "c8a59d3476443cb74446d5b3191a5b126172d37312655b321345aa7b7843980f",
+  "executor_sha256": "281d23af95ab9842d3da582d680ed3816c92259a035245872962bf4ba7b8bb5c",
+  "experiment": "round39_16b_offline_executor",
+  "games": [
+    {
+      "candidate_final_money": 59949.0,
+      "candidate_reward": 59949.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "comparator_final_money": 59949.0,
+      "comparator_reward": 59949.0,
+      "comparator_status": "DONE",
+      "replay": "round39_16b_smoke_vs_v1_14_0_3980000_seat_0.json.gz",
+      "replay_bytes": 208501,
+      "replay_sha256": "25e1c50a1d55ece323f3b44726b39c248e5f38e569e1c67822367a7bae1349f1",
+      "steps": 720
+    },
+    {
+      "candidate_final_money": 59949.0,
+      "candidate_reward": 59949.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "comparator_final_money": 59949.0,
+      "comparator_reward": 59949.0,
+      "comparator_status": "DONE",
+      "replay": "round39_16b_smoke_vs_v1_14_0_3980000_seat_1.json.gz",
+      "replay_bytes": 208500,
+      "replay_sha256": "ac7a54c156025b9161a0211177c51ef9015a653ebba1a958b7d1a752358dc945",
+      "steps": 720
+    }
+  ],
+  "kaggle_environments_version": "1.32.7",
+  "provider": {
+    "identity": "frozen-1.14-delegating-smoke",
+    "real_agent_2_backend": false
+  },
+  "repeated_run_equal": true,
+  "runner_sha256": "29deca17de12b63d6d63700f0acf38552abb35366540ade90ddbaf4870464812",
+  "seed": 3980000,
+  "status": "accepted-harness-only"
+}
