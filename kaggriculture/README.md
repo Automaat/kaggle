@@ -19,6 +19,7 @@ uv run python tools/bench.py main.py --pool default --held-out
 uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
+uv run python tools/scorecard.py champion champion --seeds 10 --output /tmp/scorecard.json
 uv run python tools/package_agent.py agents_1.0.x/v1_18_0_compounding_wheat /tmp/agent.tar.gz --stage 43 --candidate 1.18.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
@@ -37,6 +38,8 @@ Built-in opponents: `pass`, `random`, `starter`, `champion`. A callable, `.py` f
 | `tools/bench.py`       | Parallel seeded benchmark, paired and seat-swapped             |
 | `tools/bandit.py`      | Picks a configuration by sequential halving, with a seed floor |
 | `tools/labour.py`      | Unit-turns per tile-day, by crop and by animal                 |
+| `tools/game_metrics.py` | Agent-independent metrics collector and report aggregation    |
+| `tools/scorecard.py`   | Paired multi-game scorecard for any supported agent            |
 | `tools/losses.py`      | Units lost: dead plants, unharvested yield, shed overflow      |
 | `tools/trace.py`       | Per-day price and money trace                                  |
 | `tools/sweep.py`       | Crop-mix comparison                                            |
@@ -98,6 +101,12 @@ Read the opponent on the header line of every bench run. A merge once restored a
 The champion is the gate, not the whole test. It is a mirror, so a candidate can win the mirror by exploiting the champion's own glut curve and still lose to a different strategy. Confirm every kept change on `--pool default --held-out` before freezing a new version.
 
 `tools/bandit.py` picks between whole configurations rather than one knob at a time, because land, hands and mix only win together. It keeps a floor of 40 paired seeds per arm in the first round, ranks on the paired money difference rather than match points, scores against the pool rather than the mirror, and confirms the survivor on a fresh seed block. A herd of 6 cows and 6 sheep won three halving rounds at 94% and then failed that confirmation, which is what the rule is for.
+
+## Game scorecard
+
+`tools.game_metrics.MetricsCollector` wraps any callable agent without changing its policy. It records state before every action, reconciles the result on the next observation and accepts the final state through `finish`. The JSON-compatible report contains outcome, capital, field, crop, animal, fertilizer, labour, logistics, market, efficiency and daily sections.
+
+`tools/scorecard.py` loads every agent form supported by `tools/runner.py`, runs both seats on every seed and aggregates every numeric metric with a paired-seed 95% confidence margin. The JSON output keeps every episode report and the daily aggregate. Market volume is labeled `requested` and revenue is labeled `quoted` because the shared lockstep market can change the execution price. Shed overflow is an exposure estimate after unit actions and before the market and end-of-day drop.
 
 ## Findings from the simulator
 
