@@ -3311,3 +3311,68 @@ Only then should a separate arm re-solve and execute a rolling daily plan.
 
 Decision: keep the day-0 MILP portfolio as a positive candidate. Do not release
 it or enable continuous control from this two-game result.
+
+## Round 39.11: standalone land and hiring optimizer
+
+Status: accepted shadow-only research optimizer. It changes no live-agent
+action and makes no simulator-score claim.
+
+Plan commit: `a4ce127`. Implementation commit: `8ed62c3`.
+
+The hourly SciPy MILP tests the Stage F mechanisms on one shared registered
+input in the required order: baseline, land-only, hire-only and combined. Land
+uses the accepted sequential prices `$1,000`, `$2,000` and `$4,000`, adds
+exactly 25 tiles per quadrant and becomes available at the next observation.
+Hiring uses the accepted Fibonacci marginal cost from current `hires_today`.
+A hand becomes available at the next observation and disappears after hour 23,
+so a late hire receives only its actual remaining same-day capacity.
+
+The model constrains useful work by registered work opportunities, base unit
+capacity and a separate executor cap. An unused tile or theoretical hand turn
+has zero value. Every investment consumes one remaining market-order slot.
+Fixed cash flow arrives before the registered investment subsequence, every
+ordered purchase preserves an `$800` cash reserve, and work value enters only
+at terminal payback. It cannot finance an earlier purchase.
+
+Registered command:
+
+```bash
+.venv/bin/python -m tools.economics.run_land_hire_optimizer \
+  --time-limit 120 --mip-rel-gap 0 \
+  --output research/round39_11_land_hire_optimizer_seed_3990000.json
+```
+
+| Arm | Investments | Cost | Forecast cash | Increment vs baseline | Wall time |
+|:---|:---|---:|---:|---:|---:|
+| Baseline | none | $0 | $9,720 | $0 | 0.001 s |
+| Land-only | one quadrant | $1,000 | $9,980 | +$260 | 0.055 s |
+| Hire-only | 14 hires | $66 | $13,914 | +$4,194 | 0.131 s |
+| Combined | two quadrants, 15 hires | $3,069 | $16,401 | +$6,681 | 0.395 s |
+
+All four arms finished with solver status optimal and relative gap `0.0`.
+Independent reconstruction found zero errors. It replays every ordered land
+and hire purchase through accepted A1a, checks the daily A1b/A1d hand reset,
+and checks next-observation availability, slots, reserve, work and terminal
+cash. Two runs produced the same canonical result after solver wall time was
+removed.
+
+| Gate | Result |
+|:---|---:|
+| Land-only variables / constraints | 212 / 321 |
+| Hire-only variables / constraints | 671 / 810 |
+| Combined variables / constraints | 830 / 919 |
+| Unit and registered tests | 23 passed |
+| Full suite | 331 passed |
+| Post-solve verification errors | 0 |
+| Input SHA-256 | `59b64758be01041ef943fc00353a3afdc5305d1633be7b06e46828cd328cbfd3` |
+| Model SHA-256 | `46587199d21608e64f5de8e5d39c6fddc9566cd77d670823e3fa4f2e568ebb3f` |
+| Accepted A1a SHA-256 | `879b055b62775b880cdbb08144bd59ef73a3184b5f540ecc045f84e79df17bff` |
+
+The positive values are conditional forecasts under supplied work demand,
+executor capacity and terminal value. They are not realized money, a route
+feasibility result or a comparison with frozen 1.14.0. The next gate must
+calibrate these inputs on matched executor states and replay selected first
+decisions before Stage F can control an action.
+
+Decision: keep the optimizer as the standalone Stage F shadow model. Do not
+promote its registered choices to the runtime or make a score claim.
