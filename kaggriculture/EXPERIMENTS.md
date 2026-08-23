@@ -3476,3 +3476,36 @@ The selected stockless policy was neutral against 1.16.0.
 | 50 tiles | 40 | -$721 +/- $971 | 42% | 0 |
 
 The source is `agents_1.0.x/v1_17_0_age_aware_herd`. Exact archive validation compared 143,800 actions over 200 episodes and found zero mismatches and zero failures. Decision p99 was 33.11 ms against the one-second limit. The full suite passed 325 tests. The archive SHA-256 is `fb7cc7b122fe36994f27974a0c92785307061afe02c0ad0d98b0ec4f0703595e`. It is a local release only and has not been sent to Kaggle. Future wheat still uses one current quote; test the buy curve independently.
+
+## Round 43 bounded reinvestment and release 1.18.0
+
+Status: accepted and released locally as 1.18.0. All work used the isolated `kaggriculture-compounding-round43` worktree.
+
+Static early plant caps and a permanent thirteenth hand failed. A hand cap of 13 lost $1,444 +/- $2,861. Early caps from 46 through 54 lost between $3,932 and $12,522. Permanent assets spent cash before their complete production and service chain could repay it.
+
+A tracked cohort changed the result. The planner opens a temporary cap only on days 11 through 13, forces the extra positions to one short crop and then returns to the normal cap. The harvested positions are not refilled by this rule.
+
+Strawberry cohorts did not confirm. A four-plant cohort first scored +$1,507, then scored -$412 +/- $1,553 on a fresh block. It increased movement and displaced tomato, milk and later crop revenue. Wheat used the free field and also supplied the herd.
+
+| Wheat cohort | Paired seeds | Delta | Points |
+|---:|---:|---:|---:|
+| 6 | 40 | +$857 +/- $1,008 | 66% |
+| 10 | 20 | +$339 +/- $1,325 | 55% |
+| 12 | 40 | +$736 +/- $1,227 | 70% |
+| 15 | 40 | +$691 +/- $1,380 | 64% |
+| 18 | 20 | +$1,052 +/- $1,509 | 57% |
+| 21, full 63-plant cap | 20 | +$151 +/- $795 | 60% |
+
+The selected 12-plant cohort raised productive occupancy from 69.6% to 72.0% in the mechanism probe. It planted 11.7 wheat tiles on average, raised work from 30.4% to 31.3% and lowered idle time from 21.5% to 19.8%. Feed misses stayed at 10.0% and care misses improved from 10.9% to 10.7%. Full physical occupancy was neutral because the last tasks displaced higher-value work.
+
+The first cash gate reserved the most expensive crop seed while the margin omitted the selected crop's seed cost. The corrected gate uses 12 wheat seeds, keeps $400 cash and subtracts $120 from projected margin. The final direct confirmation used 200 fresh paired seeds `4301550..4301749`.
+
+| Games | Wins | Points | Paired delta | Failures |
+|---:|---:|---:|---:|---:|
+| 400 | 276 | 69% | **+$1,517 +/- $435** | 0 |
+
+The 50-tile regression was action-identical at $0 +/- $0 over 40 paired seeds. The held-out regression pool used ten paired seeds per opponent. Version 1.18.0 scored 97% points, won 409 of 420 games and was positive against all 21 opponents.
+
+Fertilizer was already active in the policy. Across ten recent ladder games it executed 1,009 of 1,012 requested fertilizer actions: 944 on strawberry and 65 on tomato. State transitions showed 1,294 doubled production increments. Wheat was not fertilized. Fertilizing only the new wheat cohort scored -$86 +/- $678. Fertilizing every wheat crop with owned fertilizer scored -$950 +/- $1,298. Both variants were rejected because their extra work displaced more valuable tasks.
+
+The release source is `agents_1.0.x/v1_18_0_compounding_wheat`. Exact archive validation compared 143,800 actions over 200 episodes and found zero mismatches and zero failures. Decision p99 was 7.57 ms. The full suite passed 336 tests. The archive SHA-256 is `faa8c73a9d5276d2487ef70940f7a38c36e436b66a95a6a2fd2b1c3e88802e13`. It is a local release and has not been sent to Kaggle.

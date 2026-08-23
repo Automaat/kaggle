@@ -49,6 +49,12 @@ class ScalingProbe:
         self.counts["hire_orders"] += sum(
             order and order[0] == "HIRE" for order in action.get("market", [])
         )
+        for order in action.get("market", []):
+            if order and order[0] == "SELL":
+                item, amount = order[1], order[2]
+                self.counts["requested_sold:" + item] += amount
+                price = obs["market"]["prices"].get(item, 0)
+                self.counts["quoted_revenue:" + item] += amount * price
         self.counts["carried_wheat_turns"] += sum(
             inventory.get("WHEAT", 0) > 0 for inventory in inventories
         )
@@ -84,6 +90,10 @@ class ScalingProbe:
             owned = _owned_tiles(farm)
             self.counts["owned_tile_days"] += len(owned)
             self.counts["productive_tile_days"] += sum(_productive(tile) for tile in owned)
+            self.counts[f"money:{obs['day']}"] += farm["money"]
+            for tile in owned:
+                if isinstance(tile, dict) and tile.get("kind") == "PLANT":
+                    self.counts[f"plants:{obs['day']}:{tile['crop']}"] += 1
 
         if obs["hour"] == 23:
             self.counts["eod_calls"] += 1
@@ -146,7 +156,7 @@ def summarize(rows):
     margin = 0.0
     if len(paired) > 1:
         margin = 1.96 * statistics.stdev(paired) / len(paired) ** 0.5
-    return {
+    summary = {
         "seeds": len(paired),
         "mean_delta": statistics.mean(paired) if paired else 0.0,
         "margin": margin,
@@ -169,6 +179,10 @@ def summarize(rows):
         "eod_wheat": _rate(total, "eod_wheat", "eod_calls"),
         "failures": total["failures"],
     }
+    for key, value in total.items():
+        if key.startswith(("requested_sold:", "quoted_revenue:", "money:", "plants:")):
+            summary[key] = value / max(1, len(rows))
+    return summary
 
 
 def _arguments():
@@ -208,6 +222,9 @@ def main():
     print(f"  EOD carriers : {result['eod_carriers']:.2f}")
     print(f"  EOD wheat    : {result['eod_wheat']:.2f}")
     print(f"  failures     : {result['failures']}")
+    for key in sorted(result):
+        if key.startswith(("requested_sold:", "quoted_revenue:", "money:", "plants:")):
+            print(f"  {key:<20s}: {result[key]:.1f}")
 
 
 if __name__ == "__main__":

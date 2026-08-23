@@ -19,7 +19,7 @@ uv run python tools/bench.py main.py --pool default --held-out
 uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
-uv run python tools/package_agent.py agents_1.0.x/v1_17_0_age_aware_herd /tmp/agent.tar.gz --stage 42.8 --candidate 1.17.0
+uv run python tools/package_agent.py agents_1.0.x/v1_18_0_compounding_wheat /tmp/agent.tar.gz --stage 43 --candidate 1.18.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
 ```
@@ -57,15 +57,15 @@ Agents follow semantic versioning. `0.N.0` is the historical line: one minor per
 
 A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0 is the first such change: the farm buys a quadrant, staffs it with 12 hands and runs a larger herd, which no amount of tuning had ever made pay. It comes from measuring the labour cost of a tile and from 26 real ladder replays, not from another self-play sweep.
 
-1.17.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
+1.18.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.17.0)
+## Current agent (1.18.0)
 
-The local champion is `agents_1.0.x/v1_17_0_age_aware_herd`. It keeps the proven 75-tile, 12-hand and 42-to-48 plant schedule from 1.16.0. It prices each animal from visible shop demand, sale prices, purchase cost, wheat cost and service work. It now counts the remaining production of each owned animal from its age and production phase. Product that can be sold before a new animal starts production does not depress the new animal's sale price. Twelve animals remain the execution limit. The selected mix changes between cows and sheep. Geese still require a positive full net margin.
+The local champion is `agents_1.0.x/v1_18_0_compounding_wheat`. It keeps the 75-tile, 12-hand and dynamic herd policy from 1.17.0. When the third quadrant is ready, it admits one bounded cohort of 12 wheat plants above the early 42-plant cap. The cohort is not refilled after day 13. It uses existing hands and produces feed for the herd. Admission uses the selected crop's seed cost and keeps the normal cash reserve.
 
-Version 1.16.0 remains the measured score gain over 1.15.0: 64% points and **+$2,268 +/- $752** over 200 fresh paired seeds. The age-aware 1.17.0 change was neutral against 1.16.0. On 75 tiles it scored -$36 +/- $1,198 over 40 fresh paired seeds. On 50 tiles it scored -$721 +/- $971 over 40 fresh paired seeds. Both tests had zero failures. Version 1.17.0 is a local release and has not been sent to Kaggle.
+Version 1.18.0 scored 69% points and **+$1,517 +/- $435** against 1.17.0 over 200 fresh paired seeds. It won 276 of 400 games with zero failures. The 50-tile regression was action-identical: $0 +/- $0 over 40 paired seeds. Against the 21-opponent regression pool it scored 97% points, won 409 of 420 games and was positive against every opponent.
 
-The source directory and packed archive are behavior-identical. Exact validation compared 143,800 actions over 200 episodes and found zero mismatches and zero failures. The full test suite has 325 passing tests. The archive is deterministic and has SHA-256 `fb7cc7b122fe36994f27974a0c92785307061afe02c0ad0d98b0ec4f0703595e`.
+The source directory and packed archive are behavior-identical. Exact validation compared 143,800 actions over 200 episodes and found zero mismatches and zero failures. Decision p99 was 7.57 ms against the one-second limit. The full suite has 336 passing tests. The archive is deterministic and has SHA-256 `faa8c73a9d5276d2487ef70940f7a38c36e436b66a95a6a2fd2b1c3e88802e13`.
 
 ## Previous 1.x strategy
 
@@ -120,13 +120,13 @@ The champion is the gate, not the whole test. It is a mirror, so a candidate can
 
 The plan for the next version is [agents_1.0.x/PLAN.md](agents_1.0.x/PLAN.md), and the replay track it leans on is [replays_kaggle/PLAN.md](replays_kaggle/PLAN.md). See [EXPERIMENTS.md](EXPERIMENTS.md) for the full list. The open leads, in order:
 
-1. Price every added crop with its route insertion cost and the animal work it displaces.
-2. Remove late carried-wheat delivery failures without concentrating feed in one worker.
-3. Test the fourth quadrant only after the full 75-tile portfolio has positive marginal value.
-4. Submit weekly. The ladder is the only gate that is not our own mirror.
+1. Build a full-day route for every unit and replan only for a missed deadline.
+2. Measure money, field, crop, animal, market, labour and loss metrics for every version.
+3. Price every added crop with its route insertion cost and the animal work it displaces.
+4. Test the fourth quadrant only after the 75-tile route planner improves score.
 
 ## Submit
 
 ```bash
-uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_17_0_age_aware_herd.tar.gz -m "1.17.0 age-aware demand herd"
+uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_18_0_compounding_wheat.tar.gz -m "1.18.0 bounded wheat cohort"
 ```
