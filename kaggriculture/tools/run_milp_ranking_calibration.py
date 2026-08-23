@@ -173,7 +173,12 @@ def spearman(values, outcomes):
 
 def summarize(forecasts, games):
     names = tuple(name for name, _counts in PORTFOLIOS)
-    forecast_values = tuple(forecasts[name]["terminal_cash"] for name in names)
+    feasible_names = tuple(
+        name for name in names if forecasts[name]["terminal_cash"] is not None
+    )
+    forecast_values = tuple(
+        forecasts[name]["terminal_cash"] for name in feasible_names
+    )
     groups = []
     for seed in SEEDS:
         for seat in (0, 1):
@@ -183,22 +188,32 @@ def summarize(forecasts, games):
                 if game["seed"] == seed and game["candidate_seat"] == seat
             ]
             indexed = {game["portfolio"]: game for game in selected}
-            outcomes = tuple(indexed[name]["candidate_reward"] for name in names)
-            top_index = max(range(len(names)), key=lambda index: forecast_values[index])
-            best = max(outcomes)
-            worst = min(outcomes)
-            regret = best - outcomes[top_index]
+            outcomes = {
+                name: indexed[name]["candidate_reward"] for name in names
+            }
+            feasible_outcomes = tuple(outcomes[name] for name in feasible_names)
+            top_index = max(
+                range(len(feasible_names)),
+                key=lambda index: forecast_values[index],
+            )
+            forecast_top = feasible_names[top_index]
+            best = max(outcomes.values())
+            worst = min(outcomes.values())
+            regret = best - outcomes[forecast_top]
             groups.append(
                 {
                     "seed": seed,
                     "candidate_seat": seat,
-                    "spearman": spearman(forecast_values, outcomes),
-                    "forecast_top": names[top_index],
-                    "realized_top": names[max(range(len(names)), key=outcomes.__getitem__)],
+                    "spearman": spearman(forecast_values, feasible_outcomes)
+                    if len(feasible_names) > 1
+                    else None,
+                    "ranked_portfolios": feasible_names,
+                    "forecast_top": forecast_top,
+                    "realized_top": max(names, key=outcomes.__getitem__),
                     "top_regret": regret,
                     "normalized_top_regret": regret / (best - worst) if best > worst else 0.0,
-                    "forecast_top_minus_frozen": outcomes[top_index]
-                    - outcomes[names.index("frozen-melon")],
+                    "forecast_top_minus_frozen": outcomes[forecast_top]
+                    - outcomes["frozen-melon"],
                 }
             )
     realized_means = {
@@ -213,6 +228,7 @@ def summarize(forecasts, games):
     absolute_errors = tuple(
         abs(forecasts[game["portfolio"]]["terminal_cash"] - game["candidate_reward"])
         for game in games
+        if forecasts[game["portfolio"]]["terminal_cash"] is not None
     )
     planned_units = sum(sum(counts) for _name, counts in PORTFOLIOS) * len(SEEDS) * 2
     executed_units = 0
@@ -229,9 +245,12 @@ def summarize(forecasts, games):
     )
     aggregate_spearman = spearman(
         forecast_values,
-        tuple(realized_means[name] for name in names),
-    )
+        tuple(realized_means[name] for name in feasible_names),
+    ) if len(feasible_names) > 1 else None
     solver_failures = sum(not value["success"] for value in forecasts.values())
+    verification_error_count = sum(
+        len(value.get("verification_errors", ())) for value in forecasts.values()
+    )
     simulator_failures = sum(
         game["candidate_status"] != "DONE" or game["champion_status"] != "DONE"
         for game in games
@@ -239,6 +258,11 @@ def summarize(forecasts, games):
     metrics = {
         "initial_regime_mean_absolute_terminal_cash_error": sum(absolute_errors)
         / len(absolute_errors),
+        "terminal_cash_error_observations": len(absolute_errors),
+        "ranked_portfolio_count": len(feasible_names),
+        "unranked_infeasible_portfolios": tuple(
+            name for name in names if name not in feasible_names
+        ),
         "mean_group_spearman": sum(group_spearman) / len(group_spearman)
         if group_spearman
         else None,
@@ -257,6 +281,7 @@ def summarize(forecasts, games):
         "planned_versus_executed_ratio": executed_units / planned_units,
         "exact_portfolio_executions": exact_executions,
         "solver_failures": solver_failures,
+        "verification_error_count": verification_error_count,
         "simulator_failures": simulator_failures,
         "solver_timeouts": sum(
             not value["success"] and "time" in value["message"].lower()
@@ -265,6 +290,7 @@ def summarize(forecasts, games):
     }
     gates = {
         "all_solver_runs_optimal": solver_failures == 0
+        and verification_error_count == 0
         and all(value["mip_gap"] == 0 for value in forecasts.values()),
         "all_simulator_games_done": simulator_failures == 0,
         "planned_versus_executed_at_least_0_90": metrics[
@@ -393,9 +419,7 @@ def main():
     replay_dir.mkdir(parents=True, exist_ok=True)
     result = run(args.output, replay_dir, args.time_limit, args.mip_rel_gap)
     print(json.dumps({"metrics": result["metrics"], "gates": result["gates"]}, indent=2))
-    if result["metrics"]["solver_failures"] or result["metrics"][
-        "simulator_failures"
-    ]:
+    if result["metrics"]["simulator_failures"]:
         raise SystemExit(1)
 
 

@@ -97,3 +97,39 @@ def test_summary_calculates_execution_and_blocking_gates(monkeypatch):
     assert result["metrics"]["mean_normalized_top_regret"] == 0.0
     assert not result["a2b_promoted"]
     assert not result["gates"]["intermediate_day_calibration_complete"]
+
+
+def test_summary_excludes_infeasible_portfolio_from_rank(monkeypatch):
+    monkeypatch.setattr(calibration, "SEEDS", (1,))
+    forecasts = {
+        name: {
+            "terminal_cash": None if name == "all-strawberry" else float(index),
+            "success": name != "all-strawberry",
+            "mip_gap": None if name == "all-strawberry" else 0.0,
+            "message": "infeasible" if name == "all-strawberry" else "optimal",
+        }
+        for index, (name, _counts) in enumerate(calibration.PORTFOLIOS)
+    }
+    games = []
+    for seat in (0, 1):
+        for index, (name, counts) in enumerate(calibration.PORTFOLIOS):
+            requested = calibration._requested_counts(counts)
+            games.append(
+                {
+                    "portfolio": name,
+                    "seed": 1,
+                    "candidate_seat": seat,
+                    "candidate_reward": float(index),
+                    "candidate_status": "DONE",
+                    "champion_status": "DONE",
+                    "requested_day_1_crops": requested,
+                    "executed_day_1_crops": requested,
+                }
+            )
+    result = calibration.summarize(forecasts, games)
+    assert result["metrics"]["solver_failures"] == 1
+    assert result["metrics"]["ranked_portfolio_count"] == 4
+    assert result["metrics"]["unranked_infeasible_portfolios"] == (
+        "all-strawberry",
+    )
+    assert not result["gates"]["all_solver_runs_optimal"]
