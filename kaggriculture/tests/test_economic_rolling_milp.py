@@ -16,7 +16,6 @@ CropDecision = oracle.CropDecision
 OracleResult = oracle.OracleResult
 input_sha256 = oracle.input_sha256
 RollingMilpStrategy = rolling.RollingMilpStrategy
-_reserved_herd_positions = rolling._reserved_herd_positions
 build_oracle_input = rolling.build_oracle_input
 
 
@@ -91,7 +90,7 @@ def test_live_adapter_builds_exact_current_crop_state():
     assert data.current_day == 0
     assert data.cash == 3000
     assert data.cash_reserve == 400
-    assert data.tile_capacity == (12,) * 30
+    assert data.tile_capacity == (24,) * 30
     assert data.crop_storage_capacity == (98,) * 30
     assert len(data.existing_plants) == 1
     assert data.existing_plants[0].position == (0, 0)
@@ -119,14 +118,12 @@ def test_strategy_solves_once_per_day_and_keeps_targets_stable():
         verifier=lambda data, result: (),
     )
     first = planner.prepare(_world())
-    assert len(first.targets) == 13
+    assert len(first.targets) == 25
     assert sum(crop == "CARROT" for _x, _y, crop in first.targets) == 9
     assert sum(crop == "MELON" for _x, _y, crop in first.targets) == 4
-    positions = {(x, y) for x, y, _crop in first.targets}
-    assert not positions & _reserved_herd_positions(10)
     occupied = tuple((x, y) for x, y, _crop in first.targets[:2])
     second = planner.prepare(_world(step=1, filled=occupied))
-    assert len(second.targets) == 11
+    assert len(second.targets) == 23
     assert calls == [(0, 20, 0.01)]
     planner.prepare(_world(step=24, filled=occupied))
     assert calls == [(0, 20, 0.01), (1, 20, 0.01)]
@@ -144,7 +141,18 @@ def test_failed_daily_solve_returns_frozen_strategy():
     assert not planner.records[0].success
 
 
-def test_released_existing_crop_tile_gets_deferred_target():
+def test_successful_empty_plan_blocks_frozen_crop_targets():
+    planner = RollingMilpStrategy(
+        Strategy,
+        solver=lambda data, time_limit, gap: _result(data),
+        verifier=lambda data, result: (),
+    )
+    strategy = planner.prepare(_world())
+    assert len(strategy.targets) == 25
+    assert all(crop is None for _x, _y, crop in strategy.targets)
+
+
+def test_released_existing_crop_tile_gets_deferred_policy_target():
     calls = []
 
     def solver(data, time_limit, gap):
@@ -161,10 +169,10 @@ def test_released_existing_crop_tile_gets_deferred_target():
         verifier=lambda data, result: (),
     )
     before_harvest = planner.prepare(_world(plant=(0, 0)))
-    assert len(before_harvest.targets) == 12
+    assert len(before_harvest.targets) == 24
     after_harvest = planner.prepare(_world(step=1))
-    assert len(after_harvest.targets) == 13
-    assert (0, 0, "CARROT") in after_harvest.targets
+    assert len(after_harvest.targets) == 25
+    assert any((x, y) == (0, 0) for x, y, _crop in after_harvest.targets)
     assert calls == [0]
 
 

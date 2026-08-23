@@ -15,7 +15,6 @@ from .milp_oracle import (
 
 LAST_DAY = 29
 SHED_CAPACITY = 100
-FROZEN_HERD_TILES = 12
 
 
 @dataclass(frozen=True, slots=True)
@@ -45,27 +44,12 @@ def _registered_wheat_demand(day):
     return 12
 
 
-def _reserved_herd_positions(size):
-    half = size // 2
-    return frozenset(
-        sorted(
-            ((x, y) for y in range(half) for x in range(half)),
-            key=lambda position: (
-                abs(position[0] - (half - 1))
-                + abs(position[1] - (half - 1)),
-                position,
-            ),
-        )[:FROZEN_HERD_TILES]
-    )
-
-
 def _empty_crop_positions(tiles):
-    reserved = _reserved_herd_positions(len(tiles))
     return tuple(
         (x, y)
         for y, row in enumerate(tiles)
         for x, tile in enumerate(row)
-        if tile is None and (x, y) not in reserved
+        if tile is None
     )
 
 
@@ -143,11 +127,10 @@ def _target_counts(decisions, day):
 def _target_map(tiles, counts, released_positions=()):
     size = len(tiles)
     half = size // 2
-    reserved = _reserved_herd_positions(size)
-    positions = sorted(
+    crop_positions = sorted(
         {
             *_empty_crop_positions(tiles),
-            *(position for position in released_positions if position not in reserved),
+            *released_positions,
         },
         key=lambda position: (
             min(
@@ -162,6 +145,13 @@ def _target_map(tiles, counts, released_positions=()):
             position,
         ),
     )
+    all_positions = {
+        (x, y)
+        for y, row in enumerate(tiles)
+        for x, tile in enumerate(row)
+        if tile is None
+    }
+    all_positions.update(released_positions)
     crops = sorted(
         (crop for crop, quantity in counts for _ in range(quantity)),
         key=lambda crop: (
@@ -169,7 +159,14 @@ def _target_map(tiles, counts, released_positions=()):
             crop,
         ),
     )
-    return tuple(zip(positions[: len(crops)], crops))
+    selected = tuple(
+        (position, crops[index] if index < len(crops) else None)
+        for index, position in enumerate(crop_positions)
+    )
+    covered = frozenset(position for position, _crop in selected)
+    return selected + tuple(
+        (position, None) for position in sorted(all_positions - covered)
+    )
 
 
 def _released_positions(decisions, day):
@@ -199,11 +196,13 @@ class RollingMilpStrategy:
         self.records = []
         self._day = None
         self._targets = ()
+        self._controlled = False
 
     def reset(self):
         self.records.clear()
         self._day = None
         self._targets = ()
+        self._controlled = False
 
     def prepare(self, world):
         day = world.step // 24
@@ -216,7 +215,7 @@ class RollingMilpStrategy:
             for (x, y), crop in self._targets
             if tiles[y][x] is None
         )
-        return self.strategy_type(targets) if targets else None
+        return self.strategy_type(targets) if self._controlled else None
 
     def _solve_day(self, world, tiles):
         day = world.step // 24
@@ -228,6 +227,7 @@ class RollingMilpStrategy:
         except Exception as error:
             self._day = day
             self._targets = ()
+            self._controlled = False
             self.records.append(
                 DailySolveRecord(
                     day,
@@ -250,6 +250,7 @@ class RollingMilpStrategy:
         releases = _released_positions(result.decisions, day) if result.success else ()
         self._day = day
         self._targets = _target_map(tiles, counts, releases) if not errors else ()
+        self._controlled = result.success and not errors
         self.records.append(
             DailySolveRecord(
                 day,

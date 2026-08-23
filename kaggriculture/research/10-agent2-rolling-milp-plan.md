@@ -32,8 +32,8 @@ At the first observation of each day, convert the live state into
 - exact source step, current money and a reserve capped by current money;
 - crop seeds and crop goods in the shed;
 - every standing plant with exact position and biological counters;
-- current empty unlocked crop positions after the frozen 12 central herd
-  reservations;
+- all current empty unlocked positions, without reservations for animals that
+  do not exist yet;
 - fixed remaining crop action capacity;
 - the registered absolute-day wheat demand path;
 - current crop storage capacity after noncrop shed contents;
@@ -52,9 +52,11 @@ gap, model size, input hash, forecast terminal cash and planned current-day
 crop counts.
 
 Convert only decisions with `plant_day == current_day` into target cells.
-Assign shorter-lived crops nearer the shed. Keep the target-to-cell mapping
-stable during the day and remove a target after its cell becomes occupied.
-Return no override when the solve fails or selects no current-day crop.
+Assign shorter-lived crops nearer the shed. Set every other current empty cell
+to an explicit empty crop target, while preserving an animal that the frozen
+executor is buying now. Keep the target-to-cell mapping stable during the day
+and remove a target after its cell becomes occupied. Return no override only
+when the solve fails.
 
 Do not re-solve after a normal turn, purchase, movement or planting action.
 The next required solve is the first observation of the next day.
