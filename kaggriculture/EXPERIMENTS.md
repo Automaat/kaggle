@@ -3378,3 +3378,46 @@ Decision: reject the current crop-only MILP as a portfolio ranker. Do not build
 rolling daily control from it. First add animal revenue and repeated ongoing
 crop harvest cash flows, then recalibrate. Land and hiring belong in later
 separate model extensions after the ranking defect is fixed.
+
+## Round 39.12: crop model v2 ongoing schedules
+
+Status: mechanics accepted, ranking arm rejected. This is an isolated forecast
+experiment and does not change live agent actions.
+
+Plan commit: `4ed698d`. Implementation commit: `ca82b68`.
+
+The model replaces one terminal harvest for tomato and strawberry with complete
+production and harvest schedules. Each option applies the four-unit held-yield
+cap between harvests, enumerates the useful two-application fertilizer schedule,
+charges every water, fertilizer and harvest action, and adds every harvested
+batch to crop inventory on its exact day. Daily fertilizer stock, free supply,
+purchases, market orders, shed occupancy and cash are conserved. Signed daily
+external cash flow remains the integration boundary for the animal, land and
+hiring models.
+
+The isolated arm keeps the Round 39.9a input unchanged: zero animal income, the
+registered feed demand and no free fertilizer. It reuses the exact 30 simulator
+games from Round 39.9a because the tested day-0 portfolios and live agents are
+unchanged. Source result SHA-256 is
+`4e60904968b5962e29d82bb4f5388bee2a43703d560f0b3f0b76917c0c974f29`.
+
+| Portfolio | Forecast terminal cash |
+|:---|---:|
+| Frozen 13 melon | $36,036 |
+| MILP carrot and melon | $36,096 |
+| 13 carrot | $36,083 |
+| 13 strawberry | $2,744 |
+| Mixed | $28,834 |
+
+All five solves are optimal at gap `0.0`, with zero reconstruction errors.
+All-strawberry is now feasible and the aggregate portfolio Spearman improves
+from `0.000` to `0.500`. Mean matched-group Spearman is only `0.167`, normalized
+top regret is `0.315`, and the forecast top still loses to frozen melon by
+$11,478 on average. Mean terminal-cash error increases to $42,955 because the
+input still charges feed but supplies no animal revenue.
+
+All 325 tests and Ruff for changed files pass before the result run.
+
+Decision: keep the corrected ongoing-crop mechanics. Reject this arm as an
+economic ranking model. Next connect the separately verified animal plan's
+feed, fertilizer and net cash paths, then repeat the same calibration gates.

@@ -1,0 +1,1408 @@
+{
+  "a2b_promoted": false,
+  "forecasts": {
+    "all-carrot": {
+      "counts": {
+        "CARROT": 13
+      },
+      "decisions": [
+        {
+          "count": 1,
+          "crop": "WHEAT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              4
+            ]
+          ],
+          "plant_day": 25,
+          "sale_day": 29,
+          "yield_per_unit": 4
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 2,
+          "harvests": [
+            [
+              2,
+              2
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 2,
+          "yield_per_unit": 2
+        },
+        {
+          "count": 12,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 3,
+          "harvests": [
+            [
+              3,
+              3
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 6,
+          "harvests": [
+            [
+              6,
+              3
+            ]
+          ],
+          "plant_day": 3,
+          "sale_day": 6,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 9,
+          "harvests": [
+            [
+              9,
+              3
+            ]
+          ],
+          "plant_day": 6,
+          "sale_day": 9,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              16,
+              3
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 19,
+          "harvests": [
+            [
+              19,
+              3
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 25,
+          "harvests": [
+            [
+              25,
+              3
+            ]
+          ],
+          "plant_day": 22,
+          "sale_day": 25,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              3
+            ]
+          ],
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 9,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              3
+            ]
+          ],
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 12,
+          "harvests": [
+            [
+              12,
+              6
+            ]
+          ],
+          "plant_day": 2,
+          "sale_day": 12,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 10,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 13,
+          "harvests": [
+            [
+              13,
+              6
+            ]
+          ],
+          "plant_day": 3,
+          "sale_day": 13,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 19,
+          "harvests": [
+            [
+              19,
+              6
+            ]
+          ],
+          "plant_day": 9,
+          "sale_day": 19,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 22,
+          "harvests": [
+            [
+              22,
+              6
+            ]
+          ],
+          "plant_day": 12,
+          "sale_day": 22,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              6
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 5,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              6
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              6
+            ]
+          ],
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 33083.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 36083.0,
+      "verification_errors": [],
+      "wall_seconds": 1.9516505409847014
+    },
+    "all-strawberry": {
+      "counts": {
+        "STRAWBERRY": 13
+      },
+      "decisions": [
+        {
+          "count": 11,
+          "crop": "STRAWBERRY",
+          "existing_position": null,
+          "fertilizer_days": [
+            13
+          ],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              10,
+              1
+            ],
+            [
+              12,
+              1
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 16,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "STRAWBERRY",
+          "existing_position": null,
+          "fertilizer_days": [
+            13
+          ],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              14,
+              4
+            ],
+            [
+              16,
+              2
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 16,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "STRAWBERRY",
+          "existing_position": null,
+          "fertilizer_days": [
+            9,
+            13
+          ],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              12,
+              4
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 16,
+          "yield_per_unit": 8
+        }
+      ],
+      "incremental_crop_profit": -256.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 2744.0,
+      "verification_errors": [],
+      "wall_seconds": 1.49582941699191
+    },
+    "frozen-melon": {
+      "counts": {
+        "MELON": 13
+      },
+      "decisions": [
+        {
+          "count": 1,
+          "crop": "WHEAT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              2
+            ]
+          ],
+          "plant_day": 27,
+          "sale_day": 29,
+          "yield_per_unit": 2
+        },
+        {
+          "count": 7,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 13,
+          "harvests": [
+            [
+              13,
+              3
+            ]
+          ],
+          "plant_day": 10,
+          "sale_day": 13,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 14,
+          "harvests": [
+            [
+              14,
+              3
+            ]
+          ],
+          "plant_day": 11,
+          "sale_day": 14,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              16,
+              3
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 19,
+          "harvests": [
+            [
+              19,
+              3
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 5,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              3
+            ]
+          ],
+          "plant_day": 20,
+          "sale_day": 23,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              3
+            ]
+          ],
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 27,
+          "harvests": [
+            [
+              27,
+              3
+            ]
+          ],
+          "plant_day": 24,
+          "sale_day": 27,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 10,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              3
+            ]
+          ],
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 12,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 10,
+          "harvests": [
+            [
+              10,
+              6
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 10,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 11,
+          "harvests": [
+            [
+              11,
+              6
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 11,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 5,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 20,
+          "harvests": [
+            [
+              20,
+              6
+            ]
+          ],
+          "plant_day": 10,
+          "sale_day": 20,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              6
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 24,
+          "harvests": [
+            [
+              24,
+              6
+            ]
+          ],
+          "plant_day": 14,
+          "sale_day": 24,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              6
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              6
+            ]
+          ],
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 33036.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 36036.0,
+      "verification_errors": [],
+      "wall_seconds": 8.579744583985303
+    },
+    "milp-carrot-melon": {
+      "counts": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "decisions": [
+        {
+          "count": 9,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 3,
+          "harvests": [
+            [
+              3,
+              3
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 6,
+          "harvests": [
+            [
+              6,
+              3
+            ]
+          ],
+          "plant_day": 3,
+          "sale_day": 6,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 13,
+          "harvests": [
+            [
+              13,
+              3
+            ]
+          ],
+          "plant_day": 10,
+          "sale_day": 13,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              16,
+              3
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 19,
+          "harvests": [
+            [
+              19,
+              3
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              3
+            ]
+          ],
+          "plant_day": 20,
+          "sale_day": 23,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              3
+            ]
+          ],
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 10,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              3
+            ]
+          ],
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 10,
+          "harvests": [
+            [
+              10,
+              6
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 10,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 5,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 13,
+          "harvests": [
+            [
+              13,
+              6
+            ]
+          ],
+          "plant_day": 3,
+          "sale_day": 13,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              16,
+              6
+            ]
+          ],
+          "plant_day": 6,
+          "sale_day": 16,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 20,
+          "harvests": [
+            [
+              20,
+              6
+            ]
+          ],
+          "plant_day": 10,
+          "sale_day": 20,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              6
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              6
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              6
+            ]
+          ],
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 33096.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 36096.0,
+      "verification_errors": [],
+      "wall_seconds": 2.586325084004784
+    },
+    "mixed": {
+      "counts": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "decisions": [
+        {
+          "count": 3,
+          "crop": "WHEAT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 3,
+          "harvests": [
+            [
+              3,
+              3
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 3,
+          "harvests": [
+            [
+              3,
+              3
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 6,
+          "harvests": [
+            [
+              6,
+              3
+            ]
+          ],
+          "plant_day": 3,
+          "sale_day": 6,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 9,
+          "harvests": [
+            [
+              9,
+              3
+            ]
+          ],
+          "plant_day": 6,
+          "sale_day": 9,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 13,
+          "harvests": [
+            [
+              13,
+              3
+            ]
+          ],
+          "plant_day": 10,
+          "sale_day": 13,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              16,
+              3
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 19,
+          "harvests": [
+            [
+              19,
+              3
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              3
+            ]
+          ],
+          "plant_day": 20,
+          "sale_day": 23,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              3
+            ]
+          ],
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 8,
+          "crop": "CARROT",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              3
+            ]
+          ],
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "STRAWBERRY",
+          "existing_position": null,
+          "fertilizer_days": [
+            9,
+            13
+          ],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              12,
+              4
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 16,
+          "yield_per_unit": 8
+        },
+        {
+          "count": 1,
+          "crop": "STRAWBERRY",
+          "existing_position": null,
+          "fertilizer_days": [
+            9,
+            13
+          ],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              10,
+              2
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 16,
+          "yield_per_unit": 8
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 10,
+          "harvests": [
+            [
+              10,
+              6
+            ]
+          ],
+          "plant_day": 0,
+          "sale_day": 10,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 13,
+          "harvests": [
+            [
+              13,
+              6
+            ]
+          ],
+          "plant_day": 3,
+          "sale_day": 13,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 16,
+          "harvests": [
+            [
+              16,
+              6
+            ]
+          ],
+          "plant_day": 6,
+          "sale_day": 16,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 19,
+          "harvests": [
+            [
+              19,
+              6
+            ]
+          ],
+          "plant_day": 9,
+          "sale_day": 19,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 20,
+          "harvests": [
+            [
+              20,
+              6
+            ]
+          ],
+          "plant_day": 10,
+          "sale_day": 20,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 23,
+          "harvests": [
+            [
+              23,
+              6
+            ]
+          ],
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 26,
+          "harvests": [
+            [
+              26,
+              6
+            ]
+          ],
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "fertilizer_days": [],
+          "harvest_day": 29,
+          "harvests": [
+            [
+              29,
+              6
+            ]
+          ],
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 25834.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 28834.0,
+      "verification_errors": [],
+      "wall_seconds": 29.738429874996655
+    }
+  },
+  "gates": {
+    "all_simulator_games_done": true,
+    "all_solver_runs_optimal": true,
+    "forecast_top_beats_frozen": false,
+    "intermediate_day_calibration_complete": false,
+    "mean_group_spearman_at_least_0_50": false,
+    "mean_normalized_regret_at_most_0_25": false,
+    "planned_versus_executed_at_least_0_90": true,
+    "portfolio_mean_spearman_at_least_0_50": true,
+    "varied_market_regime_calibration_complete": false
+  },
+  "groups": [
+    {
+      "candidate_seat": 0,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -5175.0,
+      "normalized_top_regret": 0.15591576029646592,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "all-strawberry",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980101,
+      "spearman": 0.2,
+      "top_regret": 5175.0
+    },
+    {
+      "candidate_seat": 1,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -6531.0,
+      "normalized_top_regret": 0.1890468058007931,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "all-strawberry",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980101,
+      "spearman": 0.2,
+      "top_regret": 6531.0
+    },
+    {
+      "candidate_seat": 0,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -9227.0,
+      "normalized_top_regret": 0.37570747994625187,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "all-strawberry",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980102,
+      "spearman": 0.1,
+      "top_regret": 9227.0
+    },
+    {
+      "candidate_seat": 1,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -8194.0,
+      "normalized_top_regret": 0.3402117500518995,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "all-strawberry",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980102,
+      "spearman": 0.1,
+      "top_regret": 8194.0
+    },
+    {
+      "candidate_seat": 0,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -18340.0,
+      "normalized_top_regret": 0.423449008335065,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "all-strawberry",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980103,
+      "spearman": 0.2,
+      "top_regret": 18340.0
+    },
+    {
+      "candidate_seat": 1,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -21400.0,
+      "normalized_top_regret": 0.40356799366360535,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "all-strawberry",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980103,
+      "spearman": 0.2,
+      "top_regret": 21400.0
+    }
+  ],
+  "metrics": {
+    "exact_portfolio_executions": 30,
+    "executed_units": 390,
+    "initial_regime_mean_absolute_terminal_cash_error": 42954.9,
+    "mean_forecast_top_minus_frozen": -11477.833333333334,
+    "mean_group_spearman": 0.16666666666666666,
+    "mean_normalized_top_regret": 0.3146497996823468,
+    "mean_top_regret": 11477.833333333334,
+    "planned_units": 390,
+    "planned_versus_executed_ratio": 1.0,
+    "portfolio_mean_spearman": 0.5,
+    "ranked_portfolio_count": 5,
+    "simulator_failures": 0,
+    "solver_failures": 0,
+    "solver_timeouts": 0,
+    "terminal_cash_error_observations": 30,
+    "unranked_infeasible_portfolios": [],
+    "verification_error_count": 0
+  },
+  "realized_portfolio_means": {
+    "all-carrot": 59743.833333333336,
+    "all-strawberry": 56025.666666666664,
+    "frozen-melon": 88395.66666666667,
+    "milp-carrot-melon": 76917.83333333333,
+    "mixed": 73484.5
+  },
+  "reused_simulator_games": 30,
+  "schema": 1,
+  "scope": "crop-model-v2-ongoing-schedules-only",
+  "simulator_games_replayed": false,
+  "source_calibration": "research/round39_9a_milp_ranking_calibration.json",
+  "source_calibration_sha256": "4e60904968b5962e29d82bb4f5388bee2a43703d560f0b3f0b76917c0c974f29"
+}
