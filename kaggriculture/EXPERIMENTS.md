@@ -3311,3 +3311,40 @@ Only then should a separate arm re-solve and execute a rolling daily plan.
 
 Decision: keep the day-0 MILP portfolio as a positive candidate. Do not release
 it or enable continuous control from this two-game result.
+
+## Round 39.9: rolling crop MILP interface probe
+
+Status: rejected. The solver result is positive on one paired seed, but the
+frozen 1.14 strategy seam does not execute the claimed crop plan.
+
+Plan commit: `5e859f0`. Implementation commit: `9273440`. Full-area correction:
+`065de3c`.
+
+The research controller solves at the first observation of every day and keeps
+the selected crop targets stable for that day. It ran three interface arms on
+seed 3,980,000 in both seats:
+
+| Arm | Candidate | Frozen 1.14 | Difference |
+|:---|---:|---:|---:|
+| Add MILP targets over frozen crops | $54,116 | $43,099 | +$11,017 |
+| Block non-herd crop cells | $53,124 | $43,926 | +$9,198 |
+| Remove MILP herd reservation | $54,383 | $37,606 | +$16,777 |
+
+Every arm wins `2/2`; this is not a score claim. The final arm completes 60 of
+60 daily solves at gap `0.0`, with zero verifier errors. Solver time is about
+81.2 seconds per game and the slowest daily solve is 25.5 seconds.
+
+Independent review found that the final arm plans 25 day-0 crops but the 1.14
+seam protects 12 cells valued for future animals, so only 13 crops stand. The
+same seam can harvest an existing crop on a different day than the MILP, which
+leaves a replacement target on an occupied tile. The runner originally called
+the next-day standing crop count an executed-target count; the stored artifacts
+now use the accurate `day_boundary_crop_counts` name.
+
+All three result JSON files and six deterministic gzip replays are stored. The
+final no-reservation arm is not a valid full-control experiment because future
+animal reservations remain inside the frozen baseline.
+
+Decision: reject this rolling interface. Keep the solver logs as diagnostic
+evidence. Build an explicit space planner and executable harvest-transition
+tasks before repeating rolling control.

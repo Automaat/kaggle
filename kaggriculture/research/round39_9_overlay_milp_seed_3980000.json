@@ -1,0 +1,1410 @@
+{
+  "candidate_mean_reward": 54116.0,
+  "champion": "agents_1.0.x/v1_14_0_central_herd.py",
+  "champion_mean_reward": 43099.0,
+  "champion_sha256": "86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699",
+  "controller_sha256": "c78b80bbaaea96dc6028e03ecb5321c06afadbee228db9db2dd8dc984e60cabb",
+  "games": [
+    {
+      "candidate_reward": 54116.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 43099.0,
+      "champion_status": "DONE",
+      "daily_records": [
+        {
+          "constraint_count": 1111,
+          "day": 0,
+          "day_boundary_crop_counts": {
+            "CARROT": 8,
+            "MELON": 5
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 35820.0,
+          "input_sha256": "c232b630c04bb274d7be63abe9aaabf14afea5b210d289a30d6c8e801a8062dc",
+          "mip_gap": 0.0,
+          "source_step": 0,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              8
+            ],
+            [
+              "MELON",
+              5
+            ]
+          ],
+          "variable_count": 16153,
+          "verification_errors": [],
+          "wall_seconds": 2.856067916000029
+        },
+        {
+          "constraint_count": 1087,
+          "day": 1,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 33087.0,
+          "input_sha256": "26a1ba07dae172e69c6e36390dfd44c8a3b257d497caf346356a5d765f2ea88c",
+          "mip_gap": 0.0,
+          "source_step": 24,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 15654,
+          "verification_errors": [],
+          "wall_seconds": 4.774122959002852
+        },
+        {
+          "constraint_count": 1050,
+          "day": 2,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 32913.0,
+          "input_sha256": "bc5ba59631a4fab82be51aa9119490e29c10cf8dff25598f9aaeca6b719b2344",
+          "mip_gap": 0.0,
+          "source_step": 48,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "WHEAT",
+              1
+            ]
+          ],
+          "variable_count": 15111,
+          "verification_errors": [],
+          "wall_seconds": 5.641288083017571
+        },
+        {
+          "constraint_count": 1013,
+          "day": 3,
+          "day_boundary_crop_counts": {
+            "WHEAT": 7
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 33330.0,
+          "input_sha256": "70bcbf763e287c4c2b0ba0258a2b9071a07d5e291f5412948be4da27c3e1d10d",
+          "mip_gap": 0.0,
+          "source_step": 72,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "WHEAT",
+              8
+            ]
+          ],
+          "variable_count": 14560,
+          "verification_errors": [],
+          "wall_seconds": 3.1326449170010164
+        },
+        {
+          "constraint_count": 975,
+          "day": 4,
+          "day_boundary_crop_counts": {
+            "MELON": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 33657.0,
+          "input_sha256": "57ae65bf1393abd2381fbe2b0fb344f5fc6321959ef069196cc18528329d2f7e",
+          "mip_gap": 0.0,
+          "source_step": 96,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              1
+            ]
+          ],
+          "variable_count": 14029,
+          "verification_errors": [],
+          "wall_seconds": 2.6480911660182755
+        },
+        {
+          "constraint_count": 939,
+          "day": 5,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 34253.0,
+          "input_sha256": "b31394d60d57a3f45b232790a31f4718197f7a37d7183a50bb9a46ccffbd0d39",
+          "mip_gap": 0.0,
+          "source_step": 120,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              1
+            ],
+            [
+              "WHEAT",
+              1
+            ]
+          ],
+          "variable_count": 13490,
+          "verification_errors": [],
+          "wall_seconds": 2.5648652919917367
+        },
+        {
+          "constraint_count": 902,
+          "day": 6,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 34440.0,
+          "input_sha256": "dd82d5355c6295cd99d682b8bc90d6c6082ac381e1b0ca98913663f29ff9472f",
+          "mip_gap": 0.0,
+          "source_step": 144,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              1
+            ]
+          ],
+          "variable_count": 12940,
+          "verification_errors": [],
+          "wall_seconds": 1.2485533749859314
+        },
+        {
+          "constraint_count": 865,
+          "day": 7,
+          "day_boundary_crop_counts": {
+            "MELON": 4,
+            "WHEAT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 34661.0,
+          "input_sha256": "17c64afcb5b34332b72131d6a529bbaa080cc0df03c1936300bbca09bf42f29d",
+          "mip_gap": 0.0,
+          "source_step": 168,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              5
+            ],
+            [
+              "WHEAT",
+              2
+            ]
+          ],
+          "variable_count": 12390,
+          "verification_errors": [],
+          "wall_seconds": 1.9876900840026792
+        },
+        {
+          "constraint_count": 826,
+          "day": 8,
+          "day_boundary_crop_counts": {
+            "MELON": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 28894.0,
+          "input_sha256": "0fc01d3b0491fb99c15ba77a8f8c487ee9f161220b578b82c2916268828bc543",
+          "mip_gap": 0.0,
+          "source_step": 192,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 11853,
+          "verification_errors": [],
+          "wall_seconds": 1.1831058749812655
+        },
+        {
+          "constraint_count": 790,
+          "day": 9,
+          "day_boundary_crop_counts": {
+            "MELON": 10,
+            "STRAWBERRY": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 34980.0,
+          "input_sha256": "e325344b6a11ffd308a455e8a16ddbf2a98dc485a79a92b87503b327debd0ae8",
+          "mip_gap": 0.0,
+          "source_step": 216,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              2
+            ]
+          ],
+          "variable_count": 11314,
+          "verification_errors": [],
+          "wall_seconds": 0.8247559999872465
+        },
+        {
+          "constraint_count": 767,
+          "day": 10,
+          "day_boundary_crop_counts": {
+            "MELON": 6,
+            "WHEAT": 7
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 82103.0,
+          "input_sha256": "194bfe757fb11adb6ebaa8ee65568b026919c1384ca70dd3025ed9d404c1a263",
+          "mip_gap": 0.0,
+          "source_step": 240,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              8
+            ],
+            [
+              "WHEAT",
+              9
+            ]
+          ],
+          "variable_count": 10826,
+          "verification_errors": [],
+          "wall_seconds": 6.726785375009058
+        },
+        {
+          "constraint_count": 739,
+          "day": 11,
+          "day_boundary_crop_counts": {
+            "MELON": 1,
+            "WHEAT": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 82950.0,
+          "input_sha256": "1bd7fd9e2b22c799f8f6eb116c4895037e5d73f58ffeb803d21a72d5cdf8bee3",
+          "mip_gap": 0.0,
+          "source_step": 264,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "WHEAT",
+              4
+            ]
+          ],
+          "variable_count": 10317,
+          "verification_errors": [],
+          "wall_seconds": 0.854381540993927
+        },
+        {
+          "constraint_count": 705,
+          "day": 12,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 53126.0,
+          "input_sha256": "9ac38307f2e716af7c7227d86bdf6951dafcbe4c6170643a5ce2a945668d6686",
+          "mip_gap": 0.0,
+          "source_step": 288,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 9789,
+          "verification_errors": [],
+          "wall_seconds": 1.158650416007731
+        },
+        {
+          "constraint_count": 668,
+          "day": 13,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 51487.0,
+          "input_sha256": "17d8eedc7d2e7cd81d42f96c1cc047380e155aaa467ef638062698db7ef9b29b",
+          "mip_gap": 0.0,
+          "source_step": 312,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 9239,
+          "verification_errors": [],
+          "wall_seconds": 0.8730574159999378
+        },
+        {
+          "constraint_count": 631,
+          "day": 14,
+          "day_boundary_crop_counts": {
+            "MELON": 2,
+            "WHEAT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 54541.0,
+          "input_sha256": "49df1746e2453ab97b26df2910f819f999b67f2790222d3d514fbe3463eb56ba",
+          "mip_gap": 0.0,
+          "source_step": 336,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              6
+            ],
+            [
+              "WHEAT",
+              2
+            ]
+          ],
+          "variable_count": 8685,
+          "verification_errors": [],
+          "wall_seconds": 0.7290137500094716
+        },
+        {
+          "constraint_count": 589,
+          "day": 15,
+          "day_boundary_crop_counts": {
+            "CARROT": 1,
+            "MELON": 7
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 55240.0,
+          "input_sha256": "5f1bb6026b4a7722ac91f3cc859b7760742c5dc85de56875c399b12b6a704efe",
+          "mip_gap": 0.0,
+          "source_step": 360,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              1
+            ],
+            [
+              "MELON",
+              6
+            ]
+          ],
+          "variable_count": 8133,
+          "verification_errors": [],
+          "wall_seconds": 2.0096698330016807
+        },
+        {
+          "constraint_count": 556,
+          "day": 16,
+          "day_boundary_crop_counts": {
+            "CARROT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 58946.0,
+          "input_sha256": "7c4426ddb2e09720cf42603b4639327bc23fa0589bece64394a1fdfc3a21ccd4",
+          "mip_gap": 0.0,
+          "source_step": 384,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              1
+            ]
+          ],
+          "variable_count": 7614,
+          "verification_errors": [],
+          "wall_seconds": 1.1258519169932697
+        },
+        {
+          "constraint_count": 520,
+          "day": 17,
+          "day_boundary_crop_counts": {
+            "MELON": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 63679.0,
+          "input_sha256": "79a6d4ef4237958fab0740653f63a8d6dc39441343f1ec646b721110d51c1f3b",
+          "mip_gap": 0.0,
+          "source_step": 408,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              4
+            ]
+          ],
+          "variable_count": 7075,
+          "verification_errors": [],
+          "wall_seconds": 0.9489764999889303
+        },
+        {
+          "constraint_count": 483,
+          "day": 18,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 65461.0,
+          "input_sha256": "53f85bcc9ff6ac285b6c39661f0bcdfa113147954100767a198961a4ce668cc7",
+          "mip_gap": 0.0,
+          "source_step": 432,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              4
+            ]
+          ],
+          "variable_count": 6528,
+          "verification_errors": [],
+          "wall_seconds": 1.0158132500073407
+        },
+        {
+          "constraint_count": 443,
+          "day": 19,
+          "day_boundary_crop_counts": {
+            "CARROT": 8
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 55360.0,
+          "input_sha256": "8038a497dbe02bcfaeea499c48de81ddac554784e960c54403c4f54539d5d9ec",
+          "mip_gap": 0.0,
+          "source_step": 456,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              10
+            ]
+          ],
+          "variable_count": 5980,
+          "verification_errors": [],
+          "wall_seconds": 1.417907583003398
+        },
+        {
+          "constraint_count": 405,
+          "day": 20,
+          "day_boundary_crop_counts": {
+            "CARROT": 9
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 55302.0,
+          "input_sha256": "da32a5213c1f46b51e40ee4f4195b091613fe29d8c9711b90d3a5ab42369afff",
+          "mip_gap": 0.0,
+          "source_step": 480,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              11
+            ]
+          ],
+          "variable_count": 5427,
+          "verification_errors": [],
+          "wall_seconds": 1.2415320420113858
+        },
+        {
+          "constraint_count": 370,
+          "day": 21,
+          "day_boundary_crop_counts": {
+            "CARROT": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 45110.0,
+          "input_sha256": "1b2b8f06478fc0f8d1317251fa58162c1eee98d8772eac91c26d436180948a73",
+          "mip_gap": 0.0,
+          "source_step": 504,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              7
+            ]
+          ],
+          "variable_count": 4892,
+          "verification_errors": [],
+          "wall_seconds": 0.5095300409884658
+        },
+        {
+          "constraint_count": 335,
+          "day": 22,
+          "day_boundary_crop_counts": {
+            "CARROT": 4,
+            "WHEAT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 46040.0,
+          "input_sha256": "4cb3066a0de266ae4e43f96eeae2b8199ae0d794d2c61019260a264075efbdef",
+          "mip_gap": 0.0,
+          "source_step": 528,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              5
+            ],
+            [
+              "WHEAT",
+              3
+            ]
+          ],
+          "variable_count": 4353,
+          "verification_errors": [],
+          "wall_seconds": 0.792126417014515
+        },
+        {
+          "constraint_count": 296,
+          "day": 23,
+          "day_boundary_crop_counts": {
+            "CARROT": 6
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 47435.0,
+          "input_sha256": "21a919720fa72b7606966c09dc9c198bcee2de6264f511439bc162901a30bfe7",
+          "mip_gap": 0.0,
+          "source_step": 552,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              9
+            ]
+          ],
+          "variable_count": 3813,
+          "verification_errors": [],
+          "wall_seconds": 1.1942692500015255
+        },
+        {
+          "constraint_count": 257,
+          "day": 24,
+          "day_boundary_crop_counts": {
+            "CARROT": 8
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 48625.0,
+          "input_sha256": "bd9a88c80d0ac2da5473cf6a7ab366ef030240921aa051eca47138e8211290ac",
+          "mip_gap": 0.0,
+          "source_step": 576,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              11
+            ]
+          ],
+          "variable_count": 3274,
+          "verification_errors": [],
+          "wall_seconds": 0.17623620902304538
+        },
+        {
+          "constraint_count": 221,
+          "day": 25,
+          "day_boundary_crop_counts": {
+            "CARROT": 8
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 47971.0,
+          "input_sha256": "75f67458e776c24e4593e9897337cbfb948ee6cd6b78e69380e9c52629881462",
+          "mip_gap": 0.0,
+          "source_step": 600,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              9
+            ]
+          ],
+          "variable_count": 2746,
+          "verification_errors": [],
+          "wall_seconds": 0.17756616600672714
+        },
+        {
+          "constraint_count": 177,
+          "day": 26,
+          "day_boundary_crop_counts": {
+            "CARROT": 10
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 49141.0,
+          "input_sha256": "5a212a65f4770feddabff2fc78d033b1937cb8c975569e10dd57767278beb0fb",
+          "mip_gap": 0.0,
+          "source_step": 624,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              14
+            ]
+          ],
+          "variable_count": 2191,
+          "verification_errors": [],
+          "wall_seconds": 0.03392716697999276
+        },
+        {
+          "constraint_count": 144,
+          "day": 27,
+          "day_boundary_crop_counts": {
+            "CARROT": 10
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 49692.0,
+          "input_sha256": "9d5122d1e9bc2bd2f2292e4cdd26b10c3745f86824d0d14de9a67ca16d369713",
+          "mip_gap": 0.0,
+          "source_step": 648,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              12
+            ]
+          ],
+          "variable_count": 1657,
+          "verification_errors": [],
+          "wall_seconds": 0.013192709011491388
+        },
+        {
+          "constraint_count": 104,
+          "day": 28,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 51225.0,
+          "input_sha256": "10216cd81f0fd7028ef1760511f9d0e4fe71147eb684e8913b421fbd5001043d",
+          "mip_gap": 0.0,
+          "source_step": 672,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 1101,
+          "verification_errors": [],
+          "wall_seconds": 0.010022874979767948
+        },
+        {
+          "constraint_count": 59,
+          "day": 29,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 52225.0,
+          "input_sha256": "3b71524f86ad2ae484448468e07af9baaa531b3b5c397fae62d860854cae552d",
+          "mip_gap": 0.0,
+          "source_step": 696,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 548,
+          "verification_errors": [],
+          "wall_seconds": 0.003071334009291604
+        }
+      ],
+      "maximum_solve_seconds": 6.726785375009058,
+      "replay": "replays/round39_9_overlay_milp_3980000_seat_0.json.gz",
+      "replay_sha256": "017b88fa04750922378adbabf37577aaf87df956239caf81faeee2db687d9ff7",
+      "solve_count": 30,
+      "solver_wall_seconds": 47.87276745802956,
+      "successful_solves": 30,
+      "verified_solves": 30
+    },
+    {
+      "candidate_reward": 54116.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 43099.0,
+      "champion_status": "DONE",
+      "daily_records": [
+        {
+          "constraint_count": 1111,
+          "day": 0,
+          "day_boundary_crop_counts": {
+            "CARROT": 8,
+            "MELON": 5
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 35820.0,
+          "input_sha256": "c232b630c04bb274d7be63abe9aaabf14afea5b210d289a30d6c8e801a8062dc",
+          "mip_gap": 0.0,
+          "source_step": 0,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              8
+            ],
+            [
+              "MELON",
+              5
+            ]
+          ],
+          "variable_count": 16153,
+          "verification_errors": [],
+          "wall_seconds": 2.809616875019856
+        },
+        {
+          "constraint_count": 1087,
+          "day": 1,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 33087.0,
+          "input_sha256": "26a1ba07dae172e69c6e36390dfd44c8a3b257d497caf346356a5d765f2ea88c",
+          "mip_gap": 0.0,
+          "source_step": 24,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 15654,
+          "verification_errors": [],
+          "wall_seconds": 4.680187291989569
+        },
+        {
+          "constraint_count": 1050,
+          "day": 2,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 32913.0,
+          "input_sha256": "bc5ba59631a4fab82be51aa9119490e29c10cf8dff25598f9aaeca6b719b2344",
+          "mip_gap": 0.0,
+          "source_step": 48,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "WHEAT",
+              1
+            ]
+          ],
+          "variable_count": 15111,
+          "verification_errors": [],
+          "wall_seconds": 5.574146917002508
+        },
+        {
+          "constraint_count": 1013,
+          "day": 3,
+          "day_boundary_crop_counts": {
+            "WHEAT": 7
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 33330.0,
+          "input_sha256": "70bcbf763e287c4c2b0ba0258a2b9071a07d5e291f5412948be4da27c3e1d10d",
+          "mip_gap": 0.0,
+          "source_step": 72,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "WHEAT",
+              8
+            ]
+          ],
+          "variable_count": 14560,
+          "verification_errors": [],
+          "wall_seconds": 3.1186237079964485
+        },
+        {
+          "constraint_count": 975,
+          "day": 4,
+          "day_boundary_crop_counts": {
+            "MELON": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 33657.0,
+          "input_sha256": "57ae65bf1393abd2381fbe2b0fb344f5fc6321959ef069196cc18528329d2f7e",
+          "mip_gap": 0.0,
+          "source_step": 96,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              1
+            ]
+          ],
+          "variable_count": 14029,
+          "verification_errors": [],
+          "wall_seconds": 2.6338499579869676
+        },
+        {
+          "constraint_count": 939,
+          "day": 5,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 34253.0,
+          "input_sha256": "b31394d60d57a3f45b232790a31f4718197f7a37d7183a50bb9a46ccffbd0d39",
+          "mip_gap": 0.0,
+          "source_step": 120,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              1
+            ],
+            [
+              "WHEAT",
+              1
+            ]
+          ],
+          "variable_count": 13490,
+          "verification_errors": [],
+          "wall_seconds": 2.524237584002549
+        },
+        {
+          "constraint_count": 902,
+          "day": 6,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 34440.0,
+          "input_sha256": "dd82d5355c6295cd99d682b8bc90d6c6082ac381e1b0ca98913663f29ff9472f",
+          "mip_gap": 0.0,
+          "source_step": 144,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              1
+            ]
+          ],
+          "variable_count": 12940,
+          "verification_errors": [],
+          "wall_seconds": 1.2361816249904223
+        },
+        {
+          "constraint_count": 865,
+          "day": 7,
+          "day_boundary_crop_counts": {
+            "MELON": 4,
+            "WHEAT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 34661.0,
+          "input_sha256": "17c64afcb5b34332b72131d6a529bbaa080cc0df03c1936300bbca09bf42f29d",
+          "mip_gap": 0.0,
+          "source_step": 168,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              5
+            ],
+            [
+              "WHEAT",
+              2
+            ]
+          ],
+          "variable_count": 12390,
+          "verification_errors": [],
+          "wall_seconds": 1.9966073750110809
+        },
+        {
+          "constraint_count": 826,
+          "day": 8,
+          "day_boundary_crop_counts": {
+            "MELON": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 28894.0,
+          "input_sha256": "0fc01d3b0491fb99c15ba77a8f8c487ee9f161220b578b82c2916268828bc543",
+          "mip_gap": 0.0,
+          "source_step": 192,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 11853,
+          "verification_errors": [],
+          "wall_seconds": 1.1834006250137463
+        },
+        {
+          "constraint_count": 790,
+          "day": 9,
+          "day_boundary_crop_counts": {
+            "MELON": 10,
+            "STRAWBERRY": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 34980.0,
+          "input_sha256": "e325344b6a11ffd308a455e8a16ddbf2a98dc485a79a92b87503b327debd0ae8",
+          "mip_gap": 0.0,
+          "source_step": 216,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              2
+            ]
+          ],
+          "variable_count": 11314,
+          "verification_errors": [],
+          "wall_seconds": 0.8615228750277311
+        },
+        {
+          "constraint_count": 767,
+          "day": 10,
+          "day_boundary_crop_counts": {
+            "MELON": 6,
+            "WHEAT": 7
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 82103.0,
+          "input_sha256": "194bfe757fb11adb6ebaa8ee65568b026919c1384ca70dd3025ed9d404c1a263",
+          "mip_gap": 0.0,
+          "source_step": 240,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              8
+            ],
+            [
+              "WHEAT",
+              9
+            ]
+          ],
+          "variable_count": 10826,
+          "verification_errors": [],
+          "wall_seconds": 6.7199061249848455
+        },
+        {
+          "constraint_count": 739,
+          "day": 11,
+          "day_boundary_crop_counts": {
+            "MELON": 1,
+            "WHEAT": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 82950.0,
+          "input_sha256": "1bd7fd9e2b22c799f8f6eb116c4895037e5d73f58ffeb803d21a72d5cdf8bee3",
+          "mip_gap": 0.0,
+          "source_step": 264,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "WHEAT",
+              4
+            ]
+          ],
+          "variable_count": 10317,
+          "verification_errors": [],
+          "wall_seconds": 0.847948999988148
+        },
+        {
+          "constraint_count": 705,
+          "day": 12,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 53126.0,
+          "input_sha256": "9ac38307f2e716af7c7227d86bdf6951dafcbe4c6170643a5ce2a945668d6686",
+          "mip_gap": 0.0,
+          "source_step": 288,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 9789,
+          "verification_errors": [],
+          "wall_seconds": 1.1466201249859296
+        },
+        {
+          "constraint_count": 668,
+          "day": 13,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 51487.0,
+          "input_sha256": "17d8eedc7d2e7cd81d42f96c1cc047380e155aaa467ef638062698db7ef9b29b",
+          "mip_gap": 0.0,
+          "source_step": 312,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 9239,
+          "verification_errors": [],
+          "wall_seconds": 0.8902305419906043
+        },
+        {
+          "constraint_count": 631,
+          "day": 14,
+          "day_boundary_crop_counts": {
+            "MELON": 2,
+            "WHEAT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 54541.0,
+          "input_sha256": "49df1746e2453ab97b26df2910f819f999b67f2790222d3d514fbe3463eb56ba",
+          "mip_gap": 0.0,
+          "source_step": 336,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              6
+            ],
+            [
+              "WHEAT",
+              2
+            ]
+          ],
+          "variable_count": 8685,
+          "verification_errors": [],
+          "wall_seconds": 0.7408390419732314
+        },
+        {
+          "constraint_count": 589,
+          "day": 15,
+          "day_boundary_crop_counts": {
+            "CARROT": 1,
+            "MELON": 7
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 55240.0,
+          "input_sha256": "5f1bb6026b4a7722ac91f3cc859b7760742c5dc85de56875c399b12b6a704efe",
+          "mip_gap": 0.0,
+          "source_step": 360,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              1
+            ],
+            [
+              "MELON",
+              6
+            ]
+          ],
+          "variable_count": 8133,
+          "verification_errors": [],
+          "wall_seconds": 1.992595457995776
+        },
+        {
+          "constraint_count": 556,
+          "day": 16,
+          "day_boundary_crop_counts": {
+            "CARROT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 58946.0,
+          "input_sha256": "7c4426ddb2e09720cf42603b4639327bc23fa0589bece64394a1fdfc3a21ccd4",
+          "mip_gap": 0.0,
+          "source_step": 384,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              1
+            ]
+          ],
+          "variable_count": 7614,
+          "verification_errors": [],
+          "wall_seconds": 1.136073707981268
+        },
+        {
+          "constraint_count": 520,
+          "day": 17,
+          "day_boundary_crop_counts": {
+            "MELON": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 63679.0,
+          "input_sha256": "79a6d4ef4237958fab0740653f63a8d6dc39441343f1ec646b721110d51c1f3b",
+          "mip_gap": 0.0,
+          "source_step": 408,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              4
+            ]
+          ],
+          "variable_count": 7075,
+          "verification_errors": [],
+          "wall_seconds": 0.9441995830275118
+        },
+        {
+          "constraint_count": 483,
+          "day": 18,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 65461.0,
+          "input_sha256": "53f85bcc9ff6ac285b6c39661f0bcdfa113147954100767a198961a4ce668cc7",
+          "mip_gap": 0.0,
+          "source_step": 432,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "MELON",
+              4
+            ]
+          ],
+          "variable_count": 6528,
+          "verification_errors": [],
+          "wall_seconds": 1.042166457977146
+        },
+        {
+          "constraint_count": 443,
+          "day": 19,
+          "day_boundary_crop_counts": {
+            "CARROT": 8
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 55360.0,
+          "input_sha256": "8038a497dbe02bcfaeea499c48de81ddac554784e960c54403c4f54539d5d9ec",
+          "mip_gap": 0.0,
+          "source_step": 456,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              10
+            ]
+          ],
+          "variable_count": 5980,
+          "verification_errors": [],
+          "wall_seconds": 1.4150141249992885
+        },
+        {
+          "constraint_count": 405,
+          "day": 20,
+          "day_boundary_crop_counts": {
+            "CARROT": 9
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 55302.0,
+          "input_sha256": "da32a5213c1f46b51e40ee4f4195b091613fe29d8c9711b90d3a5ab42369afff",
+          "mip_gap": 0.0,
+          "source_step": 480,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              11
+            ]
+          ],
+          "variable_count": 5427,
+          "verification_errors": [],
+          "wall_seconds": 1.2591228329984006
+        },
+        {
+          "constraint_count": 370,
+          "day": 21,
+          "day_boundary_crop_counts": {
+            "CARROT": 4
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 45110.0,
+          "input_sha256": "1b2b8f06478fc0f8d1317251fa58162c1eee98d8772eac91c26d436180948a73",
+          "mip_gap": 0.0,
+          "source_step": 504,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              7
+            ]
+          ],
+          "variable_count": 4892,
+          "verification_errors": [],
+          "wall_seconds": 0.5205842499854043
+        },
+        {
+          "constraint_count": 335,
+          "day": 22,
+          "day_boundary_crop_counts": {
+            "CARROT": 4,
+            "WHEAT": 1
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 46040.0,
+          "input_sha256": "4cb3066a0de266ae4e43f96eeae2b8199ae0d794d2c61019260a264075efbdef",
+          "mip_gap": 0.0,
+          "source_step": 528,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              5
+            ],
+            [
+              "WHEAT",
+              3
+            ]
+          ],
+          "variable_count": 4353,
+          "verification_errors": [],
+          "wall_seconds": 0.8474885830073617
+        },
+        {
+          "constraint_count": 296,
+          "day": 23,
+          "day_boundary_crop_counts": {
+            "CARROT": 6
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 47435.0,
+          "input_sha256": "21a919720fa72b7606966c09dc9c198bcee2de6264f511439bc162901a30bfe7",
+          "mip_gap": 0.0,
+          "source_step": 552,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              9
+            ]
+          ],
+          "variable_count": 3813,
+          "verification_errors": [],
+          "wall_seconds": 1.191469874989707
+        },
+        {
+          "constraint_count": 257,
+          "day": 24,
+          "day_boundary_crop_counts": {
+            "CARROT": 8
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 48625.0,
+          "input_sha256": "bd9a88c80d0ac2da5473cf6a7ab366ef030240921aa051eca47138e8211290ac",
+          "mip_gap": 0.0,
+          "source_step": 576,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              11
+            ]
+          ],
+          "variable_count": 3274,
+          "verification_errors": [],
+          "wall_seconds": 0.17715829101507552
+        },
+        {
+          "constraint_count": 221,
+          "day": 25,
+          "day_boundary_crop_counts": {
+            "CARROT": 8
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 47971.0,
+          "input_sha256": "75f67458e776c24e4593e9897337cbfb948ee6cd6b78e69380e9c52629881462",
+          "mip_gap": 0.0,
+          "source_step": 600,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              9
+            ]
+          ],
+          "variable_count": 2746,
+          "verification_errors": [],
+          "wall_seconds": 0.17923362497822382
+        },
+        {
+          "constraint_count": 177,
+          "day": 26,
+          "day_boundary_crop_counts": {
+            "CARROT": 10
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 49141.0,
+          "input_sha256": "5a212a65f4770feddabff2fc78d033b1937cb8c975569e10dd57767278beb0fb",
+          "mip_gap": 0.0,
+          "source_step": 624,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              14
+            ]
+          ],
+          "variable_count": 2191,
+          "verification_errors": [],
+          "wall_seconds": 0.03221895801834762
+        },
+        {
+          "constraint_count": 144,
+          "day": 27,
+          "day_boundary_crop_counts": {
+            "CARROT": 10
+          },
+          "failure_reason": null,
+          "forecast_terminal_cash": 49692.0,
+          "input_sha256": "9d5122d1e9bc2bd2f2292e4cdd26b10c3745f86824d0d14de9a67ca16d369713",
+          "mip_gap": 0.0,
+          "source_step": 648,
+          "status": 0,
+          "success": true,
+          "target_counts": [
+            [
+              "CARROT",
+              12
+            ]
+          ],
+          "variable_count": 1657,
+          "verification_errors": [],
+          "wall_seconds": 0.013236583006801084
+        },
+        {
+          "constraint_count": 104,
+          "day": 28,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 51225.0,
+          "input_sha256": "10216cd81f0fd7028ef1760511f9d0e4fe71147eb684e8913b421fbd5001043d",
+          "mip_gap": 0.0,
+          "source_step": 672,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 1101,
+          "verification_errors": [],
+          "wall_seconds": 0.009538334008539096
+        },
+        {
+          "constraint_count": 59,
+          "day": 29,
+          "day_boundary_crop_counts": {},
+          "failure_reason": null,
+          "forecast_terminal_cash": 52225.0,
+          "input_sha256": "3b71524f86ad2ae484448468e07af9baaa531b3b5c397fae62d860854cae552d",
+          "mip_gap": 0.0,
+          "source_step": 696,
+          "status": 0,
+          "success": true,
+          "target_counts": [],
+          "variable_count": 548,
+          "verification_errors": [],
+          "wall_seconds": 0.0032375419978052378
+        }
+      ],
+      "maximum_solve_seconds": 6.7199061249848455,
+      "replay": "replays/round39_9_overlay_milp_3980000_seat_1.json.gz",
+      "replay_sha256": "0ee8e8bc0db29f679f5f7e5335c7ffb5524b997901b8b91c779832b016721326",
+      "solve_count": 30,
+      "solver_wall_seconds": 47.72725787395029,
+      "successful_solves": 30,
+      "verified_solves": 30
+    }
+  ],
+  "kaggle_environments_version": "1.32.7",
+  "mean_difference": 11017.0,
+  "mip_rel_gap": 0.0,
+  "oracle_sha256": "5561bbd6d33a4b238fc40848093978c3e7ca5305280aa551c5af06feb44552ed",
+  "package": "agents_2.0.x/round37_1_task_graph",
+  "package_sha256": "3804c7a2d2baeeafb6a4364025dc9c97849e9146ab1642ee3c666966a12579f8",
+  "schema": 1,
+  "scope": "rolling-daily-crop-milp-probe",
+  "seed": 3980000,
+  "statistical_score_claim": false,
+  "ties": 0,
+  "time_limit": 120.0,
+  "wins": 2
+}
