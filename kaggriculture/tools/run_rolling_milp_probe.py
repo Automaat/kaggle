@@ -48,7 +48,7 @@ def create_candidate(package, time_limit, mip_rel_gap):
     return candidate, controller
 
 
-def _planted_counts(replay, seat, day):
+def _day_boundary_crop_counts(replay, seat, day):
     step_index = min((day + 1) * 24, len(replay["steps"]) - 1)
     observation = replay["steps"][step_index][seat]["observation"]
     counts = Counter()
@@ -89,7 +89,11 @@ def _game(package, champion, seed, seat, time_limit, mip_rel_gap, replay_dir):
     records = []
     for record in controller.records:
         value = asdict(record)
-        value["executed_target_counts"] = _planted_counts(replay, seat, record.day)
+        value["day_boundary_crop_counts"] = _day_boundary_crop_counts(
+            replay,
+            seat,
+            record.day,
+        )
         records.append(value)
     other = 1 - seat
     return {

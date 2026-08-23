@@ -1,6 +1,6 @@
 # Agent 2.0 rolling daily MILP plan
 
-Status: execution plan for a full-season research controller.
+Status: executed and rejected at the strategy-seam gate.
 
 ## Objective
 
@@ -96,4 +96,9 @@ solver. Save:
 
 ## Unresolved questions
 
-None.
+- The frozen baseline protects every cell that its current dynamic plan values
+  as an animal cell, including cells for animals that do not exist. A separate
+  space planner must own this transition before rolling crop control can pass.
+- The frozen executor does not guarantee the MILP-selected harvest day for an
+  existing crop. Released-cell targets therefore need executable task plans,
+  not a count-only crop strategy.
