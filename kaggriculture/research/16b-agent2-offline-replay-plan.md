@@ -69,11 +69,13 @@ Use the existing `tools.runner.run_match()` with `episodeSteps=720`. Run seed
 3,980,000 twice, with the provider in seats 0 and 1. Require both players to
 finish with status `DONE` and require 720 recorded steps.
 
-Serialize `env.toJSON()` with sorted compact JSON. Compress it with gzip
-`mtime=0`. Store the SHA-256, byte size, candidate and comparator rewards,
+Copy `env.toJSON()` and replace its random top-level UUID `id` with a stable
+SHA-256 of experiment, seed and candidate seat. Preserve all viewer fields and
+steps. Serialize this canonical replay with sorted compact JSON and compress it
+with gzip `mtime=0`. Store the SHA-256, byte size, candidate and comparator rewards,
 statuses, `farms[seat]["money"]` from the final observation and seat order.
 Require each reward to equal its final farm money. Re-read every gzip file and
-require exact equality with the in-memory replay.
+require exact equality with the canonical in-memory replay.
 
 The result JSON records the comparator identity, Python package version,
 provider identity, both games and a deterministic hash that excludes elapsed
@@ -92,7 +94,7 @@ Required gates:
 
 - both registered games finish `DONE`;
 - each replay has 720 steps;
-- decompressed replay equals `env.toJSON()`;
+- decompressed replay equals canonical `env.toJSON()` with only `id` replaced;
 - repeated replay SHA-256 values match;
 - full tests and Ruff pass;
 - adversarial review returns `CLEAN`.
