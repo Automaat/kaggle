@@ -3421,3 +3421,45 @@ All 325 tests and Ruff for changed files pass before the result run.
 Decision: keep the corrected ongoing-crop mechanics. Reject this arm as an
 economic ranking model. Next connect the separately verified animal plan's
 feed, fertilizer and net cash paths, then repeat the same calibration gates.
+
+## Round 39.12b: ongoing crop tile turnover
+
+Status: positive mechanics result, ranking arm still rejected.
+
+Plan commit: `1b9c89f`. Implementation commits: `77ad220`, `b6055de`.
+
+This arm changes only tile lifetime after an ongoing crop. A tomato or
+strawberry schedule that harvests its final production pays one `DIG` action on
+the next day and releases the tile for a same-day replacement. A schedule that
+leaves final yield standing keeps the tile. Existing ongoing plants expose the
+same release day to the future space planner. No cell is reserved for an animal
+that does not exist.
+
+The arm reuses the unchanged 30 simulator games from Round 39.9a.
+
+| Portfolio | Round 39.12 | Turnover |
+|:---|---:|---:|
+| Frozen 13 melon | $36,036 | $36,036 |
+| MILP carrot and melon | $36,096 | $36,096 |
+| 13 carrot | $36,083 | $36,083 |
+| 13 strawberry | $2,744 | $21,638 |
+| Mixed | $28,834 | $33,202 |
+
+All five turnover solves are optimal at gap `0.0`, with zero reconstruction
+errors. Terminal-cash MAE improves from $42,955 to $38,303. Portfolio-mean
+Spearman remains `0.500`, matched-group Spearman remains `0.167`, and normalized
+top regret remains `0.315`. The economic ranking gate therefore still fails.
+
+Adversarial review found two reconstruction errors. Existing ongoing crops did
+not increase the new-option variable bound after release when the farm started
+with zero empty tiles. The final production and harvest day also charged a
+`WATER` action after production had already happened. Both paths now have exact
+regression tests. Recalibration leaves every forecast and ranking metric
+unchanged.
+
+All 328 tests and Ruff for changed files pass before the result run. Full-repo
+Ruff still reports the two pre-existing import-layout errors in `tools/play.py`.
+
+Decision: keep explicit cleanup and release days as space-planner inputs. The
+remaining ranking error requires the animal cash, feed and fertilizer coupling;
+tile turnover alone does not justify rolling control.
