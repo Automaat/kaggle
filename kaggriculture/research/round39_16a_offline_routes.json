@@ -1,0 +1,216 @@
+{
+  "aggregate": {
+    "exact_plans": 6,
+    "expected_failures": 1,
+    "fallback_plans": 1,
+    "legacy_1_14_proxy_cost": 105,
+    "proxy_cost_delta": -16,
+    "registered_scenarios": 8,
+    "route_actions": 42,
+    "route_cost": 89,
+    "route_movement": 47,
+    "successful_plans": 7,
+    "unexpected_outcomes": [],
+    "verification_errors": 0
+  },
+  "collision_policy": "shared-cells-allowed",
+  "comparator": {
+    "action_equivalent": false,
+    "commit": "b74a3ea",
+    "name": "1.14.0 route-choice proxy",
+    "sha256": "86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699"
+  },
+  "exact_task_limit": 12,
+  "experiment": "39.16A",
+  "game_days": 30,
+  "limitations": [
+    "standalone task input; no live observation adapter",
+    "the 1.14 comparator is a documented route-choice proxy, not action equivalence",
+    "produced items do not satisfy later same-route requirements",
+    "shed capacity reserves all route returns before any planned pickup",
+    "the deterministic fallback is not globally optimal",
+    "no full-game score or replay was produced"
+  ],
+  "result_sha256": "54ad85126b9c7711c74c67db3f0ef8542fec917fe3d65b8ac4264e568b867214",
+  "scenarios": [
+    {
+      "actions": 5,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 17,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 5,
+        "cost": 17,
+        "maximum_unit_load": 17,
+        "movement": 12,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 17,
+      "movement": 12,
+      "name": "clustered-crops",
+      "optimal": true,
+      "outcome": "plan",
+      "plan_fingerprint": "53ae237fe79a7e656a8a776219058781b3ee09f4912e7d720d7359c214481198",
+      "proxy_cost_delta": 0,
+      "tasks": 4,
+      "units": 1,
+      "verification_errors": []
+    },
+    {
+      "actions": 4,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 8,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 4,
+        "cost": 8,
+        "maximum_unit_load": 4,
+        "movement": 4,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 4,
+      "movement": 4,
+      "name": "separated-regions",
+      "optimal": true,
+      "outcome": "plan",
+      "plan_fingerprint": "e26d8e88ce0c1eb90283832db292138470067322c57ae4cfc1600e3b7f2a0015",
+      "proxy_cost_delta": 0,
+      "tasks": 4,
+      "units": 2,
+      "verification_errors": []
+    },
+    {
+      "actions": 8,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 16,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 8,
+        "cost": 28,
+        "maximum_unit_load": 14,
+        "movement": 20,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 8,
+      "movement": 8,
+      "name": "feed-fertilizer-contention",
+      "optimal": true,
+      "outcome": "plan",
+      "plan_fingerprint": "50a391fe55c1decf6dc73ccb4b2f6e6308820a06f9e9eb933139a6b1bf33c725",
+      "proxy_cost_delta": -12,
+      "tasks": 4,
+      "units": 2,
+      "verification_errors": []
+    },
+    {
+      "actions": 5,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 13,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 5,
+        "cost": 13,
+        "maximum_unit_load": 7,
+        "movement": 8,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 7,
+      "movement": 8,
+      "name": "harvest-return",
+      "optimal": true,
+      "outcome": "plan",
+      "plan_fingerprint": "28121fc46a866308556087a3353a759b083732019cd2cf7333e6b9556bc5fd4c",
+      "proxy_cost_delta": 0,
+      "tasks": 3,
+      "units": 2,
+      "verification_errors": []
+    },
+    {
+      "actions": 3,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 7,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 3,
+        "cost": 11,
+        "maximum_unit_load": 11,
+        "movement": 8,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 7,
+      "movement": 4,
+      "name": "animal-placement",
+      "optimal": true,
+      "outcome": "plan",
+      "plan_fingerprint": "cc031c7d4f436a7cf95f277e0743fc8029ca496e45b7112eb49ff455e659cca7",
+      "proxy_cost_delta": -4,
+      "tasks": 2,
+      "units": 2,
+      "verification_errors": []
+    },
+    {
+      "actions": 4,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 5,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 4,
+        "cost": 5,
+        "maximum_unit_load": 4,
+        "movement": 1,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 4,
+      "movement": 1,
+      "name": "shared-cell-crossing",
+      "optimal": true,
+      "outcome": "plan",
+      "plan_fingerprint": "5abea1ef7b0a231ad05e55d4d975d1b21f1991e21694eefec3b7bedba0345f2b",
+      "proxy_cost_delta": 0,
+      "tasks": 4,
+      "units": 2,
+      "verification_errors": []
+    },
+    {
+      "expected_failure": true,
+      "message": "no complete feasible route",
+      "name": "urgent-infeasible",
+      "outcome": "failure",
+      "phase": "solve",
+      "problem_fingerprint": "7b7986a812f0d54225e86092cfb2fa5e72979ea052318e39634f58c2b12feef3"
+    },
+    {
+      "actions": 13,
+      "collision_policy": "shared-cells-allowed",
+      "cost": 23,
+      "expected_failure": false,
+      "legacy_1_14_proxy": {
+        "actions": 13,
+        "cost": 23,
+        "maximum_unit_load": 15,
+        "movement": 10,
+        "within_command_budget": true
+      },
+      "maximum_unit_load": 11,
+      "movement": 10,
+      "name": "fallback-thirteen",
+      "optimal": false,
+      "outcome": "plan",
+      "plan_fingerprint": "462d0b40457a54b52ecceac93f800182f2967469e46c999b9fca7094da6c4f76",
+      "proxy_cost_delta": 0,
+      "tasks": 13,
+      "units": 3,
+      "verification_errors": []
+    }
+  ],
+  "schema": "agent2-offline-routes-v1",
+  "source_sha256": {
+    "planner": "97bbc54bef1d1fb3d9f307ee2fbc9c8ae7bd91fdb134eef728ac672aeb33991b",
+    "runner": "fd296de7498e477ce6c10cf7bf2238d46b61f2cbf1f3655da216f6cba82a803a"
+  },
+  "source_step_range": [
+    0,
+    718
+  ],
+  "status": "accepted-standalone"
+}

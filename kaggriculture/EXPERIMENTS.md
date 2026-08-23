@@ -3421,3 +3421,70 @@ can Agent 2.0 play a complete 30-day game against frozen 1.14.0.
 Decision: accept the rolling contract. Continue with a real whole-farm backend,
 complete routes and an offline replay executor. Kaggle packaging is out of
 scope for this comparison.
+
+## Round 39.16A: offline complete daily routes
+
+Status: accepted standalone route experiment. It changes no live agent action
+and makes no simulator-score claim.
+
+Plan commit: `84644b9`. Implementation commit: `f8eeb31`. Review fix commits:
+`1193792`, `fb8b2cf`.
+
+The planner assigns and orders the full current-day task set across all current
+units. For at most 12 tasks it uses exact dynamic programming over task order,
+unit assignment, deadlines, carried goods, shed pickup and final drop. Larger
+sets use bounded deterministic insertion and report `optimal=false`.
+
+Each command contains its expected position, action and effect fingerprint.
+The verifier executes all unit routes in parallel turn order and checks task
+coverage, dependencies, deadlines, resources, shed capacity and command
+integrity. The executor retains the same plan object and per-unit cursors until
+an exact route precondition or position diverges.
+
+The simulator permits multiple units on one cell. The planner therefore uses
+the explicit collision policy `shared-cells-allowed`; it does not add false
+collision waits.
+
+Registered command:
+
+```bash
+PYTHONPATH=tools python tools/routing/run_offline_route_planner.py \
+  --output research/round39_16a_offline_routes.json
+```
+
+| Gate | Result |
+|:---|---:|
+| Registered scenarios | 8 |
+| Successful verified plans | 7 |
+| Expected infeasible scenarios | 1 |
+| Exact plans | 6 |
+| Bounded fallback plans | 1 |
+| Verification errors | 0 |
+| Route movement plus actions | 89 |
+| 1.14.0 route-choice proxy | 105 |
+| Proxy cost difference | -16 |
+| Focused tests | 21 passed |
+| Full tests | 399 passed |
+| Deterministic SHA-256 | `54ad85126b9c7711c74c67db3f0ef8542fec917fe3d65b8ac4264e568b867214` |
+
+The frozen 1.14.0 comparator remains commit `b74a3ea`, SHA-256
+`86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699`.
+Its value here is a documented route-choice proxy over the same fixed tasks,
+not action equivalence or a played game. The 16-command reduction cannot prove
+a better 30-day score.
+
+Adversarial review found missing action-resource validation, omission of the
+terminal shed-return cost from exact ordering, exponential ordering inside the
+large-task fallback and premature capacity rejection during fallback
+assignment. All four defects have regression tests. The final opposed review
+passes returned `CLEAN`. Full tests and Ruff for changed files pass.
+
+The planner still needs a converter from whole-farm intents to exact daily
+tasks and an offline observation/action executor before Agent 2.0 can play a
+complete game. Produced items do not serve later requirements in the same
+route, shed return capacity is conservative, and the large-task fallback is
+not globally optimal.
+
+Decision: accept complete offline routing as an independent component. Do not
+claim superiority over 1.14.0 until the whole-farm backend and offline executor
+finish a full 30-day paired game.
