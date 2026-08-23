@@ -3311,3 +3311,62 @@ Only then should a separate arm re-solve and execute a rolling daily plan.
 
 Decision: keep the day-0 MILP portfolio as a positive candidate. Do not release
 it or enable continuous control from this two-game result.
+
+## Round 39.10: standalone animal portfolio MILP
+
+Status: accepted shadow-only animal oracle. It has no live-control or score
+claim.
+
+Plan commits: `7b4163c`, `a4ff131`. Implementation commit: `ba30275`.
+
+The correctness-first SciPy MILP models existing and optional new animals,
+purchase and placement timing, empty and built structures, occupied animal
+tiles, marginal wheat purchases, feed handling, care banks, production,
+whole harvests, fertilizer collection, product sales, shed and animal storage,
+cash reserve, market orders, action capacity and the exact terminal step. It
+does not change crop, land or hire decisions.
+
+Registered command:
+
+```bash
+.venv/bin/python -m kaggriculture.tools.economics.run_animal_milp \
+  --time-limit 120 --mip-rel-gap 0 \
+  --output kaggriculture/research/round39_10_animal_milp_seed_3980000.json
+```
+
+| Case | Terminal cash | Difference vs no purchase | Solver time |
+|:---|---:|---:|---:|
+| No purchase | $3,000 | $0 | 0.04 s |
+| One goose | $7,516 | +$4,516 | 1.31 s |
+| One cow | $10,556 | +$7,556 | 1.79 s |
+| One sheep | $11,472 | +$8,472 | 1.54 s |
+| Best portfolio: four sheep | $36,741 | +$33,741 | 3.04 s |
+
+All 15 sorted four-slot animal compositions solved to zero MIP gap and zero
+verification errors. Their total solver time was 51.40 seconds. The slowest
+candidate took 10.52 seconds. The best plan buys four sheep and builds four
+pastures on day 0. It buys 112 wheat units for $2,966, receives $38,707 from
+sales and ends with no unsold goods or shed animals. Peak shed use is 12. The
+plan uses 112 feed actions, 104 care actions, 50 harvest actions and collects
+116 fertilizer units. Production is 136 units with zero overflow.
+
+The registered model SHA-256 is
+`8109972d8a87f384e6819efa72629e7108265acc9d5d40f089fc7d2f2a7940f7`.
+Two runs produced the same canonical output after removal of solver wall time:
+`71747b90ff0f5fff7c59471328bc47334cad1caa18bcf2171bb9396d93cb8812`.
+
+All 331 repository tests and Ruff for changed files pass. Adversarial review
+found four correctness faults: incomplete late-day feed windows, an incorrect
+terminal horizon, flat pre-buy wheat prices and accepted negative pending care.
+The final tests reproduce each fault and verify its correction. The final
+independent review returned `CLEAN`.
+
+This result uses an exogenous no-opponent-order market path and calibrated
+daily action capacity. It has no cell-level route or layout model. It excludes
+intentional animal escape and replacement. Crop, land and hire decisions are
+fixed outside this model. Terminal cash is a forecast, not realized simulator
+money or Kaggle score.
+
+Decision: accept the standalone D animal oracle. Do not integrate it or make a
+release claim before the combined whole-farm model and rolling simulator
+calibration are complete.
