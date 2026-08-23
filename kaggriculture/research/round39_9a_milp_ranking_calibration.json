@@ -1,0 +1,1409 @@
+{
+  "a2b_promoted": false,
+  "calibration_coverage": {
+    "initial_day": true,
+    "intermediate_days": false,
+    "ledger_transition_error_measured": false,
+    "market_regimes": [
+      "initial-default"
+    ]
+  },
+  "champion": "agents_1.0.x/v1_14_0_central_herd.py",
+  "champion_sha256": "86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699",
+  "forecasts": {
+    "all-carrot": {
+      "counts": {
+        "CARROT": 13
+      },
+      "decisions": [
+        {
+          "count": 1,
+          "crop": "WHEAT",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 25,
+          "sale_day": 29,
+          "yield_per_unit": 4
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 2,
+          "plant_day": 0,
+          "sale_day": 2,
+          "yield_per_unit": 2
+        },
+        {
+          "count": 12,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 3,
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 6,
+          "plant_day": 3,
+          "sale_day": 6,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 9,
+          "plant_day": 6,
+          "sale_day": 9,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 19,
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 25,
+          "plant_day": 22,
+          "sale_day": 25,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 9,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 12,
+          "plant_day": 2,
+          "sale_day": 12,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 10,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 13,
+          "plant_day": 3,
+          "sale_day": 13,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 19,
+          "plant_day": 9,
+          "sale_day": 19,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 22,
+          "plant_day": 12,
+          "sale_day": 22,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 5,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 33083.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 36083.0,
+      "verification_errors": [],
+      "wall_seconds": 1.5226627909869421
+    },
+    "all-strawberry": {
+      "counts": {
+        "STRAWBERRY": 13
+      },
+      "decisions": [],
+      "incremental_crop_profit": null,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "mip_gap": null,
+      "status": 2,
+      "success": false,
+      "terminal_cash": null,
+      "verification_errors": [],
+      "wall_seconds": 0.7085791659774259
+    },
+    "frozen-melon": {
+      "counts": {
+        "MELON": 13
+      },
+      "decisions": [
+        {
+          "count": 1,
+          "crop": "WHEAT",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 27,
+          "sale_day": 29,
+          "yield_per_unit": 2
+        },
+        {
+          "count": 8,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 13,
+          "plant_day": 10,
+          "sale_day": 13,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 14,
+          "plant_day": 11,
+          "sale_day": 14,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 19,
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 20,
+          "sale_day": 23,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 27,
+          "plant_day": 24,
+          "sale_day": 27,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 10,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 12,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 10,
+          "plant_day": 0,
+          "sale_day": 10,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 11,
+          "plant_day": 0,
+          "sale_day": 11,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 20,
+          "plant_day": 10,
+          "sale_day": 20,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 1,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 24,
+          "plant_day": 14,
+          "sale_day": 24,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 33036.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 36036.0,
+      "verification_errors": [],
+      "wall_seconds": 1.455139291996602
+    },
+    "milp-carrot-melon": {
+      "counts": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "decisions": [
+        {
+          "count": 9,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 3,
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 5,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 6,
+          "plant_day": 3,
+          "sale_day": 6,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 13,
+          "plant_day": 10,
+          "sale_day": 13,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 19,
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 20,
+          "sale_day": 23,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 6,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 10,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 10,
+          "plant_day": 0,
+          "sale_day": 10,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 13,
+          "plant_day": 3,
+          "sale_day": 13,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 5,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 6,
+          "sale_day": 16,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 20,
+          "plant_day": 10,
+          "sale_day": 20,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 33096.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 36096.0,
+      "verification_errors": [],
+      "wall_seconds": 2.301844500005245
+    },
+    "mixed": {
+      "counts": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "decisions": [
+        {
+          "count": 3,
+          "crop": "WHEAT",
+          "existing_position": null,
+          "harvest_day": 3,
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 3,
+          "plant_day": 0,
+          "sale_day": 3,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 6,
+          "plant_day": 3,
+          "sale_day": 6,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 1,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 13,
+          "plant_day": 10,
+          "sale_day": 13,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 13,
+          "sale_day": 16,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 19,
+          "plant_day": 16,
+          "sale_day": 19,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 2,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 20,
+          "sale_day": 23,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 4,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 23,
+          "sale_day": 26,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 8,
+          "crop": "CARROT",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 26,
+          "sale_day": 29,
+          "yield_per_unit": 3
+        },
+        {
+          "count": 3,
+          "crop": "STRAWBERRY",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 0,
+          "sale_day": 16,
+          "yield_per_unit": 4
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 10,
+          "plant_day": 0,
+          "sale_day": 10,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 3,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 13,
+          "plant_day": 3,
+          "sale_day": 13,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 16,
+          "plant_day": 6,
+          "sale_day": 16,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 20,
+          "plant_day": 10,
+          "sale_day": 20,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 23,
+          "plant_day": 13,
+          "sale_day": 23,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 4,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 26,
+          "plant_day": 16,
+          "sale_day": 26,
+          "yield_per_unit": 6
+        },
+        {
+          "count": 2,
+          "crop": "MELON",
+          "existing_position": null,
+          "harvest_day": 29,
+          "plant_day": 19,
+          "sale_day": 29,
+          "yield_per_unit": 6
+        }
+      ],
+      "incremental_crop_profit": 25002.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mip_gap": 0.0,
+      "status": 0,
+      "success": true,
+      "terminal_cash": 28002.0,
+      "verification_errors": [],
+      "wall_seconds": 6.359910250001121
+    }
+  },
+  "games": [
+    {
+      "candidate_reward": 74718.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 76074.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "MELON": 13
+      },
+      "portfolio": "frozen-melon",
+      "replay": "replays/round39_9a_frozen-melon_3980101_seat_0.json.gz",
+      "replay_sha256": "1167a5b51b44d3752b42e9631938288aa4776c91f246dd9566e55da2f293abe4",
+      "requested_day_1_crops": {
+        "MELON": 13
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 69543.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 85918.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "portfolio": "milp-carrot-melon",
+      "replay": "replays/round39_9a_milp-carrot-melon_3980101_seat_0.json.gz",
+      "replay_sha256": "51a438dbfdddd6f20948380a82a5264de62c37bacfa2dbf1543a1b5e4a852c79",
+      "requested_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 55644.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 93847.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 13
+      },
+      "portfolio": "all-carrot",
+      "replay": "replays/round39_9a_all-carrot_3980101_seat_0.json.gz",
+      "replay_sha256": "76f4faa43952a444fe0a4007d23ac6c05c9f4d882ba83cdce8abc4d90ea380ed",
+      "requested_day_1_crops": {
+        "CARROT": 13
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 41527.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 92267.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "portfolio": "all-strawberry",
+      "replay": "replays/round39_9a_all-strawberry_3980101_seat_0.json.gz",
+      "replay_sha256": "3630d4d1a0952a5920e97389f0d78a39cbb838619b84b6640a3f967045357a25",
+      "requested_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 71146.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 82618.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "portfolio": "mixed",
+      "replay": "replays/round39_9a_mixed_3980101_seat_0.json.gz",
+      "replay_sha256": "995258e9988481227e3bc70f1b53c3a3bdab4bf9380c856b5f238d0a894637ff",
+      "requested_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 76074.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 74718.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "MELON": 13
+      },
+      "portfolio": "frozen-melon",
+      "replay": "replays/round39_9a_frozen-melon_3980101_seat_1.json.gz",
+      "replay_sha256": "24e49424b01db0af39ba604b549d456be018456bd3d78f1323a07a5e65bbc5b9",
+      "requested_day_1_crops": {
+        "MELON": 13
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 69543.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 85918.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "portfolio": "milp-carrot-melon",
+      "replay": "replays/round39_9a_milp-carrot-melon_3980101_seat_1.json.gz",
+      "replay_sha256": "8b81fec174bd1896644a97763e6eb88988c1923becddf8f2e2638b8e7d5a71bc",
+      "requested_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 54623.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 91718.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 13
+      },
+      "portfolio": "all-carrot",
+      "replay": "replays/round39_9a_all-carrot_3980101_seat_1.json.gz",
+      "replay_sha256": "84a354c22f8f5eca0bc4b1f7b7aa8d1cdd31265c4032817d455c44add0940947",
+      "requested_day_1_crops": {
+        "CARROT": 13
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 41527.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 92267.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "portfolio": "all-strawberry",
+      "replay": "replays/round39_9a_all-strawberry_3980101_seat_1.json.gz",
+      "replay_sha256": "fe4b82e7428db34582a63d19de29fa76d50ff569e1f8e4a942bc7ffdb36ac510",
+      "requested_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 70223.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 83618.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "portfolio": "mixed",
+      "replay": "replays/round39_9a_mixed_3980101_seat_1.json.gz",
+      "replay_sha256": "19ea8590fb2c2d236f54730e1d03af7ae777bc886de14740671240f44dbbbffe",
+      "requested_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "seed": 3980101
+    },
+    {
+      "candidate_reward": 112051.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 111018.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "MELON": 13
+      },
+      "portfolio": "frozen-melon",
+      "replay": "replays/round39_9a_frozen-melon_3980102_seat_0.json.gz",
+      "replay_sha256": "110234fb6fa30b193ec576079707f36d90999ccc2d68702056d6dbcbbd8c76e8",
+      "requested_day_1_crops": {
+        "MELON": 13
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 102824.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 123456.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "portfolio": "milp-carrot-melon",
+      "replay": "replays/round39_9a_milp-carrot-melon_3980102_seat_0.json.gz",
+      "replay_sha256": "4a2d19e1203a0b5bc79c000842d8bb927bf6dd2abae722bd280e2072fa8cd829",
+      "requested_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 87492.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 110674.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 13
+      },
+      "portfolio": "all-carrot",
+      "replay": "replays/round39_9a_all-carrot_3980102_seat_0.json.gz",
+      "replay_sha256": "70e9f963c748a57937c786045ce6baeb477f5da8950d191c5e5378c39ae8ac0b",
+      "requested_day_1_crops": {
+        "CARROT": 13
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 93211.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 119009.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "portfolio": "all-strawberry",
+      "replay": "replays/round39_9a_all-strawberry_3980102_seat_0.json.gz",
+      "replay_sha256": "d8bcb24cd0acb91ad07da6f13f424fdbf21126c8415e189d8748463cabd5860d",
+      "requested_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 89875.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 106546.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "portfolio": "mixed",
+      "replay": "replays/round39_9a_mixed_3980102_seat_0.json.gz",
+      "replay_sha256": "208fa28ea026c7c087337e2a4cdc71c5e80801910eed8a2c8364a1becb92a05d",
+      "requested_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 111018.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 112051.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "MELON": 13
+      },
+      "portfolio": "frozen-melon",
+      "replay": "replays/round39_9a_frozen-melon_3980102_seat_1.json.gz",
+      "replay_sha256": "ea1f0b66620e81a6c4475a33e39a441ea1e1012044a776a829ce5baa49838f8e",
+      "requested_day_1_crops": {
+        "MELON": 13
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 102824.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 123456.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "portfolio": "milp-carrot-melon",
+      "replay": "replays/round39_9a_milp-carrot-melon_3980102_seat_1.json.gz",
+      "replay_sha256": "40d4d59d81f347628ece907049b5c522b9642eec1deeb642d36b93685458d908",
+      "requested_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 86933.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 109536.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 13
+      },
+      "portfolio": "all-carrot",
+      "replay": "replays/round39_9a_all-carrot_3980102_seat_1.json.gz",
+      "replay_sha256": "ed36244e28fdfdf701b5e673b7105c12abb0cd14c746df43bb776fb83556720a",
+      "requested_day_1_crops": {
+        "CARROT": 13
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 99714.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 118065.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "portfolio": "all-strawberry",
+      "replay": "replays/round39_9a_all-strawberry_3980102_seat_1.json.gz",
+      "replay_sha256": "b47c6ffeab66b318a2bb540161f85e9483a5805755cc164f2f33266ab37a4419",
+      "requested_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 92497.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 108104.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "portfolio": "mixed",
+      "replay": "replays/round39_9a_mixed_3980102_seat_1.json.gz",
+      "replay_sha256": "93fa3e50e275b5b128edf99969415bdac4e691a7786a6f0a5ce93996252d4dbb",
+      "requested_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "seed": 3980102
+    },
+    {
+      "candidate_reward": 76733.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 79780.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "MELON": 13
+      },
+      "portfolio": "frozen-melon",
+      "replay": "replays/round39_9a_frozen-melon_3980103_seat_0.json.gz",
+      "replay_sha256": "063225415f2bdcae48e864d80c7ef3087f3d12696192ea5e3cc6e3761512c8a4",
+      "requested_day_1_crops": {
+        "MELON": 13
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 58393.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 75906.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "portfolio": "milp-carrot-melon",
+      "replay": "replays/round39_9a_milp-carrot-melon_3980103_seat_0.json.gz",
+      "replay_sha256": "ed94b9ba2d7f325ad99f7b5376e5d73f708d64a7964b5d304ef42605b8e96eab",
+      "requested_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 36512.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 71990.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 13
+      },
+      "portfolio": "all-carrot",
+      "replay": "replays/round39_9a_all-carrot_3980103_seat_0.json.gz",
+      "replay_sha256": "377551040b055df1bc0f10894664fa816d94562a0676c87de0830dc0500d8ed5",
+      "requested_day_1_crops": {
+        "CARROT": 13
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 33422.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 85865.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "portfolio": "all-strawberry",
+      "replay": "replays/round39_9a_all-strawberry_3980103_seat_0.json.gz",
+      "replay_sha256": "c25a57b848f37375e52526609893e377da758b2079f3802012cbe4ca6b60ea80",
+      "requested_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 58583.0,
+      "candidate_seat": 0,
+      "candidate_status": "DONE",
+      "champion_reward": 74203.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "portfolio": "mixed",
+      "replay": "replays/round39_9a_mixed_3980103_seat_0.json.gz",
+      "replay_sha256": "59baa5d5cc8cf5ff1fc91af385bfbbc050ce76a996e8310cba6a225cf7a49038",
+      "requested_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 79780.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 76733.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "MELON": 13
+      },
+      "portfolio": "frozen-melon",
+      "replay": "replays/round39_9a_frozen-melon_3980103_seat_1.json.gz",
+      "replay_sha256": "6e8d918ce64dfc8078a9407110b5d40912275cf188a962fef96664677665138d",
+      "requested_day_1_crops": {
+        "MELON": 13
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 58380.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 75954.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "portfolio": "milp-carrot-melon",
+      "replay": "replays/round39_9a_milp-carrot-melon_3980103_seat_1.json.gz",
+      "replay_sha256": "759bd7dfc6a305926665e3f95f88451a82583b762be1be5fad0da909aab6a998",
+      "requested_day_1_crops": {
+        "CARROT": 9,
+        "MELON": 4
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 37259.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 71683.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 13
+      },
+      "portfolio": "all-carrot",
+      "replay": "replays/round39_9a_all-carrot_3980103_seat_1.json.gz",
+      "replay_sha256": "4d8405b8eb8ced9b785f5474929ad171c334aa9e80e6fddfde0d47c4a57c049f",
+      "requested_day_1_crops": {
+        "CARROT": 13
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 26753.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 82593.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "portfolio": "all-strawberry",
+      "replay": "replays/round39_9a_all-strawberry_3980103_seat_1.json.gz",
+      "replay_sha256": "7c6617e76af2e09b5a31a96e9f1b6d2c93340b0b34e6272c0027a32fba6429a2",
+      "requested_day_1_crops": {
+        "STRAWBERRY": 13
+      },
+      "seed": 3980103
+    },
+    {
+      "candidate_reward": 58583.0,
+      "candidate_seat": 1,
+      "candidate_status": "DONE",
+      "champion_reward": 74203.0,
+      "champion_status": "DONE",
+      "executed_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "portfolio": "mixed",
+      "replay": "replays/round39_9a_mixed_3980103_seat_1.json.gz",
+      "replay_sha256": "9462e9f319fc19a22d4c78567151eafe669bf3b45ee2e9274bbb16c472170e65",
+      "requested_day_1_crops": {
+        "CARROT": 4,
+        "MELON": 3,
+        "STRAWBERRY": 3,
+        "WHEAT": 3
+      },
+      "seed": 3980103
+    }
+  ],
+  "gates": {
+    "all_simulator_games_done": true,
+    "all_solver_runs_optimal": false,
+    "forecast_top_beats_frozen": false,
+    "intermediate_day_calibration_complete": false,
+    "mean_group_spearman_at_least_0_50": false,
+    "mean_normalized_regret_at_most_0_25": false,
+    "planned_versus_executed_at_least_0_90": true,
+    "portfolio_mean_spearman_at_least_0_50": false,
+    "varied_market_regime_calibration_complete": false
+  },
+  "groups": [
+    {
+      "candidate_seat": 0,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -5175.0,
+      "normalized_top_regret": 0.15591576029646592,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980101,
+      "spearman": -0.6,
+      "top_regret": 5175.0
+    },
+    {
+      "candidate_seat": 1,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -6531.0,
+      "normalized_top_regret": 0.1890468058007931,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980101,
+      "spearman": -0.6,
+      "top_regret": 6531.0
+    },
+    {
+      "candidate_seat": 0,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -9227.0,
+      "normalized_top_regret": 0.37570747994625187,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980102,
+      "spearman": 0.0,
+      "top_regret": 9227.0
+    },
+    {
+      "candidate_seat": 1,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -8194.0,
+      "normalized_top_regret": 0.3402117500518995,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980102,
+      "spearman": 0.0,
+      "top_regret": 8194.0
+    },
+    {
+      "candidate_seat": 0,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -18340.0,
+      "normalized_top_regret": 0.423449008335065,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980103,
+      "spearman": -0.6,
+      "top_regret": 18340.0
+    },
+    {
+      "candidate_seat": 1,
+      "forecast_top": "milp-carrot-melon",
+      "forecast_top_minus_frozen": -21400.0,
+      "normalized_top_regret": 0.40356799366360535,
+      "ranked_portfolios": [
+        "frozen-melon",
+        "milp-carrot-melon",
+        "all-carrot",
+        "mixed"
+      ],
+      "realized_top": "frozen-melon",
+      "seed": 3980103,
+      "spearman": -0.6,
+      "top_regret": 21400.0
+    }
+  ],
+  "kaggle_environments_version": "1.32.7",
+  "metrics": {
+    "exact_portfolio_executions": 30,
+    "executed_units": 390,
+    "initial_regime_mean_absolute_terminal_cash_error": 40581.208333333336,
+    "mean_forecast_top_minus_frozen": -11477.833333333334,
+    "mean_group_spearman": -0.39999999999999997,
+    "mean_normalized_top_regret": 0.3146497996823468,
+    "mean_top_regret": 11477.833333333334,
+    "planned_units": 390,
+    "planned_versus_executed_ratio": 1.0,
+    "portfolio_mean_spearman": 0.0,
+    "ranked_portfolio_count": 4,
+    "simulator_failures": 0,
+    "solver_failures": 1,
+    "solver_timeouts": 0,
+    "terminal_cash_error_observations": 24,
+    "unranked_infeasible_portfolios": [
+      "all-strawberry"
+    ],
+    "verification_error_count": 0
+  },
+  "model_sha256": "4d9f9e297c463c4fb539a192276e4610acd7993ac3b80a34f6f0a953bb50987f",
+  "portfolios": {
+    "all-carrot": {
+      "CARROT": 13
+    },
+    "all-strawberry": {
+      "STRAWBERRY": 13
+    },
+    "frozen-melon": {
+      "MELON": 13
+    },
+    "milp-carrot-melon": {
+      "CARROT": 9,
+      "MELON": 4
+    },
+    "mixed": {
+      "CARROT": 4,
+      "MELON": 3,
+      "STRAWBERRY": 3,
+      "WHEAT": 3
+    }
+  },
+  "realized_portfolio_means": {
+    "all-carrot": 59743.833333333336,
+    "all-strawberry": 56025.666666666664,
+    "frozen-melon": 88395.66666666667,
+    "milp-carrot-melon": 76917.83333333333,
+    "mixed": 73484.5
+  },
+  "runtime": "agents_2.0.x/round37_1_task_graph",
+  "runtime_sha256": "3804c7a2d2baeeafb6a4364025dc9c97849e9146ab1642ee3c666966a12579f8",
+  "schema": 1,
+  "scope": "a2a-initial-state-ranking-calibration",
+  "seeds": [
+    3980101,
+    3980102,
+    3980103
+  ],
+  "source_commit": "ea73017",
+  "tool_sha256": "2216e259bb8b54309866a55cd9d80553541f759689ee4915af99b7d7ff2c9fac"
+}

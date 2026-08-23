@@ -3311,3 +3311,70 @@ Only then should a separate arm re-solve and execute a rolling daily plan.
 
 Decision: keep the day-0 MILP portfolio as a positive candidate. Do not release
 it or enable continuous control from this two-game result.
+
+## Round 39.9a: MILP initial-state ranking calibration
+
+Status: rejected ranking model. A2b remains blocked.
+
+Plan commit: `89fbba3`. Implementation commit: `a28ef1c`. Infeasible-result
+handling fix: `d3497f6`.
+
+The registered calibration fixes five explicit 13-tile day-0 portfolios in the
+crop MILP. It executes the same portfolios through the accepted strategy seam
+for complete 30-day games. The matrix uses held-out seeds 3,980,101 through
+3,980,103 and both seats against frozen 1.14.0. This gives 30 simulator games
+and six matched ranking groups.
+
+Registered command:
+
+```bash
+.venv/bin/python tools/run_milp_ranking_calibration.py \
+  --time-limit 120 --mip-rel-gap 0 \
+  --output research/round39_9a_milp_ranking_calibration.json
+```
+
+| Portfolio | MILP forecast | Mean realized money |
+|:---|---:|---:|
+| 13 melon, frozen day-0 choice | $36,036 | $88,396 |
+| 9 carrot, 4 melon, MILP choice | $36,096 | $76,918 |
+| 13 carrot | $36,083 | $59,744 |
+| 13 strawberry | Infeasible | $56,026 |
+| 3 wheat, 4 carrot, 3 strawberry, 3 melon | $28,002 | $73,485 |
+
+| Gate | Result |
+|:---|---:|
+| Completed games | 30 / 30 |
+| Exact day-1 portfolio executions | 30 / 30 |
+| Planned-versus-executed units | 390 / 390 |
+| Optimal MILP portfolios | 4 / 5 |
+| Mean group Spearman | -0.400 |
+| Spearman over portfolio means | 0.000 |
+| Mean forecast-top regret | $11,478 |
+| Mean normalized forecast-top regret | 0.315 |
+| Forecast top minus frozen choice | -$11,478 |
+| Initial-regime terminal-cash MAE | $40,581 |
+| Simulator failures | 0 |
+| Solver timeouts | 0 |
+| Post-solve verification errors | 0 |
+
+The MILP forecast top is the 9-carrot, 4-melon portfolio. Frozen 1.14.0's
+13-melon portfolio is the realized top in every seed and seat. The MILP choice
+loses from $5,175 through $21,400 in the six matched groups. The positive
+seed-3,980,000 probe did not generalize.
+
+All simulator targets executed exactly. Initial target realization therefore
+does not explain this failure. The registered model charges 276 bought wheat
+units but includes zero fixed animal cash flow. Removing feed demand makes the
+13-strawberry case feasible at $7,796. This exposes a whole-farm cash-flow gap:
+the crop-only oracle prices animal feed without animal revenue. Its exogenous
+market path and frozen post-day-0 crop executor add further forecast error.
+
+The result covers only the initial default market regime. Intermediate-day and
+varied-market-regime gates remain false. Complete deterministic gzip replays
+use 8.7 MB. The frozen comparator SHA-256 is
+`86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699`.
+
+Decision: reject the current crop-only MILP as a portfolio ranker. Do not build
+rolling daily control from it. First add animal revenue and repeated ongoing
+crop harvest cash flows, then recalibrate. Land and hiring belong in later
+separate model extensions after the ranking defect is fixed.
