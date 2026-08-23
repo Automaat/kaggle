@@ -3488,3 +3488,69 @@ not globally optimal.
 Decision: accept complete offline routing as an independent component. Do not
 claim superiority over 1.14.0 until the whole-farm backend and offline executor
 finish a full 30-day paired game.
+
+## Round 39.16C: Agent 2.0 route execution seam
+
+Status: accepted offline integration seam. It changes no submission agent and
+makes no simulator-score claim.
+
+Plan commits: `f003b28`, `cb4b102`. Implementation commit: `9b6a095`.
+Review fix commit: `b7c2541`. Replay coverage commit: `dd895cc`.
+
+The provider accepts a structural daily `ExecutionHandoff`, derives the full
+current farm task set and returns the standard offline farmer, hands and market
+action envelope. It does not import the whole-farm backend, SciPy or 1.14.0.
+The frozen 1.14.0 provider remains a separate control arm.
+
+Crop conversion covers planting, daily water, timed fertilizer and harvest.
+Animal conversion covers weeds, structure build, placement, feed, care,
+harvest and fertilizer collection. Seeds stay global. Feed, fertilizer and
+animal placement use exact carried inventory requirements. Current-step buys
+and hires cannot serve unit actions until the next observation.
+
+The execution provider keeps one complete route across expected movements and
+task effects. It rebuilds after a failed task, failed pickup or drop, a new
+weed, changed hand set, new day or changed handoff. Missing resources and
+incompatible handoff state fail closed; there is no control-arm fallback.
+
+Registered command:
+
+```bash
+PYTHONPATH=tools python tools/routing/run_execution_provider_replay.py \
+  /path/to/round39_16b_smoke_vs_v1_14_0_3980000_seat_0.json.gz \
+  --output research/round39_16c_execution_provider_replay.json
+```
+
+| Gate | Result |
+|:---|---:|
+| Replay observations parsed | 720 |
+| Actionable observations converted | 719 |
+| Maximum observed units | 11 |
+| Maximum derived tasks | 121 |
+| Observed tile states | 6 |
+| Observed derived operations | 7 |
+| Provider-focused tests | 19 passed |
+| Route plus provider tests | 40 passed |
+| Full tests | 418 passed |
+| Deterministic SHA-256 | `1ff6e924acbd8a8b308559396bf35b259676b875c8e2ee1996b1cc0930e2c8fe` |
+
+The real replay covers empty, locked, plant, empty pasture, animal and weed
+tiles plus multiple hands. It validates observation conversion only. The
+replay actions came from the earlier smoke match and do not measure Agent 2.0.
+
+Adversarial review found inconsistent animal-to-space pairing, silent reuse of
+an incompatible crop cell and stale execution state after a source reset
+failure. Regression tests cover all three defects. The second review pass
+returned `CLEAN`.
+
+The frozen comparator remains 1.14.0 commit `b74a3ea`, SHA-256
+`86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699`.
+No paired game ran, so this experiment does not claim a score improvement.
+
+Limitations: same-route production does not satisfy later requirements, shed
+return capacity remains conservative, and task sets above 12 use the accepted
+deterministic fallback. A real whole-farm source and the offline replay harness
+must inject this provider before a 30-day comparison can run.
+
+Decision: accept the typed handoff-to-route provider for Agent 2.0. Keep frozen
+1.14.0 separate and proceed to offline whole-farm execution.

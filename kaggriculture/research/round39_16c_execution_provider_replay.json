@@ -1,0 +1,51 @@
+{
+  "comparator": {
+    "commit": "b74a3ea",
+    "name": "frozen 1.14.0 control arm",
+    "sha256": "86951703eac27253938500eac664650c1e927d1b86b26ed84be008f24739d699"
+  },
+  "coverage": {
+    "actionable_observations": 719,
+    "converted_observations": 719,
+    "max_tasks": 121,
+    "max_units": 11,
+    "observations": 720,
+    "operations": [
+      "CARE",
+      "COLLECT_FERTILIZER",
+      "DIG",
+      "FEED",
+      "FERTILIZE",
+      "HARVEST",
+      "WATER"
+    ],
+    "replay_id": "d8d4db748f205c9ce92c5c2bd247ba77198acbad6227b6af27f1025a37b1f31d",
+    "seat": 0,
+    "tile_states": [
+      "animal",
+      "empty",
+      "locked",
+      "pasture",
+      "plant",
+      "weed"
+    ]
+  },
+  "experiment": "39.16C",
+  "game_days": 30,
+  "game_played": false,
+  "limitations": [
+    "the replay validates observation coverage, not Agent 2.0 actions",
+    "the frozen 1.14.0 control remains a separate provider",
+    "same-route production cannot satisfy later requirements",
+    "large task sets use the accepted deterministic fallback",
+    "no full-game score comparison was produced"
+  ],
+  "replay_sha256": "25e1c50a1d55ece323f3b44726b39c248e5f38e569e1c67822367a7bae1349f1",
+  "result_sha256": "1ff6e924acbd8a8b308559396bf35b259676b875c8e2ee1996b1cc0930e2c8fe",
+  "schema": "agent2-execution-provider-replay-v1",
+  "source_sha256": {
+    "provider": "075ed3a38b04ab745d6c1269c1b9fa1596caed8cb5735397e59699e0d8d9e4ef",
+    "runner": "98db58c3d7131979f871665dc9b63e9819d5e42ecd13577ccef92440075b51d3"
+  },
+  "status": "accepted-offline-seam"
+}
