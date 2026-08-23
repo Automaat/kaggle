@@ -55,8 +55,8 @@ Frozen `AnimalOracleInput` stores:
 - remaining animal tile, action, shed and market-order capacity by day;
 - fixed cash flow and fixed shed occupancy from other farm systems;
 - exogenous market inventory by animal product and fertilizer;
-- daily wheat buy quote and marginal sale limit;
-- calibrated placement travel and same-day return work;
+- daily base market inventory and marginal buy and sale limits;
+- calibrated placement travel, feed handling and same-day return work;
 - maximum new animal slots and allowed animal types;
 - one named opponent and market scenario.
 
@@ -76,9 +76,11 @@ animal_shed_end[d]
   = animal_shed_start[d] + accepted_buy[d] - accepted_place[d]
 ```
 
-A market purchase occurs after unit actions. A bought animal can therefore be
-placed no earlier than the next day. An animal already in the shed can be
-placed on the current day.
+A market purchase occurs after unit actions. A bought animal becomes available
+on the next observation, which can be a later hour of the same day. Same-day
+placement is legal only when the remaining source steps cover the purchase
+latency, pickup, registered travel and placement. An animal already in the shed
+does not pay the purchase-latency step.
 
 Coop and pasture balances start with existing empty structures. Building adds
 one empty structure and placement consumes one. Structures persist after
@@ -125,20 +127,24 @@ Intentional escape and animal replacement are outside this first controlled D
 model and are reported as a restriction.
 
 Each surviving animal exposes one fertilizer on the next day. It does not
-accumulate. Fertilizer collection and product harvest use unit actions and the
-registered return work before their goods can enter same-day shed sales.
+accumulate. Fertilizer collection and product harvest use unit actions. A
+direct return pays registered return work and permits a same-day sale. A
+deferred return uses the free end-of-day unit dump and permits sale only on a
+later day. Day-29 work cannot use a deferred return.
 
 ## Goods, market and cash
 
 The model keeps daily balances for wheat, egg, milk, wool and fertilizer.
-Wheat feed can use only stock available before unit actions. Wheat bought in the
-current market phase becomes feed stock on a later day. Product harvested and
-returned before the market can be sold on the same day.
+Wheat feed uses stock available before its feed action. Wheat bought in the
+current market phase becomes available on the next observation. It can serve a
+later same-day feed only when the remaining source steps cover the purchase
+latency and registered feed handling. Product harvested and returned before the
+market can be sold on the same day.
 
-Animal purchases use fixed accepted costs. Wheat uses the registered daily buy
-quote. Product and fertilizer sales use accepted A1a marginal prices at the
-registered exogenous inventory plus our zero-based sale unit. Prefix
-constraints select the true highest-price marginal units.
+Animal purchases use fixed accepted costs. Wheat unit `k` uses the accepted A1a
+post-buy quote at registered exogenous inventory minus `k + 1`. Product and
+fertilizer sales use the accepted quote at the exogenous inventory plus our
+zero-based sale unit. Prefix constraints select the correct marginal units.
 
 Every nonzero animal buy by type, wheat buy or sale by product activates one
 daily market order. Active orders cannot exceed registered capacity. Daily cash
