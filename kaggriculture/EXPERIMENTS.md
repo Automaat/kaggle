@@ -3545,3 +3545,56 @@ On a separate ten-pair scorecard, shed overflow fell from 15.6 to 10.3 units per
 The 50-tile regression used 40 paired seeds and scored **+$1,333 +/- $1,010**, with 47 wins, six ties and zero failures over 80 games. The held-out regression pool used ten paired seeds per opponent. Version 1.20.0 won 416 of 420 games, was positive against all 21 opponents and had no failures.
 
 The release source is `agents_1.0.x/v1_20_0_always_sell`. It changes one default from 1.19.0. The immediate-sale setting remains reversible with `KAGG_ALWAYS_SELL=0`. Archive and single-file equivalence each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 8.65 ms. The full suite passed 374 tests. The archive SHA-256 is `57b9cb3fcb3cb0ce2f3f9784c5ba1b2c3ab3f57d7d8cc525650a00999d771712`. It is a local release and has not been sent to Kaggle.
+
+## Round 46 work slack, service and reinvestment
+
+Status: all policy arms rejected. Version 1.20.0 remains the champion. Work used the isolated `experiment/round46-slack-water` branch.
+
+The first ten-pair scorecard for 1.20.0 reported 71.9% productive occupancy, 42.8% movement, 31.7% work and 19.3% idle time. Missed water, feed and care were 2.7%, 8.9% and 9.3%. Mean crop drought deaths were 2.0 per game. The policy bought the first extra quadrant on day 9, which made 50 tiles available on day 10. Cash before day 9 was too low for an earlier purchase.
+
+### Water slack and added capacity
+
+The candidate never removed `WATER!`. It kept safe water that added non-ongoing yield or a fertilized ongoing-crop bonus. Other safe water used stable cohorts. A second arm also kept work under a unit.
+
+| Arm | Paired seeds | Delta |
+|:---|---:|---:|
+| Mandatory water only, no yield guard | 10 | -$39,048 +/- $5,964 |
+| Mandatory water with yield guard | 10 | -$6,671 +/- $2,188 |
+| Two cohorts, no yield guard | 10 | -$33,102 +/- $4,282 |
+| Two cohorts with yield guard | 10 | -$5,737 +/- $1,663 |
+| Three cohorts with yield guard | 10 | -$7,774 +/- $1,895 |
+| Two cohorts, yield guard and underfoot work | 10 | -$5,498 +/- $1,604 |
+| Same arm with care before safe water | 10 | -$3,391 +/- $2,696 |
+
+The two-cohort scorecard cut idle time from 19.3% to 14.8%, but movement rose from 42.8% to 52.2%. Missed water rose to 36.3%, crop drought deaths rose to 3.5 and lost held crop yield rose from 3.4 to 18.4 units. Removing tasks did not create useful routes.
+
+The saved work did not make more assets profitable. Release caps of 54 and 60 plants lost $8,995 and $10,079. Fourteen dynamic animals lost $6,218. A fixed 54-plant and 14-animal portfolio lost $13,031. All screens used ten paired seeds and had no failures.
+
+### Animal service and route settings
+
+Care before safe water was the only arm with the same positive sign in two screens: +$230 +/- $734 on ten pairs and +$294 +/- $795 on 20 new pairs. The final 100-pair confirmation reversed to -$157 +/- $333 and 48% points. A mechanism scorecard reduced missed feed from 8.9% to 8.6% and missed care from 9.4% to 9.2%, but this did not increase money.
+
+| Arm | Paired seeds | Delta |
+|:---|---:|---:|
+| Pre-care for every service day | 10 | -$4 +/- $1,251 |
+| Care priority plus full pre-care | 10 | -$1,252 +/- $2,189 |
+| Same arm with a late work reserve | 10 | -$1,307 +/- $2,283 |
+| Production-night feed choice | 10 | -$668 +/- $2,121 |
+| Four feed carriers | 20 | -$662 +/- $1,396 |
+| Daily-route detour 2 | 10 | -$52 +/- $2,586 |
+| Daily-route detour 4 | 10 | -$1,507 +/- $2,305 |
+| Daily-route detour 8 | 10 | +$4 +/- $1,171 |
+
+The selected six-tile daily-route detour remains unchanged.
+
+### Earlier land and peak labour
+
+A bounded first-land reserve was action-identical when enabled on days 7, 8 or 9. The farm had mean maximum cash of $915 on day 7, $613 on day 8 and $3,968 on day 9. The current policy already placed the land order on day 9.
+
+A one-time wheat bridge replaced four, six, eight or ten opening melons. It tried to sell a short crop before the normal day-9 land purchase. The four arms lost $12,134, $14,825, $11,936 and $15,915. The bridge reduced our premium-crop supply and left the shared melon price to the opponent.
+
+A thirteenth hand used only during selected peak windows also failed. Days 12 to 17 lost $933, days 18 to 26 lost $1,092 and days 21 to 26 lost $461. An asset-count gate lost $1,709. The extra useful work did not repay the $233 daily marginal wage.
+
+### Decision
+
+Do not release any Round 46 policy. Safe watering is productive work under the current crop mix. The first extra land purchase already uses the first large harvest. Twelve animals and 12 hired hands remain the measured economic limit. The next field experiment must change the complete crop, route and shared-market plan. It must not add another static cap, watering period or labour window.
