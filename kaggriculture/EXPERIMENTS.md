@@ -3598,3 +3598,41 @@ A thirteenth hand used only during selected peak windows also failed. Days 12 to
 ### Decision
 
 Do not release any Round 46 policy. Safe watering is productive work under the current crop mix. The first extra land purchase already uses the first large harvest. Twelve animals and 12 hired hands remain the measured economic limit. The next field experiment must change the complete crop, route and shared-market plan. It must not add another static cap, watering period or labour window.
+
+## Round 47 market compounding
+
+Status: candidate confirmed. Version 1.20.0 remains the released champion.
+
+Twenty new 1.19.0 ladder replays exposed a test gap. The agent bought both extra quadrants after its first melon harvest. Winning opponents bought the second quadrant near day 7, sold wheat through the season and maintained more productive assets. The local lineage pool did not represent this strategy.
+
+`tools/replay_scorecard.py` now applies the common scorecard to stored ladder games. `tools/replay_eval.py` runs a candidate against the opponent's recorded actions on the original seed and seat. The submitted 1.19.0 agent reproduced all 33 tested ladder games exactly, including both rewards in every game.
+
+The latest 20 games showed the execution gap:
+
+| Metric | 1.19.0 | Winning opponents |
+|:---|---:|---:|
+| Productive occupancy | 73.0% | 78.6% |
+| Idle unit-turns | 18.4% | 8.4% |
+| WATER | 981 | 838 |
+| PICKUP | 429 | 255 |
+| PLANT | 91 | 154 |
+| Requested wheat sale units | 73 | 864 |
+
+The selected policy replaces six opening melons with one wheat cohort and caps standing melons at 13. The wheat harvest provides cash before the normal melon harvest. The first extra quadrant is available on day 10 in every measured replay instead of 44% of them. Productive assets on day 12 rise from 35.2 to 52.9. The melon cap then prevents the changed market state from moving the later portfolio away from strawberry.
+
+On the newest 20 ladder replays, 1.20.0 won nine games, scored $85,393 and held a mean $2,933 lead. The candidate won 15, scored $92,489 and held a mean $18,927 lead. On 13 older unseen 1.19.0 replays, the candidate scored $93,561 against $88,946 for 1.20.0. Across all 33 replays, the candidate improved match margin by **$10,941 +/- $7,035** in 26 games. Its own score improved by $6,119 +/- $9,993.
+
+Fresh direct confirmations against 1.20.0 used 140 paired seeds:
+
+| Paired seeds | Games | Wins | Points | Paired delta | Failures |
+|---:|---:|---:|---:|---:|---:|
+| 40, `4700020..4700059` | 80 | 59 | 74% | **+$4,261 +/- $1,721** | 0 |
+| 100, `4700060..4700159` | 200 | 140 | 70% | **+$3,726 +/- $1,332** | 0 |
+
+The 50-tile regression used 40 fresh paired seeds. It scored 66% points and **+$2,421 +/- $2,182**, with no failures.
+
+The five-pair regression pool won 207 of 210 games, scored 99% points and was positive against all 21 opponents. Exact candidate equivalence against the tested configured arm compared 14,380 actions with zero mismatches and zero failures. Decision p99 was 9.85 ms.
+
+Compact action fixtures keep all 33 counterfactual replay checks reproducible without the ignored raw replay files. Version 1.19.0 reproduced all 34 seats exactly. The full suite passed 396 tests.
+
+Three interactions failed. Two-cohort safe watering lost $4,739 +/- $2,100. Pickup on demand lost $1,509 +/- $2,674. Raising the crop cap from 48 to 54 lost $3,974 +/- $2,384. Fourteen dynamic animals stayed inconclusive at +$959 +/- $1,395 on 20 pairs and reduced own replay score, so the candidate keeps 12.
