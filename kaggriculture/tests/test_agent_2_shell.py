@@ -258,7 +258,7 @@ assert states[0].reward > 3000
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_release_archive_is_the_champion(tmp_path):
+def test_release_archive_is_deterministic(tmp_path):
     generated = tmp_path / "release.tar.gz"
     manifest = build_archive(
         RELEASE,
@@ -267,10 +267,13 @@ def test_release_archive_is_the_champion(tmp_path):
         stage="43",
         candidate="1.18.0",
     )
-    assert CHAMPION == "agents_1.0.x/v1_18_0_compounding_wheat"
     assert generated.read_bytes() == RELEASE_ARCHIVE.read_bytes()
     assert manifest["candidate"] == "1.18.0"
     assert manifest["stage"] == "43"
+
+
+def test_champion_alias_uses_daily_routes():
+    assert CHAMPION == "agents_2.0.x/round44_2_daily_routes"
 
 
 def test_release_source_matches_selected_candidate():

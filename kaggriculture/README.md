@@ -62,9 +62,17 @@ A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0
 
 1.18.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.18.0)
+## Current champion
 
-The local champion is `agents_1.0.x/v1_18_0_compounding_wheat`. It keeps the 75-tile, 12-hand and dynamic herd policy from 1.17.0. When the third quadrant is ready, it admits one bounded cohort of 12 wheat plants above the early 42-plant cap. The cohort is not refilled after day 13. It uses existing hands and produces feed for the herd. Admission uses the selected crop's seed cost and keeps the normal cash reserve.
+The local champion is `agents_2.0.x/round44_2_daily_routes`. It keeps the 1.18.0 crop and dynamic herd policy. At the start of each day it divides work into open routes. A unit may change the normal task choice only within the same safety class and with at most a six-tile immediate detour. Feed carriers collect six wheat units per trip.
+
+The champion scored 68% points and **+$2,320 +/- $1,228** against 1.18.0 over 100 fresh paired seeds. It won 136 of 200 games with zero failures. Movement fell from 46.2% to 42.8%, missed feed service from 10.1% to 8.6%, and missed care service from 10.8% to 9.4%.
+
+Package validation compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 7.45 ms against the one-second limit. The full suite has 372 passing tests. This champion has not been sent to Kaggle.
+
+## Current release (1.18.0)
+
+The current release is `agents_1.0.x/v1_18_0_compounding_wheat`. It keeps the 75-tile, 12-hand and dynamic herd policy from 1.17.0. When the third quadrant is ready, it admits one bounded cohort of 12 wheat plants above the early 42-plant cap. The cohort is not refilled after day 13. It uses existing hands and produces feed for the herd. Admission uses the selected crop's seed cost and keeps the normal cash reserve.
 
 Version 1.18.0 scored 69% points and **+$1,517 +/- $435** against 1.17.0 over 200 fresh paired seeds. It won 276 of 400 games with zero failures. The 50-tile regression was action-identical: $0 +/- $0 over 40 paired seeds. Against the 21-opponent regression pool it scored 97% points, won 409 of 420 games and was positive against every opponent.
 

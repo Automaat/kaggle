@@ -3528,4 +3528,4 @@ On a separate ten-pair scorecard, the candidate scored +$4,195. Movement fell fr
 
 Higher crop caps still failed. Against the route candidate, five extra plants lost $565, ten lost $5,454 and fifteen lost $9,288 in the screen. Two extra plants first scored +$125, then reversed to -$1,284 +/- $1,853 on 20 fresh pairs. The selected candidate keeps the 1.18.0 crop cap and herd policy.
 
-The source is `agents_2.0.x/round44_2_daily_routes`. It is an experimental candidate and has not been sent to Kaggle. Package equivalence compared 28,760 actions over 40 games and found zero mismatches and zero failures. Package decision p99 was 7.45 ms. The full suite passed 371 tests.
+The source is `agents_2.0.x/round44_2_daily_routes`. It is the local champion and has not been sent to Kaggle. Package equivalence compared 28,760 actions over 40 games and found zero mismatches and zero failures. Package decision p99 was 7.45 ms. The full suite passed 372 tests.
