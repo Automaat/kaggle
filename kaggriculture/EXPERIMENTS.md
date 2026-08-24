@@ -3529,3 +3529,19 @@ On a separate ten-pair scorecard, the candidate scored +$4,195. Movement fell fr
 Higher crop caps still failed. Against the route candidate, five extra plants lost $565, ten lost $5,454 and fifteen lost $9,288 in the screen. Two extra plants first scored +$125, then reversed to -$1,284 +/- $1,853 on 20 fresh pairs. The selected candidate keeps the 1.18.0 crop cap and herd policy.
 
 The release source is `agents_1.0.x/v1_19_0_daily_routes`. It is the local champion and has not been sent to Kaggle. Archive and single-file equivalence each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 7.55 ms. The full suite passed 373 tests. The archive SHA-256 is `555584a55a70ecf87a8a5c508293715ee27e48ee768631a479a93a304b98c4dc`.
+
+## Round 45 immediate sales and release 1.20.0
+
+The game scorecard showed storage overflow while the farm held saleable products. The accepted arm sells every market surplus immediately. It keeps the existing wheat and fertilizer reserves. It changes no crop, herd, route or labour decision.
+
+The first screen used 20 fresh paired seeds and scored +$1,638 +/- $1,546. The next 40-pair block scored +$786 +/- $658. The final direct confirmation used 100 fresh paired seeds `4403100..4403199`.
+
+| Paired seeds | Games | Wins | Points | Paired delta | Failures |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 200 | 128 | 64% | **+$1,734 +/- $798** | 0 |
+
+On a separate ten-pair scorecard, shed overflow fell from 15.6 to 10.3 units per game. Mean cash increased by $665. Quoted strawberry revenue increased by $1,338, milk by $608 and wheat by $389. Movement and work were unchanged.
+
+The 50-tile regression used 40 paired seeds and scored **+$1,333 +/- $1,010**, with 47 wins, six ties and zero failures over 80 games. The held-out regression pool used ten paired seeds per opponent. Version 1.20.0 won 416 of 420 games, was positive against all 21 opponents and had no failures.
+
+The release source is `agents_1.0.x/v1_20_0_always_sell`. It changes one default from 1.19.0. The immediate-sale setting remains reversible with `KAGG_ALWAYS_SELL=0`. Archive and single-file equivalence each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 8.65 ms. The full suite passed 374 tests. The archive SHA-256 is `57b9cb3fcb3cb0ce2f3f9784c5ba1b2c3ab3f57d7d8cc525650a00999d771712`. It is a local release and has not been sent to Kaggle.

@@ -20,7 +20,7 @@ uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
 uv run python tools/scorecard.py champion champion --seeds 10 --output /tmp/scorecard.json
-uv run python tools/package_agent.py agents_1.0.x/v1_19_0_daily_routes /tmp/agent.tar.gz --stage 44 --candidate 1.19.0
+uv run python tools/package_agent.py agents_1.0.x/v1_20_0_always_sell /tmp/agent.tar.gz --stage 45 --candidate 1.20.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
 ```
@@ -60,23 +60,23 @@ Agents follow semantic versioning. `0.N.0` is the historical line: one minor per
 
 A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0 is the first such change: the farm buys a quadrant, staffs it with 12 hands and runs a larger herd, which no amount of tuning had ever made pay. It comes from measuring the labour cost of a tile and from 26 real ladder replays, not from another self-play sweep.
 
-1.19.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
+1.20.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.19.0)
+## Current agent (1.20.0)
 
-The local champion and current release is `agents_1.0.x/v1_19_0_daily_routes`. It keeps the 1.18.0 crop and dynamic herd policy. At the start of each day it divides work into open routes. A unit may change the normal task choice only within the same safety class and with at most a six-tile immediate detour. Feed carriers collect six wheat units per trip.
+The local champion and current release is `agents_1.0.x/v1_20_0_always_sell`. It keeps the 1.19.0 crop, herd and route policy. It sells every market surplus immediately after keeping the existing wheat and fertilizer reserves. This reduces storage overflow and returns money earlier for land, seeds, animals and daily labour.
 
-The champion scored 68% points and **+$2,320 +/- $1,228** against 1.18.0 over 100 fresh paired seeds. It won 136 of 200 games with zero failures. Movement fell from 46.2% to 42.8%, missed feed service from 10.1% to 8.6%, and missed care service from 10.8% to 9.4%.
+The champion scored 64% points and **+$1,734 +/- $798** against 1.19.0 over 100 fresh paired seeds. It won 128 of 200 games with zero failures. Shed overflow fell from 15.6 to 10.3 units per game. Mean cash increased by $665. Quoted strawberry, milk and wheat revenue increased by $1,338, $608 and $389. Movement and work did not change.
 
-Archive and single-file validation each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 7.55 ms against the one-second limit. The full suite has 373 passing tests. The archive SHA-256 is `555584a55a70ecf87a8a5c508293715ee27e48ee768631a479a93a304b98c4dc`. This release has not been sent to Kaggle.
+The 50-tile regression scored **+$1,333 +/- $1,010** over 40 paired seeds. Against the 21-opponent regression pool, the release won 416 of 420 games and was positive against every opponent. Archive and single-file validation each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 8.65 ms against the one-second limit. The full suite has 374 passing tests. The archive SHA-256 is `57b9cb3fcb3cb0ce2f3f9784c5ba1b2c3ab3f57d7d8cc525650a00999d771712`. This release has not been sent to Kaggle.
 
-## Previous release (1.18.0)
+## Previous release (1.19.0)
 
-Version 1.18.0 is `agents_1.0.x/v1_18_0_compounding_wheat`. It keeps the 75-tile, 12-hand and dynamic herd policy from 1.17.0. When the third quadrant is ready, it admits one bounded cohort of 12 wheat plants above the early 42-plant cap. The cohort is not refilled after day 13. It uses existing hands and produces feed for the herd. Admission uses the selected crop's seed cost and keeps the normal cash reserve.
+Version 1.19.0 is `agents_1.0.x/v1_19_0_daily_routes`. It keeps the 1.18.0 crop and dynamic herd policy. At the start of each day it divides work into open routes. A unit may change the normal task choice only within the same safety class and with at most a six-tile immediate detour. Feed carriers collect six wheat units per trip.
 
-Version 1.18.0 scored 69% points and **+$1,517 +/- $435** against 1.17.0 over 200 fresh paired seeds. It won 276 of 400 games with zero failures. The 50-tile regression was action-identical: $0 +/- $0 over 40 paired seeds. Against the 21-opponent regression pool it scored 97% points, won 409 of 420 games and was positive against every opponent.
+Version 1.19.0 scored 68% points and **+$2,320 +/- $1,228** against 1.18.0 over 100 fresh paired seeds. It won 136 of 200 games with zero failures. Movement fell from 46.2% to 42.8%, missed feed service from 10.1% to 8.6%, and missed care service from 10.8% to 9.4%.
 
-The source directory and packed archive are behavior-identical. Exact validation compared 143,800 actions over 200 episodes and found zero mismatches and zero failures. Decision p99 was 7.57 ms against the one-second limit. The full suite has 336 passing tests. The archive is deterministic and has SHA-256 `faa8c73a9d5276d2487ef70940f7a38c36e436b66a95a6a2fd2b1c3e88802e13`.
+Archive and single-file validation each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 7.55 ms. The full suite had 373 passing tests. The archive SHA-256 is `555584a55a70ecf87a8a5c508293715ee27e48ee768631a479a93a304b98c4dc`.
 
 ## Previous 1.x strategy
 
@@ -137,13 +137,12 @@ The champion is the gate, not the whole test. It is a mirror, so a candidate can
 
 The plan for the next version is [agents_1.0.x/PLAN.md](agents_1.0.x/PLAN.md), and the replay track it leans on is [replays_kaggle/PLAN.md](replays_kaggle/PLAN.md). See [EXPERIMENTS.md](EXPERIMENTS.md) for the full list. The open leads, in order:
 
-1. Build a full-day route for every unit and replan only for a missed deadline.
-2. Measure money, field, crop, animal, market, labour and loss metrics for every version.
-3. Price every added crop with its route insertion cost and the animal work it displaces.
-4. Test the fourth quadrant only after the 75-tile route planner improves score.
+1. Price every added crop with its route insertion cost and the animal work it displaces.
+2. Reserve urgent service work before the route planner admits optional work.
+3. Test the fourth quadrant only after added crops have positive marginal score on 75 tiles.
 
 ## Submit
 
 ```bash
-uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_19_0_daily_routes.tar.gz -m "1.19.0 daily routes"
+uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_20_0_always_sell.tar.gz -m "1.20.0 immediate sales"
 ```

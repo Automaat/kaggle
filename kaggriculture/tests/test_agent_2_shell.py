@@ -20,9 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT / "agents_2.0.x/round37_0_shell"
 BASELINE = ROOT / "agents_1.0.x/v1_14_0_central_herd.py"
 REPLAY = ROOT / "replays/main_vs_champion_42.json"
-RELEASE = ROOT / "agents_1.0.x/v1_19_0_daily_routes"
-RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_19_0_daily_routes.tar.gz"
-RELEASE_FLAT = ROOT / "agents_1.0.x/v1_19_0_main_submit.py"
+RELEASE = ROOT / "agents_1.0.x/v1_20_0_always_sell"
+RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_20_0_always_sell.tar.gz"
+RELEASE_FLAT = ROOT / "agents_1.0.x/v1_20_0_main_submit.py"
 
 
 def _observations(seat, limit=720):
@@ -264,30 +264,46 @@ def test_release_archive_is_deterministic(tmp_path):
     manifest = build_archive(
         RELEASE,
         generated,
-        source_commit="9238a397f24003bf8a4276b80417cf890d044350",
-        stage="44",
-        candidate="1.19.0",
+        source_commit="ddb87333e4f666ba8348d633266220e70d29f600",
+        stage="45",
+        candidate="1.20.0",
     )
     assert generated.read_bytes() == RELEASE_ARCHIVE.read_bytes()
-    assert manifest["candidate"] == "1.19.0"
-    assert manifest["stage"] == "44"
+    assert manifest["candidate"] == "1.20.0"
+    assert manifest["stage"] == "45"
 
 
-def test_champion_alias_uses_daily_routes():
-    assert CHAMPION == "agents_1.0.x/v1_19_0_daily_routes"
+def test_champion_alias_uses_immediate_sales():
+    assert CHAMPION == "agents_1.0.x/v1_20_0_always_sell"
 
 
-def test_release_source_matches_selected_candidate():
-    selected = ROOT / "agents_2.0.x/round44_2_daily_routes"
-    selected_files = {
-        path.relative_to(selected): path.read_bytes()
-        for path in selected.rglob("*.py")
+def test_release_changes_only_sell_default():
+    previous = ROOT / "agents_1.0.x/v1_19_0_daily_routes"
+    previous_files = {
+        path.relative_to(previous): path.read_text()
+        for path in previous.rglob("*.py")
     }
     release_files = {
-        path.relative_to(RELEASE): path.read_bytes()
+        path.relative_to(RELEASE): path.read_text()
         for path in RELEASE.rglob("*.py")
     }
-    assert release_files == selected_files
+    expected = dict(previous_files)
+    baseline = pathlib.Path("agent_2/baseline.py")
+    anchor = '        module.FEEDER_UNITS = int(os.environ.get("AGENT2_FEEDER_UNITS", "6"))\n'
+    expected[baseline] = expected[baseline].replace(
+        anchor,
+        anchor + '        module.ALWAYS_SELL = os.environ.get("KAGG_ALWAYS_SELL", "1") == "1"\n',
+    )
+    assert release_files == expected
+
+
+def test_release_enables_immediate_sales(monkeypatch):
+    monkeypatch.delenv("KAGG_ALWAYS_SELL", raising=False)
+    loaded = load_agent(str(RELEASE))
+    assert _policy(loaded).baseline.module.ALWAYS_SELL
+    monkeypatch.setenv("KAGG_ALWAYS_SELL", "0")
+    loaded = load_agent(str(RELEASE))
+    assert not _policy(loaded).baseline.module.ALWAYS_SELL
 
 
 def test_release_flat_is_deterministic(tmp_path):
