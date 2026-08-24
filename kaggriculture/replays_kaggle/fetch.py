@@ -79,12 +79,16 @@ def _load_index():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--team", action="append", default=[], help="leaderboard team id, repeatable")
+    parser.add_argument("--submission", action="append", type=int, default=[])
     parser.add_argument("--limit", type=int, default=0, help="stop after this many new downloads")
     args = parser.parse_args()
 
     EPISODES.mkdir(exist_ok=True)
     index = _load_index()
-    submissions = _submissions() + [ref for team in args.team for ref in _team_submissions(team)]
+    submissions = (
+        args.submission
+        or _submissions() + [ref for team in args.team for ref in _team_submissions(team)]
+    )
     print(f"submissions: {submissions}")
 
     fetched = 0

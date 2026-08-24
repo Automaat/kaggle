@@ -3638,3 +3638,37 @@ Compact action fixtures keep all 33 counterfactual replay checks reproducible wi
 Three interactions failed. Two-cohort safe watering lost $4,739 +/- $2,100. Pickup on demand lost $1,509 +/- $2,674. Raising the crop cap from 48 to 54 lost $3,974 +/- $2,384. Fourteen dynamic animals stayed inconclusive at +$959 +/- $1,395 on 20 pairs and reduced own replay score, so the candidate keeps 12.
 
 The release source is `agents_1.0.x/v1_21_0_market_compounding`. Archive and single-file validation each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 56.1 ms. The deterministic archive SHA-256 is `7b951534e827797c351350f86fc9fda00676d11389a0e30e2bfc766303b3ad64`. It is a local release and has not been sent to Kaggle.
+
+## Round 48 ladder gate and early assets
+
+Status: selected `round48_1_ladder_bridge` for local release 1.22.0. All work used the isolated `experiment/round48-ladder-gate` worktree.
+
+The completed ladder ratings exposed the mirror-test error. Version 1.21.0 reached 890.2, ahead of 1.15.0 at 863.7, 1.16.0 at 862.8, 1.19.0 at 852.4 and 1.17.0 at 842.5. The market-compounding change was the first local improvement in this line that also gave a clear ladder gain.
+
+The new ladder report measured 157 public games from versions 1.15.0, 1.16.0, 1.17.0 and 1.19.0. Their losses shared the same early asset deficit. Winning opponents held 17 to 22 more productive assets on day 9, planted 56 to 82 more crops and requested 490 to 779 more wheat sales. They missed more safe water but completed more feed, care, harvest and planting work.
+
+Increasing the opening wheat bridge from six to ten was the first accepted arm. The 40-pair confirmation used seeds `4800030..4800069`.
+
+| Board | Paired seeds | Games | Points | Paired delta | Failures |
+|:---|---:|---:|---:|---:|---:|
+| 75 tiles | 40 | 80 | 74% | **+$3,044 +/- $1,389** | 0 |
+| 50 tiles | 20 | 40 | 72% | **+$1,650 +/- $975** | 0 |
+
+The bridge won 129 of 157 counterfactual ladder games, up from 118 for 1.21.0. It improved match margin significantly in every version group and recovered 11 losses.
+
+The next arms filled the day 15 to 18 asset valley or allowed profitable animal additions up to 14. Each arm included the ten-wheat bridge. Local mirror results alone selected the complete combination.
+
+| Arm | Fresh paired delta vs 1.21.0 | Cross-version wins |
+|:---|---:|---:|
+| Bridge only | +$3,044 +/- $1,389 | 100/160 |
+| Plant release 46 on day 14 | +$2,624 +/- $2,140 | 93/160 |
+| Dynamic herd up to 14 | +$3,435 +/- $2,276 | **105/160** |
+| Plant release and dynamic herd | +$4,353 +/- $1,799 | 97/160 |
+
+The plant release is rejected. It raises our mean score but reduces match wins against different policies. This is the same mirror error that the round was designed to detect. The selected herd is not a fixed 14. It keeps the minimum at 12, caps the economic plan at 14 and buys additions only when the existing marginal animal model gives positive value. Raising the work budget from 84 to 90 permits this calculation.
+
+The final selected policy scored 58 wins in 80 games and **+$3,533 +/- $1,971** against 1.21.0 on fresh seeds `4800240..4800279`. On 50 tiles it scored 75% points and **+$4,153 +/- $1,949** against 1.21.0. It was positive against each of 1.15.0, 1.16.0, 1.17.0 and 1.19.0 and won 105 of 160 direct games. It won 126 of 157 older replay games and ten of 14 new 1.21.0 replay games, with no failures.
+
+The fourth quadrant remains rejected. Buying it without more assets lost **$3,027 +/- $1,169**. A 63-plant, 14-hand plan lost **$16,889 +/- $1,907**. A 75-plant, 16-hand plan lost **$46,737 +/- $2,043**. The Fibonacci wage curve makes physical occupancy negative. The release keeps 75 tiles.
+
+`tools/ladder_gate.py` reports the common failure shape across submitted versions. `tools/replay_eval.py` selects repeated submission groups and measures candidate and recorded-opponent scorecards. `tools/replay_compare.py` aggregates only candidate losses. Compact action fixtures make the counterfactual gate available without raw replay downloads.

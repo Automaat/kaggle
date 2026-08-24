@@ -17,6 +17,7 @@ from runner import load_agent, run_match
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 EPISODES = ROOT / "replays_kaggle" / "episodes"
 FIXTURES = ROOT / "replays_kaggle" / "fixtures"
+INDEX = ROOT / "replays_kaggle" / "index.json"
 TEAM = "Marcin Skalski"
 PASS = {"farmer": ["PASS"], "hands": [], "market": []}
 
@@ -78,6 +79,24 @@ def _available_paths():
     return [paths[episode] for episode in sorted(paths)]
 
 
+def _submission_paths(submissions):
+    index = json.loads(INDEX.read_text())
+    paths = []
+    for entry in index.values():
+        if (
+            entry.get("submission") not in submissions
+            or not str(entry.get("type", "")).endswith("PUBLIC")
+        ):
+            continue
+        episode = entry.get("episode")
+        if episode is None:
+            episode = int(entry["file"].split("-")[1])
+        path = _episode_path(episode)
+        if path.exists():
+            paths.append(path)
+    return paths
+
+
 def _measured_agent(spec, collector):
     agent = load_agent(spec)
     if isinstance(agent, str):
@@ -89,7 +108,8 @@ def _measured_agent(spec, collector):
 def _run(job):
     candidate, path, seat = job
     replay = _load(path)
-    opponent = ReplayAgent(replay, 1 - seat)
+    opponent_collector = MetricsCollector()
+    opponent = opponent_collector.wrap(ReplayAgent(replay, 1 - seat))
     collector = MetricsCollector()
     measured = _measured_agent(candidate, collector)
     seed = _seed(replay)
@@ -103,6 +123,12 @@ def _run(job):
         rewards[1 - seat],
         statuses[seat],
     )
+    opponent_report = opponent_collector.finish(
+        environment.steps[-1][1 - seat].observation,
+        rewards[1 - seat],
+        rewards[seat],
+        statuses[1 - seat],
+    )
     return {
         "episode": _episode(replay),
         "seat": seat,
@@ -112,6 +138,7 @@ def _run(job):
         "opponent": rewards[1 - seat],
         "statuses": statuses,
         "report": report,
+        "opponent_report": opponent_report,
     }
 
 
@@ -120,6 +147,7 @@ def _arguments():
     parser.add_argument("candidate", nargs="?", default="agents_1.0.x/v1_19_0_daily_routes")
     parser.add_argument("episodes", nargs="*")
     parser.add_argument("--team", default=TEAM)
+    parser.add_argument("--submission", action="append", type=int, default=[])
     parser.add_argument("--minimum", type=int, default=0)
     parser.add_argument("--workers", type=int, default=os.cpu_count())
     parser.add_argument("--validate", action="store_true")
@@ -137,6 +165,8 @@ def main():
     args = _arguments()
     if args.episodes:
         paths = [_episode_path(episode) for episode in args.episodes]
+    elif args.submission:
+        paths = _submission_paths(set(args.submission))
     else:
         paths = [
             path for path in _available_paths()
@@ -158,6 +188,11 @@ def main():
         results = list(pool.map(_run, jobs, chunksize=1))
     deltas = [row["candidate"] - row["opponent"] for row in results]
     lifts = [row["candidate"] - row["original_team"] for row in results]
+    margin_lifts = [
+        (row["candidate"] - row["opponent"])
+        - (row["original_team"] - row["original_opponent"])
+        for row in results
+    ]
     fidelity = [
         row["candidate"] == row["original_team"]
         and row["opponent"] == row["original_opponent"]
@@ -168,6 +203,10 @@ def main():
         "results": results,
         "aggregate": aggregate_reports(
             [row["report"] for row in results],
+            [row["episode"] for row in results],
+        ),
+        "opponent_aggregate": aggregate_reports(
+            [row["opponent_report"] for row in results],
             [row["episode"] for row in results],
         ),
     }
@@ -181,6 +220,7 @@ def main():
     print(f"  score       : {statistics.mean(row['candidate'] for row in results):.1f}")
     print(f"  delta       : {statistics.mean(deltas):+.1f} +/- {_margin(deltas):.1f}")
     print(f"  replay lift : {statistics.mean(lifts):+.1f} +/- {_margin(lifts):.1f}")
+    print(f"  margin lift : {statistics.mean(margin_lifts):+.1f} +/- {_margin(margin_lifts):.1f}")
     print(f"  failures    : {sum(status != 'DONE' for row in results for status in row['statuses'])}")
     for row in results:
         print(
