@@ -20,7 +20,7 @@ uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
 uv run python tools/scorecard.py champion champion --seeds 10 --output /tmp/scorecard.json
-uv run python tools/package_agent.py agents_1.0.x/v1_21_0_market_compounding /tmp/agent.tar.gz --stage 47 --candidate 1.21.0
+uv run python tools/package_agent.py agents_1.0.x/v1_22_0_ladder_bridge /tmp/agent.tar.gz --stage 48 --candidate 1.22.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
 ```
@@ -60,15 +60,21 @@ Agents follow semantic versioning. `0.N.0` is the historical line: one minor per
 
 A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0 is the first such change: the farm buys a quadrant, staffs it with 12 hands and runs a larger herd, which no amount of tuning had ever made pay. It comes from measuring the labour cost of a tile and from 26 real ladder replays, not from another self-play sweep.
 
-1.21.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
+1.22.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.21.0)
+## Current agent (1.22.0)
 
-The local champion and current release is `agents_1.0.x/v1_21_0_market_compounding`. It keeps the 1.20.0 route, herd and immediate-sale policy. It replaces six opening melons with wheat and limits standing melons to 13. The early wheat harvest funds land and planting before the first melon harvest.
+The local champion is `agents_1.0.x/v1_22_0_ladder_bridge`. It keeps the 1.21.0 market, route and crop policy. It raises the opening wheat bridge from six to ten. It also lets the economic herd plan select up to 14 animals while keeping 12 as the minimum. It does not force the extra animals.
 
-The champion scored 70% points and **+$3,726 +/- $1,332** against 1.20.0 over 100 fresh paired seeds. It won 140 of 200 games with zero failures. The first extra quadrant became available on day 10 in every measured ladder replay. Productive assets on day 12 rose from 35.2 to 52.9.
+The final 75-tile confirmation scored 72% points and **+$3,533 +/- $1,971** against 1.21.0 over 40 fresh paired seeds. It won 58 of 80 games with zero failures. The 50-tile regression scored 75% points and **+$4,153 +/- $1,949** over 20 paired seeds.
 
-The 50-tile regression scored 66% points and **+$2,421 +/- $2,182** over 40 paired seeds. Against the 21-opponent regression pool, the release won 207 of 210 games and was positive against every opponent. On 33 stored ladder games it improved match margin by $10,941 +/- $7,035 in 26 games. Archive and single-file validation each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 56.1 ms against the one-second limit. The full suite has 396 passing tests. The archive SHA-256 is `7b951534e827797c351350f86fc9fda00676d11389a0e30e2bfc766303b3ad64`. This release has not been sent to Kaggle.
+The cross-version gate used 160 direct games against versions 1.15.0, 1.16.0, 1.17.0 and 1.19.0. Version 1.22.0 won 105 games and was positive against all four versions. It won 126 of 157 older replay games and ten of 14 new 1.21.0 replay games. Exact configuration equivalence compared 14,380 actions with zero mismatches and zero failures. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 19.08 ms. The full suite has 404 passing tests. The archive SHA-256 is `cd69331e98b21d81505de650925566ee94890f22b417d0ef891306cd98b14301`. This release has not been sent to Kaggle.
+
+## Previous release (1.21.0)
+
+Version 1.21.0 is `agents_1.0.x/v1_21_0_market_compounding`. It replaces six opening melons with wheat and limits standing melons to 13. The early wheat harvest funds land and planting before the first melon harvest.
+
+It scored 70% points and **+$3,726 +/- $1,332** against 1.20.0 over 100 fresh paired seeds. It won 140 of 200 games with zero failures. Its completed Kaggle rating is **890.2**, the best submitted 1.x rating at the time of the 1.22.0 release.
 
 ## Previous release (1.20.0)
 
@@ -137,12 +143,12 @@ The champion is the gate, not the whole test. It is a mirror, so a candidate can
 
 The plan for the next version is [agents_1.0.x/PLAN.md](agents_1.0.x/PLAN.md), and the replay track it leans on is [replays_kaggle/PLAN.md](replays_kaggle/PLAN.md). See [EXPERIMENTS.md](EXPERIMENTS.md) for the full list. The open leads, in order:
 
-1. Test the fourth quadrant with a bounded short-cycle crop cohort.
-2. Price every added crop with its route insertion cost and displaced animal work.
-3. Add stored ladder opponents to the normal release gate.
+1. Reduce the day 18 productive-asset valley without adding a static crop cap.
+2. Reduce wheat pickup work and preserve feed delivery.
+3. Confirm every candidate on direct cross-version games and new ladder replays.
 
 ## Submit
 
 ```bash
-uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_21_0_market_compounding.tar.gz -m "1.21.0 market compounding"
+uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_22_0_ladder_bridge.tar.gz -m "1.22.0 ladder bridge"
 ```

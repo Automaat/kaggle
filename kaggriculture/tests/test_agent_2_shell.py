@@ -20,9 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT / "agents_2.0.x/round37_0_shell"
 BASELINE = ROOT / "agents_1.0.x/v1_14_0_central_herd.py"
 REPLAY = ROOT / "replays/main_vs_champion_42.json"
-RELEASE = ROOT / "agents_1.0.x/v1_21_0_market_compounding"
-RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_21_0_market_compounding.tar.gz"
-RELEASE_FLAT = ROOT / "agents_1.0.x/v1_21_0_main_submit.py"
+RELEASE = ROOT / "agents_1.0.x/v1_22_0_ladder_bridge"
+RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_22_0_ladder_bridge.tar.gz"
+RELEASE_FLAT = ROOT / "agents_1.0.x/v1_22_0_main_submit.py"
 
 
 def _observations(seat, limit=720):
@@ -264,21 +264,21 @@ def test_release_archive_is_deterministic(tmp_path):
     manifest = build_archive(
         RELEASE,
         generated,
-        source_commit="ae77e2510cce44a8ead64ed6ae05e1bf5ce4b7e9",
-        stage="47",
-        candidate="1.21.0",
+        source_commit="23537179d8f55e9a9629a4d7a2c9d2d565105ef1",
+        stage="48",
+        candidate="1.22.0",
     )
     assert generated.read_bytes() == RELEASE_ARCHIVE.read_bytes()
-    assert manifest["candidate"] == "1.21.0"
-    assert manifest["stage"] == "47"
+    assert manifest["candidate"] == "1.22.0"
+    assert manifest["stage"] == "48"
 
 
-def test_champion_alias_uses_market_compounding():
-    assert CHAMPION == "agents_1.0.x/v1_21_0_market_compounding"
+def test_champion_alias_uses_ladder_bridge():
+    assert CHAMPION == "agents_1.0.x/v1_22_0_ladder_bridge"
 
 
 def test_release_matches_selected_candidate():
-    selected = ROOT / "agents_1.0.x/round47_1_market_compounding"
+    selected = ROOT / "agents_1.0.x/round48_1_ladder_bridge"
     release_files = {
         path.relative_to(RELEASE): path.read_bytes()
         for path in RELEASE.rglob("*.py")

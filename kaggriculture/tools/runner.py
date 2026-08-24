@@ -10,7 +10,7 @@ from artifact import load_artifact
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILTIN = {"pass", "random", "starter"}
-CHAMPION = "agents_1.0.x/v1_21_0_market_compounding"
+CHAMPION = "agents_1.0.x/v1_22_0_ladder_bridge"
 
 
 class ConfiguredAgent:
