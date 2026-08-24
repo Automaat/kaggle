@@ -19,7 +19,16 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACKAGE = "agent_2"
-ORDER = ("domain", "tasks", "model", "state", "baseline", "policy", "adapter")
+ORDER = (
+    "domain",
+    "tasks",
+    "daily_routes",
+    "model",
+    "state",
+    "baseline",
+    "policy",
+    "adapter",
+)
 BASELINE_NAME = "v1_14_0_central_herd.py"
 
 
@@ -86,7 +95,10 @@ def flatten(source_dir, baseline_path):
     package_root = source_dir / PACKAGE
     imports, rest = [], []
     for name in ORDER:
-        body = _strip_relative_imports((package_root / f"{name}.py").read_text())
+        path = package_root / f"{name}.py"
+        if not path.is_file():
+            continue
+        body = _strip_relative_imports(path.read_text())
         if name == "baseline":
             body = _use_embedded_baseline(body)
         module_imports, module_rest = _hoist_imports(body)

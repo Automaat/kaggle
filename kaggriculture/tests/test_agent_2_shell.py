@@ -20,8 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT / "agents_2.0.x/round37_0_shell"
 BASELINE = ROOT / "agents_1.0.x/v1_14_0_central_herd.py"
 REPLAY = ROOT / "replays/main_vs_champion_42.json"
-RELEASE = ROOT / "agents_1.0.x/v1_18_0_compounding_wheat"
-RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_18_0_compounding_wheat.tar.gz"
+RELEASE = ROOT / "agents_1.0.x/v1_19_0_daily_routes"
+RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_19_0_daily_routes.tar.gz"
+RELEASE_FLAT = ROOT / "agents_1.0.x/v1_19_0_main_submit.py"
 
 
 def _observations(seat, limit=720):
@@ -263,21 +264,21 @@ def test_release_archive_is_deterministic(tmp_path):
     manifest = build_archive(
         RELEASE,
         generated,
-        source_commit="067ef71dc9addeeeaad39de0a0177a097798efff",
-        stage="43",
-        candidate="1.18.0",
+        source_commit="9238a397f24003bf8a4276b80417cf890d044350",
+        stage="44",
+        candidate="1.19.0",
     )
     assert generated.read_bytes() == RELEASE_ARCHIVE.read_bytes()
-    assert manifest["candidate"] == "1.18.0"
-    assert manifest["stage"] == "43"
+    assert manifest["candidate"] == "1.19.0"
+    assert manifest["stage"] == "44"
 
 
 def test_champion_alias_uses_daily_routes():
-    assert CHAMPION == "agents_2.0.x/round44_2_daily_routes"
+    assert CHAMPION == "agents_1.0.x/v1_19_0_daily_routes"
 
 
 def test_release_source_matches_selected_candidate():
-    selected = ROOT / "agents_2.0.x/round43_1_compounding_bundle"
+    selected = ROOT / "agents_2.0.x/round44_2_daily_routes"
     selected_files = {
         path.relative_to(selected): path.read_bytes()
         for path in selected.rglob("*.py")
@@ -287,6 +288,17 @@ def test_release_source_matches_selected_candidate():
         for path in RELEASE.rglob("*.py")
     }
     assert release_files == selected_files
+
+
+def test_release_flat_is_deterministic(tmp_path):
+    generated = tmp_path / "main.py"
+    subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "flatten_agent.py"),
+         str(RELEASE), str(generated)],
+        check=True,
+        capture_output=True,
+    )
+    assert generated.read_bytes() == RELEASE_FLAT.read_bytes()
 
 
 def test_release_champion_finishes_live_episode():
