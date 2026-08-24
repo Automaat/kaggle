@@ -3509,3 +3509,23 @@ The 50-tile regression was action-identical at $0 +/- $0 over 40 paired seeds. T
 Fertilizer was already active in the policy. Across ten recent ladder games it executed 1,009 of 1,012 requested fertilizer actions: 944 on strawberry and 65 on tomato. State transitions showed 1,294 doubled production increments. Wheat was not fertilized. Fertilizing only the new wheat cohort scored -$86 +/- $678. Fertilizing every wheat crop with owned fertilizer scored -$950 +/- $1,298. Both variants were rejected because their extra work displaced more valuable tasks.
 
 The release source is `agents_1.0.x/v1_18_0_compounding_wheat`. Exact archive validation compared 143,800 actions over 200 episodes and found zero mismatches and zero failures. Decision p99 was 7.57 ms. The full suite passed 336 tests. The archive SHA-256 is `faa8c73a9d5276d2487ef70940f7a38c36e436b66a95a6a2fd2b1c3e88802e13`. It is a local release and has not been sent to Kaggle.
+
+## Round 44 daily routes
+
+The game scorecard found 46.2% movement, 10.1% missed feed service and 10.8% missed care service in 1.18.0. It also found 1,428 idle unit-turns per game, but only 9 to 21 idle turns per day during the day 21 to 26 peak. Cash was not the limiting resource after day 11. Peak transport and service work was the limit.
+
+The selected scheduler builds one open route per unit after the daily workforce changes. It may select another task only within the safety class selected by 1.18.0. The route accepts a maximum six-tile immediate detour. Feed pickup uses six-unit loads with pickup-on-demand disabled.
+
+Isolated broad animal harvest lost $1,160 +/- $1,935. A late planting guard scored -$120 +/- $891. A product-cap harvest priority was inert. Six-unit feed pickup alone first scored +$1,453 +/- $2,252 but was not significant. The complete route and feed policy passed each confirmation.
+
+| Paired seeds | Games | Wins | Points | Paired delta | Failures |
+|---:|---:|---:|---:|---:|---:|
+| 20 | 40 | 31 | 78% | +$2,241 +/- $1,050 | 0 |
+| 40 | 80 | 57 | 71% | +$1,781 +/- $1,212 | 0 |
+| 100 | 200 | 136 | 68% | **+$2,320 +/- $1,228** | 0 |
+
+On a separate ten-pair scorecard, the candidate scored +$4,195. Movement fell from 46.2% to 42.8%. Missed water fell from 3.3% to 2.6%, missed feed from 10.1% to 8.6%, and missed care from 10.8% to 9.4%.
+
+Higher crop caps still failed. Against the route candidate, five extra plants lost $565, ten lost $5,454 and fifteen lost $9,288 in the screen. Two extra plants first scored +$125, then reversed to -$1,284 +/- $1,853 on 20 fresh pairs. The selected candidate keeps the 1.18.0 crop cap and herd policy.
+
+The source is `agents_2.0.x/round44_2_daily_routes`. It is an experimental candidate and has not been sent to Kaggle. Package equivalence compared 28,760 actions over 40 games and found zero mismatches and zero failures. Package decision p99 was 7.45 ms. The full suite passed 371 tests.
