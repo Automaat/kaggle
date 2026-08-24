@@ -7,7 +7,7 @@ from runner import load_agent, run_match
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CANDIDATE = ROOT / "agents_1.0.x/v1_20_0_always_sell"
+CANDIDATE = ROOT / "agents_1.0.x/v1_21_0_market_compounding"
 
 
 def _package_module(loaded, name):

@@ -3601,7 +3601,7 @@ Do not release any Round 46 policy. Safe watering is productive work under the c
 
 ## Round 47 market compounding
 
-Status: candidate confirmed. Version 1.20.0 remains the released champion.
+Status: released as local champion 1.21.0.
 
 Twenty new 1.19.0 ladder replays exposed a test gap. The agent bought both extra quadrants after its first melon harvest. Winning opponents bought the second quadrant near day 7, sold wheat through the season and maintained more productive assets. The local lineage pool did not represent this strategy.
 
@@ -3636,3 +3636,5 @@ The five-pair regression pool won 207 of 210 games, scored 99% points and was po
 Compact action fixtures keep all 33 counterfactual replay checks reproducible without the ignored raw replay files. Version 1.19.0 reproduced all 34 seats exactly. The full suite passed 396 tests.
 
 Three interactions failed. Two-cohort safe watering lost $4,739 +/- $2,100. Pickup on demand lost $1,509 +/- $2,674. Raising the crop cap from 48 to 54 lost $3,974 +/- $2,384. Fourteen dynamic animals stayed inconclusive at +$959 +/- $1,395 on 20 pairs and reduced own replay score, so the candidate keeps 12.
+
+The release source is `agents_1.0.x/v1_21_0_market_compounding`. Archive and single-file validation each compared 28,760 actions over 40 games and found zero mismatches and zero failures. Decision p99 was 56.1 ms. The deterministic archive SHA-256 is `7b951534e827797c351350f86fc9fda00676d11389a0e30e2bfc766303b3ad64`. It is a local release and has not been sent to Kaggle.
