@@ -3800,3 +3800,26 @@ An opponent-conditioned catch-up arm raised the plant cap only when the opponent
 The closed changes reduced one measured loss at a time but moved work or stock away from another profitable use. Lower movement alone did not pay. Lower discard alone did not pay. More plants alone did not pay. The public gate prevented positive mirror noise from becoming a release.
 
 Keep `round51_1_late_supply` as the selected candidate. The next large experiment needs a joint opponent model, market forecast and day-level task budget. It must predict our score and match margin before it changes the crop or animal portfolio.
+
+## Round 53 opponent-aware policy portfolio
+
+Status: selected `round53_2_market_profile` as the next candidate. It is not a release.
+
+Seven complete policy generations were replayed against the same 44 public opponents. `round51_1_late_supply` was the best single policy with 35 wins and a $97,096 mean score. The per-game match-margin oracle won 38 games, raised mean own score by $3,606 and raised mean match margin by $4,636. The older policies needed different opening actions. A day-3 switch to the 1.19.0 daily-route policy kept 28 of 33 development wins but reduced mean score by $6,002. It also reduced the newest gate from seven wins to six.
+
+The next portfolio used five Round 51 variants with the same opening. They changed only water routing, urgent-water value, late wheat, feed distribution or depot capacity. The best single profile set urgent-water value to 1,100. Across all 44 games it kept 35 wins, raised own score by $788 and raised match margin by $547. The same-opening match-margin oracle won 40 games and raised mean margin by $7,145.
+
+A one-level selector was trained on the first 33 games. At day 1, an opponent with at most $48 selects urgent-water value 1,100. A richer opponent keeps urgent-water value 1,300 and enables a water-route owner bonus of 600 from day 9 only while our cash trails by at least $500. The rule uses only the visible opponent farm state. The selection remains fixed for the episode.
+
+| Gate | Candidate | Round 51 | Change |
+|:---|---:|---:|---:|
+| Development wins | 30/33 | 28/33 | +2 |
+| Development score | $100,114 | $99,675 | +$439 |
+| Development match margin | $25,872 | $23,872 | +$2,000 |
+| Newest wins | 7/11 | 7/11 | 0 |
+| Newest score | $91,733 | $89,359 | +$2,374 |
+| Newest match margin | $1,875 | $616 | +$1,259 |
+
+The first fresh screen scored +$170 +/- $351 on 20 paired seeds. The confirmation used 100 new paired seeds `5300040..5300139`. It won 97 of 200 games with ten ties and scored **+$186 +/- $181**, with no failures. The lower 95% bound was $5. A 40-pair 50-tile regression scored $0 +/- $0.
+
+The five-pair regression pool won 208 of 210 games and was positive against all 21 opponents. It scored +$7,962 +/- $5,943 against the configured local champion. Timing validation measured 14,380 decisions. Candidate p99 was 24.09 ms and the CPU ratio against Round 51 was 0.97.
