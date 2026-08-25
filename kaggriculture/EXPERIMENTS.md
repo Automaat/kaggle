@@ -3773,3 +3773,30 @@ The remaining pickup metric showed about 50 failed fertilizer pickups per public
 The fourteen public replay opponents stayed at twelve wins. Mean score rose from $104,007 to $104,957. Match margin rose by $302 against the wheat-only candidate and by $100 against `round50_2_bridge_routes`.
 
 The selected source is `agents_1.0.x/round51_1_late_supply`. It reserves both wheat and fertilizer from day 18. Earlier policy, land, assets and routing are unchanged. Exact selected-policy validation compared 7,190 actions with zero mismatches and zero failures. The 50-tile gate compared 4,314 actions with zero mismatches. Decision p99 was 7.52 ms.
+
+## Round 52 external policy search
+
+Status: no new policy selected.
+
+Submission 55747156 supplied 44 public games. The first 33 formed the development gate. The newest 11 formed a final recent gate. `round51_1_late_supply` won 28 of 33 development games, scored $99,675 and held a mean $23,872 lead. It won seven of 11 recent games, scored $89,359 and held a mean $616 lead.
+
+Eight policy families failed the combined fresh-pair and public-replay gates.
+
+| Policy | Fresh paired result | External result |
+|:---|---:|:---|
+| Two-cohort safe water | -$363 +/- $2,049 | Rejected before final gate |
+| Safe-water route ownership | +$918 +/- $948 | 29/33 wins, score $97,860 |
+| Exact global assignment | -$3,011 +/- $1,459 | Rejected before final gate |
+| Late wheat target 10 | -$2,134 in the local screen | 29/33 wins, score $98,265 |
+| Urgent water value 1,100 | -$113 in confirmation | 28/33 wins, score $99,873 but lower match-margin lift |
+| Stable feed routes | -$36 to -$2,136 across carrier counts | Rejected before final gate |
+| One demand-gated goose | +$317 in the first screen | 27/33 wins, score $93,117 |
+| Harvest-aware depot capacity, factor 0.50 | +$1,512 +/- $709 | 27/33 development wins and 7/11 recent wins; scores $98,287 and $87,909 |
+
+The harvest-aware depot arm removed the measured 11-unit shed discard in public game 98763999. Its score in that game still fell from $114,679 to $98,399. A smaller 0.25 forecast scored +$488 +/- $626 on 20 fresh pairs, but its development score was $99,562 and its recent score was $89,056. Both were below the selected policy.
+
+An opponent-conditioned catch-up arm raised the plant cap only when the opponent led by ten or 15 productive assets. It was action-identical in mirror games. Public development scores were $97,690 for cap 54 and deficit 10, $98,486 for cap 54 and deficit 15, and $99,245 for cap 60 and deficit 15. The selected policy scored $99,675. The catch-up arms changed shared prices and recovered some match margin, but reduced our farm value.
+
+The closed changes reduced one measured loss at a time but moved work or stock away from another profitable use. Lower movement alone did not pay. Lower discard alone did not pay. More plants alone did not pay. The public gate prevented positive mirror noise from becoming a release.
+
+Keep `round51_1_late_supply` as the selected candidate. The next large experiment needs a joint opponent model, market forecast and day-level task budget. It must predict our score and match margin before it changes the crop or animal portfolio.
