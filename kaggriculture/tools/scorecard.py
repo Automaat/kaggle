@@ -99,7 +99,7 @@ def main():
         ("lost held", "crops.lost_held_yield_units", False),
         ("drought yield", "crops.drought_expected_yield_units", False),
         ("terminal crop", "crops.terminal_standing_units", False),
-        ("overflow", "logistics.shed_overflow_exposure", False),
+        ("discard min", "logistics.shed_discarded_units", False),
     ):
         value = _metric(aggregate, key)
         rendered = f"{value:.1%}" if percent else f"{value:.1f}"

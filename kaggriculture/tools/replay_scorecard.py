@@ -116,7 +116,7 @@ def _show(name, records, daily):
         ("escaped", "animals.escaped", False),
         ("premature", "animals.premature_escapes", False),
         ("pending lost", "animals.lost_pending_care_units", False),
-        ("overflow", "logistics.shed_overflow_exposure", False),
+        ("discard min", "logistics.shed_discarded_units", False),
         ("terminal carried", "logistics.terminal_carried_units", False),
         ("terminal shed", "logistics.terminal_shed_product_units", False),
         ("crop deaths", "crops.crop_to_weed", False),

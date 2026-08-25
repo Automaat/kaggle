@@ -7201,6 +7201,38 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "98141712": {
+    "episode": 98141712,
+    "file": "episode-98141712-replay.json.gz",
+    "rewards": [
+      77939.0,
+      86140.0
+    ],
+    "seed": 939577760,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "Izzoudine Mohamed KANTA",
+      "junseok lee"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98159907": {
+    "episode": 98159907,
+    "file": "episode-98159907-replay.json.gz",
+    "rewards": [
+      54723.0,
+      74137.0
+    ],
+    "seed": 1766866682,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "98173556": {
     "episode": 98173556,
     "file": "episode-98173556-replay.json.gz",
@@ -7233,6 +7265,54 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "98185000": {
+    "episode": 98185000,
+    "file": "episode-98185000-replay.json.gz",
+    "rewards": [
+      116514.0,
+      103613.0
+    ],
+    "seed": 767361712,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "Arman Tuganbaev"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98198569": {
+    "episode": 98198569,
+    "file": "episode-98198569-replay.json.gz",
+    "rewards": [
+      80918.0,
+      82660.0
+    ],
+    "seed": 1193406101,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Say My Name ?",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98200850": {
+    "episode": 98200850,
+    "file": "episode-98200850-replay.json.gz",
+    "rewards": [
+      120559.0,
+      116852.0
+    ],
+    "seed": 441166762,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "Say My Name ?"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "98205360": {
     "episode": 98205360,
     "file": "episode-98205360-replay.json.gz",
@@ -7246,6 +7326,86 @@
     "teams": [
       "Marcin Skalski",
       "zhongtian"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98209960": {
+    "episode": 98209960,
+    "file": "episode-98209960-replay.json.gz",
+    "rewards": [
+      75667.0,
+      74728.0
+    ],
+    "seed": 1863331930,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "Say My Name ?"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98219089": {
+    "episode": 98219089,
+    "file": "episode-98219089-replay.json.gz",
+    "rewards": [
+      122633.0,
+      141624.0
+    ],
+    "seed": 1520668657,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Say My Name ?",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98225962": {
+    "episode": 98225962,
+    "file": "episode-98225962-replay.json.gz",
+    "rewards": [
+      66708.0,
+      67934.0
+    ],
+    "seed": 68264453,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "Say My Name ?",
+      "junseok lee"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98258002": {
+    "episode": 98258002,
+    "file": "episode-98258002-replay.json.gz",
+    "rewards": [
+      71146.0,
+      84787.0
+    ],
+    "seed": 1653667372,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Say My Name ?",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98273929": {
+    "episode": 98273929,
+    "file": "episode-98273929-replay.json.gz",
+    "rewards": [
+      70293.0,
+      55163.0
+    ],
+    "seed": 1055404751,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "Subramanya N",
+      "junseok lee"
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
@@ -7297,6 +7457,38 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "98292221": {
+    "episode": 98292221,
+    "file": "episode-98292221-replay.json.gz",
+    "rewards": [
+      117461.0,
+      114978.0
+    ],
+    "seed": 2009068088,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Crop Dusta",
+      "Ryo Hasegawa"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98292240": {
+    "episode": 98292240,
+    "file": "episode-98292240-replay.json.gz",
+    "rewards": [
+      97518.0,
+      94422.0
+    ],
+    "seed": 2054271311,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "Ueddy"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "98317299": {
     "episode": 98317299,
     "file": "episode-98317299-replay.json.gz",
@@ -7342,6 +7534,38 @@
     "teams": [
       "Marcin Skalski",
       "XU XUXIANG"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98353738": {
+    "episode": 98353738,
+    "file": "episode-98353738-replay.json.gz",
+    "rewards": [
+      128527.0,
+      130586.0
+    ],
+    "seed": 1954807214,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Crop Dusta",
+      "MiMi"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98353838": {
+    "episode": 98353838,
+    "file": "episode-98353838-replay.json.gz",
+    "rewards": [
+      110348.0,
+      108482.0
+    ],
+    "seed": 873340526,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "Crop Dusta"
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
@@ -7697,6 +7921,38 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "98419958": {
+    "episode": 98419958,
+    "file": "episode-98419958-replay.json.gz",
+    "rewards": [
+      112082.0,
+      94433.0
+    ],
+    "seed": 643801201,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Crop Dusta",
+      "Subramanya N"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98419963": {
+    "episode": 98419963,
+    "file": "episode-98419963-replay.json.gz",
+    "rewards": [
+      97988.0,
+      100715.0
+    ],
+    "seed": 564760889,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "junseok lee",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "98422096": {
     "episode": 98422096,
     "file": "episode-98422096-replay.json.gz",
@@ -7742,6 +7998,22 @@
     "teams": [
       "Marcin Skalski",
       "Shekhar Suman"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98426786": {
+    "episode": 98426786,
+    "file": "episode-98426786-replay.json.gz",
+    "rewards": [
+      80192.0,
+      81378.0
+    ],
+    "seed": 1638905968,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "Say My Name ?",
+      "junseok lee"
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
@@ -7953,6 +8225,86 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "98488484": {
+    "episode": 98488484,
+    "file": "episode-98488484-replay.json.gz",
+    "rewards": [
+      136103.0,
+      133369.0
+    ],
+    "seed": 602293325,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Crop Dusta",
+      "Ryo Hasegawa"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98488485": {
+    "episode": 98488485,
+    "file": "episode-98488485-replay.json.gz",
+    "rewards": [
+      53524.0,
+      59312.0
+    ],
+    "seed": 1018378085,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Subramanya N",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98488486": {
+    "episode": 98488486,
+    "file": "episode-98488486-replay.json.gz",
+    "rewards": [
+      93946.0,
+      95202.0
+    ],
+    "seed": 1061955116,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "Crop Dusta",
+      "junseok lee"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98488487": {
+    "episode": 98488487,
+    "file": "episode-98488487-replay.json.gz",
+    "rewards": [
+      70802.0,
+      78208.0
+    ],
+    "seed": 644432544,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Subramanya N",
+      "Crop Dusta"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98490684": {
+    "episode": 98490684,
+    "file": "episode-98490684-replay.json.gz",
+    "rewards": [
+      70077.0,
+      73879.0
+    ],
+    "seed": 1431934260,
+    "steps": 720,
+    "submission": 55727081,
+    "teams": [
+      "junseok lee",
+      "taiseiu"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "98531757": {
     "episode": 98531757,
     "file": "episode-98531757-replay.json.gz",
@@ -8113,6 +8465,38 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "98563772": {
+    "episode": 98563772,
+    "file": "episode-98563772-replay.json.gz",
+    "rewards": [
+      124472.0,
+      129630.0
+    ],
+    "seed": 127112447,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Crop Dusta",
+      "Ryo Hasegawa"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98563776": {
+    "episode": 98563776,
+    "file": "episode-98563776-replay.json.gz",
+    "rewards": [
+      97629.0,
+      88945.0
+    ],
+    "seed": 1590364724,
+    "steps": 720,
+    "submission": 55714252,
+    "teams": [
+      "Crop Dusta",
+      "junseok lee"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "98565804": {
     "episode": 98565804,
     "file": "episode-98565804-replay.json.gz",
@@ -8205,6 +8589,118 @@
     "submission": 55747156,
     "teams": [
       "CaminoLSY",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98579584": {
+    "episode": 98579584,
+    "file": "episode-98579584-replay.json.gz",
+    "rewards": [
+      82821.0,
+      97377.0
+    ],
+    "seed": 1244570134,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "Rojiomote",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98581869": {
+    "episode": 98581869,
+    "file": "episode-98581869-replay.json.gz",
+    "rewards": [
+      74981.0,
+      78953.0
+    ],
+    "seed": 1318061612,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "Viraj Bakshi",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98584162": {
+    "episode": 98584162,
+    "file": "episode-98584162-replay.json.gz",
+    "rewards": [
+      111217.0,
+      111679.0
+    ],
+    "seed": 573186985,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "Marcin Skalski",
+      "Ezra"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98586478": {
+    "episode": 98586478,
+    "file": "episode-98586478-replay.json.gz",
+    "rewards": [
+      93015.0,
+      73428.0
+    ],
+    "seed": 390819293,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "Marcin Skalski",
+      "starclan"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98588738": {
+    "episode": 98588738,
+    "file": "episode-98588738-replay.json.gz",
+    "rewards": [
+      85250.0,
+      74503.0
+    ],
+    "seed": 2106090857,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "Marcin Skalski",
+      "Joe Muller"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98591057": {
+    "episode": 98591057,
+    "file": "episode-98591057-replay.json.gz",
+    "rewards": [
+      106388.0,
+      122634.0
+    ],
+    "seed": 1451967542,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "Marcin Skalski",
+      "HoJoonYun"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "98593340": {
+    "episode": 98593340,
+    "file": "episode-98593340-replay.json.gz",
+    "rewards": [
+      84009.0,
+      73440.0
+    ],
+    "seed": 924617486,
+    "steps": 720,
+    "submission": 55747156,
+    "teams": [
+      "vishnu gopal P",
       "Marcin Skalski"
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"

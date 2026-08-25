@@ -3674,3 +3674,54 @@ The fourth quadrant remains rejected. Buying it without more assets lost **$3,02
 `tools/ladder_gate.py` reports the common failure shape across submitted versions. `tools/replay_eval.py` selects repeated submission groups and measures candidate and recorded-opponent scorecards. `tools/replay_compare.py` aggregates only candidate losses. Compact action fixtures make the counterfactual gate available without raw replay downloads.
 
 The release source is `agents_1.0.x/v1_22_0_ladder_bridge`. Exact configured-policy equivalence compared 14,380 actions over 20 episodes and found zero mismatches and zero failures. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 19.08 ms. The full suite passed 404 tests. The deterministic archive SHA-256 is `cd69331e98b21d81505de650925566ee94890f22b417d0ef891306cd98b14301`. It is a local release and has not been sent to Kaggle.
+
+## Round 49 top-player routing
+
+Status: selected an experimental route package. It is not a release.
+
+Thirty-five current top-player games showed that the winner held less cash through day 9, then held $4,479 more by day 18. Winners used 31 more fertilizer actions, harvested 32 more units with 12 fewer harvest actions and used 55 fewer water actions. Fertilizer was not our missing mechanism: 1.21.0 already used 110 applications per game against 88 for the opponents that beat it. The larger gap was logistics. Version 1.21.0 used 456 pickups for 262 feeds and 259 care actions. Its winning opponents used 233 pickups for 285 feeds and 281 care actions.
+
+A fixed copy of the top crop calendar failed. It raised occupancy, but its result depended on the opponent's supply. It lost all twelve Crop Dusta replay gates and helped only part of the junseok sample. A feed-demand forecast was neutral, and a visible crop-supply forecast reversed on fresh seeds. Eighteen animals lost $3,922 +/- $1,557. A persistent task target lost $8,181 +/- $3,073.
+
+The selected package combines four mechanisms:
+
+- global task value across the old safety classes;
+- four feed carriers;
+- distance price 100, reduced to 70 after an opponent reaches 30 productive assets by day 9;
+- a $100 preference for work owned by the unit's daily route.
+
+The package is enabled only when the configured land target is at least 75 tiles. A 50-tile target reproduced the 1.21.0 paired result exactly. On 100 fresh paired seeds `4902000..4902099`, the package scored 108 wins in 200 games and **+$716 +/- $709**, with no failures. The lower 95% bound was $7.
+
+The current top replay gates also improved. Replacing Crop Dusta in twelve games produced three wins, an $85,180 mean score and a -$11,282 game margin. Replacing junseok in fourteen games produced six wins, an $84,484 mean score and a -$12,337 game margin. The package still does not match the top players.
+
+The mechanism scorecard measured 5.9% missed feed and 6.4% missed care. Movement remained high at 52.9%. Exact route-load pickup added $930 +/- $735 locally but worsened the Crop Dusta replay margin, so it was rejected. The remaining route problem is movement, not animal service.
+
+The experimental source became `agents_1.0.x/v1_23_0_depot_routes`. The fixed calendar is disabled. The selected routing settings are enabled. The full suite passed 417 tests at this stage.
+
+## Round 49 depot delivery and storage loss
+
+Status: accepted for local release 1.23.0.
+
+The first storage metric counted carried goods before same-turn market sales. The corrected metric subtracts requested sales before it estimates the minimum end-of-day discard. The selected route package still discarded 11.2 product units per game. Mean terminal carried and shed product were both zero. The agent sold all remaining stock by season end, but it lost goods when day 21 and day 25 harvests exceeded the shed capacity.
+
+The environment executes unit actions before market orders. The old policy planned sales from the shed before a unit's `DROP`, so newly delivered goods waited one turn. A same-turn sale of newly dropped crops and animal products scored only +$105 +/- $31 because normal play used `DROP` mainly on day 29.
+
+The accepted depot route starts at hour 17 when shed plus carried inventory exceeds 85 units. It selects enough high-value carriers to clear the risk, sends them to the nearest unlocked shed port, drops their load and sells the new crops and animal products in the same turn. It does not sell carried wheat or fertilizer. It is active only for a configured target of at least 75 tiles.
+
+Raising the economic underfoot value from 500 to 1200 first scored +$1,008 +/- $962 over 20 fresh pairs. The depot route then scored **+$3,616 +/- $552** over the strengthened route package on 20 new pairs and won all 40 games. The mechanism scorecard reduced minimum estimated discard from 11.4 to 0.0 units. Movement fell from 51.9% to 51.5%. The route cost raised missed feed from 6.4% to 7.7% and missed care from 7.1% to 8.7%, but the recovered goods and earlier sales paid for this work.
+
+The final fixed-target confirmation against 1.21.0 used 100 fresh paired seeds `4902400..4902499`.
+
+| Paired seeds | Games | Wins | Points | Paired delta | Failures |
+|---:|---:|---:|---:|---:|---:|
+| 100 | 200 | 154 | 77% | **+$3,539 +/- $766** | 0 |
+
+The 50-tile regression reproduced 1.21.0 exactly with $0 +/- $0 and 14 ties in 20 games. The top-player replacement gates did not show a common regression. The fixed target won four of twelve Crop Dusta replacements, four of fourteen junseok replacements and two of three Ryo Hasegawa replacements. It improved the Crop Dusta replacement margin by about $3,700 and the Subramanya N margin by about $1,200. Its Ryo and junseok effects were neutral within the small samples.
+
+Lower inventory targets were rejected despite large mirror gains. Target 75 scored +$1,451 +/- $745 over target 85. Target 65 added +$1,282 +/- $771 over target 75 and scored +$4,979 +/- $1,027 against 1.21.0 over 100 pairs. The target-65 Crop Dusta and junseok replay margins were about $1,900 and $2,100 worse than target 85. Crop-speed and urgent-backlog adaptive rules also won local screens and lost external quality. The selected external-safe target remains 85.
+
+The scorecard now reports discard by product, discard by day and work-route distance by operation. WATER generated the largest work-route distance, followed by FEED and HARVEST. These metrics separate terminal stock, shed-capacity loss and travel between completed work actions.
+
+The first full suite passed 420 tests in 233.97 seconds before release preparation. A direct gate against 1.22.0 then used 40 fresh paired seeds `4902600..4902639`. Version 1.23.0 won 55 of 80 games, scored 69% points and **+$1,939 +/- $1,876**, with no failures.
+
+Adversarial review found that the first discard metric missed overflow from an explicit `DROP`. The simulator removes that overflow before it processes market sales. The corrected metric counts this loss. The new regression test reproduces a full shed, a four-unit drop and a same-turn sale. A ten-pair corrected scorecard still measured zero minimum discard for the accepted route.

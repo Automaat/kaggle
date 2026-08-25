@@ -291,6 +291,40 @@ def test_hour_23_harvest_is_included_in_overflow_exposure():
 
     assert report["logistics"]["eod_carried_units"] == 4
     assert report["logistics"]["shed_overflow_exposure"] == 3
+    assert report["logistics"]["shed_discarded_units"] == 3
+    assert report["market"]["by_product"]["eod_discarded:WHEAT"] == 3
+    assert report["daily"][0]["discarded_units"] == 3
+
+
+def test_hour_23_sale_frees_room_before_inventory_drop():
+    collector = MetricsCollector()
+    before = _observation(_plant(yield_units=4), None, day=2, hour=23, step=71)
+    before["private"]["shed"]["WHEAT"] = 99
+    after = _observation(None, None, day=3, step=72)
+    after["private"]["shed"]["WHEAT"] = 53
+    collector.record(before, _action("HARVEST", market=[["SELL", "WHEAT", 50]]))
+    collector.record(after, _action())
+
+    report = collector.finish(after, 1, 1)
+
+    assert report["logistics"]["shed_overflow_exposure"] == 3
+    assert report["logistics"]["shed_discarded_units"] == 0
+
+
+def test_hour_23_sale_does_not_restore_explicit_drop_overflow():
+    collector = MetricsCollector()
+    before = _observation(None, None, day=2, hour=23, step=71)
+    before["private"]["shed"]["WHEAT"] = 99
+    before["private"]["inventories"][0]["WHEAT"] = 4
+    after = _observation(None, None, day=3, step=72)
+    after["private"]["shed"]["WHEAT"] = 50
+    collector.record(before, _action("DROP", market=[["SELL", "WHEAT", 50]]))
+    collector.record(after, _action())
+
+    report = collector.finish(after, 1, 1)
+
+    assert report["logistics"]["shed_discarded_units"] == 3
+    assert report["market"]["by_product"]["eod_discarded:WHEAT"] == 3
 
 
 def test_harvested_animal_yield_is_not_counted_as_lost_on_escape():

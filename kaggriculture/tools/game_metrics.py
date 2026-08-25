@@ -127,6 +127,7 @@ def _action_effects(observation, action, shed_capacity=100):
     while len(inventories) < len(positions):
         inventories.append({})
     successes = {}
+    discarded = collections.Counter()
     day = int(observation["day"])
     half = len(farm["tiles"]) // 2
     shed_access = {
@@ -268,9 +269,10 @@ def _action_effects(observation, action, shed_capacity=100):
                     shed[item] = shed.get(item, 0) + take
                     moved += take
                     room -= take
+                discarded[item] += max(0, amount - take)
                 del inventory[item]
             successes[index] = (position, name, moved)
-    return successes, tiles, inventories, shed
+    return successes, tiles, inventories, shed, discarded
 
 
 def _successful_position_operations(successes):
@@ -315,6 +317,7 @@ class MetricsCollector:
         self.by_operation = collections.Counter()
         self.by_market = collections.Counter()
         self.by_occupant_work = collections.Counter()
+        self.by_work_route = collections.Counter()
         self.by_product = collections.Counter()
         self.daily = {}
         self._seen_days = set()
@@ -450,6 +453,7 @@ class MetricsCollector:
                 "escaped_animals": 0,
                 "lost_pending_care_units": 0,
                 "lost_animal_base_to_cap_units": 0,
+                "discarded_units": 0,
                 "operations": {},
                 "crops": _counter_dict(crops),
                 "animals": _counter_dict(animal_counts),
@@ -466,7 +470,7 @@ class MetricsCollector:
             self._end_of_day(observation, farm, action)
 
     def _end_of_day(self, observation, farm, action):
-        successes, post_action_tiles, inventories, shed = _action_effects(
+        successes, post_action_tiles, inventories, shed, drop_discarded = _action_effects(
             observation, action, self.shed_capacity
         )
         operation_map = _successful_position_operations(successes)
@@ -500,12 +504,32 @@ class MetricsCollector:
         self.counts["shed_overflow_exposure"] += max(
             0, sum(shed.values()) + sum(carried.values()) - self.shed_capacity
         )
+        after_sales = dict(shed)
+        for order in action.get("market", [])[:10]:
+            if not order or order[0] != "SELL" or len(order) < 3:
+                continue
+            item = order[1]
+            sold = min(max(0, int(order[2])), after_sales.get(item, 0))
+            after_sales[item] = after_sales.get(item, 0) - sold
+        room = max(0, self.shed_capacity - sum(after_sales.values()))
+        discarded = sum(drop_discarded.values())
+        for item, amount in drop_discarded.items():
+            self.by_product[f"eod_discarded:{item}"] += amount
+        for inventory in inventories:
+            for item, amount in inventory.items():
+                take = min(max(0, amount), room)
+                room -= take
+                lost = max(0, amount - take)
+                discarded += lost
+                self.by_product[f"eod_discarded:{item}"] += lost
+        self.counts["shed_discarded_units"] += discarded
+        self.daily[int(observation["day"])]["discarded_units"] += discarded
 
     def _actions(self, observation, action):
         farm = observation["farms"][observation["player"]]
         tiles = farm["tiles"]
         day = int(observation["day"])
-        successes, _post_action_tiles, _inventories, _shed = _action_effects(
+        successes, _post_action_tiles, _inventories, _shed, _discarded = _action_effects(
             observation, action, self.shed_capacity
         )
         for unit_index, position, operation in _unit_operations(observation, action):
@@ -537,6 +561,9 @@ class MetricsCollector:
                     self.counts["work_gaps"] += 1
                     self.counts["work_gap_distance"] += distance
                     self.counts["same_tile_work_gaps"] += distance == 0
+                    self.by_work_route[f"gaps:{name}"] += 1
+                    self.by_work_route[f"distance:{name}"] += distance
+                    self.by_work_route[f"same_tile:{name}"] += distance == 0
                 self._last_work[key] = position
             if name == "FERTILIZE" and unit_index in successes:
                 self.counts["fertilizer_actions"] += 1
@@ -570,7 +597,7 @@ class MetricsCollector:
             previous_row["money_min"] = min(previous_row["money_min"], money)
             previous_row["money_max"] = max(previous_row["money_max"], money)
             previous_row["money_close"] = money
-        successes, post_action_tiles, _inventories, _shed = _action_effects(
+        successes, post_action_tiles, _inventories, _shed, _discarded = _action_effects(
             previous, previous_action, self.shed_capacity
         )
         operation_map = _successful_position_operations(successes)
@@ -872,6 +899,7 @@ class MetricsCollector:
                 "max_urgent_feed_backlog": self.counts["max_urgent_feed_backlog"],
                 "by_operation": _counter_dict(self.by_operation),
                 "work_by_occupant": _counter_dict(self.by_occupant_work),
+                "work_route_by_operation": _counter_dict(self.by_work_route),
             },
             "logistics": {
                 "eod_carried_units": self.counts["eod_carried_units"],
@@ -883,6 +911,7 @@ class MetricsCollector:
                     1, self.counts["days"]
                 ),
                 "shed_overflow_exposure": self.counts["shed_overflow_exposure"],
+                "shed_discarded_units": self.counts["shed_discarded_units"],
                 "terminal_carried_units": self.counts["terminal_carried_units"],
                 "terminal_shed_product_units": self.counts["terminal_shed_product_units"],
             },
