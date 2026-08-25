@@ -3759,3 +3759,17 @@ Starting exact wheat reservation on day 18 kept the opening unchanged. It screen
 Adversarial review found that depot delivery could replace a pickup after its wheat was reserved, including a delivery assignment retained from an earlier hour. The final policy releases any prior delivery assignment and protects the pickup from replacement. Its focused 20-pair regression scored **+$422 +/- $328**. Regression tests cover both same-hour and retained-delivery conflicts.
 
 The selected source is `agents_1.0.x/round50_6_exact_pickup`. It applies only when the configured target is at least 75 tiles. The 50-tile gate compared 4,314 actions with zero mismatches. Exact selected-policy validation compared 7,190 actions with zero mismatches and zero failures. Decision p99 was 5.00 ms. It is the next candidate, not a release.
+
+## Round 51 late supply reservation
+
+Status: selected `round51_1_late_supply` as the next candidate. It is not a release.
+
+The two public losses still used 52% to 53% movement against 44% to 48% for the winners. The winners planted 83 to 86 more crops and used 175 to 300 fewer pickup actions. They collected the same amount of fertilizer, so fertilizer collection was not the source of the route gap.
+
+Three smaller melon portfolios lost $356 to $1,913 in ten-pair screens. Disabling either the economic scheduler or daily routes also lost. Making the daily route the final selector cut movement from 52.3% to 47.1%, raised work from 33.5% to 34.7% and reduced missed water from 10.7% to 3.0%. It still lost $1,748 in the first screen because feed and care misses rose. Restricting this override by priority or task family also lost. The current daily route cannot replace economic selection safely.
+
+The remaining pickup metric showed about 50 failed fertilizer pickups per public game. Exact fertilizer reservation over the whole season was previously neutral. Starting it with the selected wheat reservation on day 18 passed at **+$857 +/- $762** on ten fresh pairs. It held at +$458 +/- $467 on twenty fresh pairs and passed the final forty-pair gate at **+$437 +/- $359**, with 51 wins in 80 games and no failures.
+
+The fourteen public replay opponents stayed at twelve wins. Mean score rose from $104,007 to $104,957. Match margin rose by $302 against the wheat-only candidate and by $100 against `round50_2_bridge_routes`.
+
+The selected source is `agents_1.0.x/round51_1_late_supply`. It reserves both wheat and fertilizer from day 18. Earlier policy, land, assets and routing are unchanged. Exact selected-policy validation compared 7,190 actions with zero mismatches and zero failures. The 50-tile gate compared 4,314 actions with zero mismatches. Decision p99 was 7.52 ms.
