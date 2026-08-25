@@ -110,6 +110,24 @@ def test_end_of_day_rejects_feed_without_carried_wheat():
     assert report["animals"]["missed_feed_rate"] == 1
 
 
+def test_collector_reports_pickup_calls_and_units():
+    collector = MetricsCollector()
+    observation = _observation()
+    observation["private"]["shed"]["WHEAT"] = 8
+    collector.record(observation, {
+        "farmer": ["PICKUP", "WHEAT", 3],
+        "hands": [["PICKUP", "WHEAT", 7]],
+        "market": [],
+    })
+
+    report = collector.finish(observation, 1, 1)
+    products = report["market"]["by_product"]
+
+    assert products["pickup_requested_calls:WHEAT"] == 2
+    assert products["pickup_success_calls:WHEAT"] == 2
+    assert products["pickup_units:WHEAT"] == 8
+
+
 def test_transition_counts_dead_plant_and_lost_value():
     collector = MetricsCollector()
     before = _observation(_plant(yield_units=3), None)

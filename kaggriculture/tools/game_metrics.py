@@ -569,6 +569,13 @@ class MetricsCollector:
                 self.counts["fertilizer_actions"] += 1
             if name == "COLLECT_FERTILIZER" and unit_index in successes:
                 self.counts["fertilizer_collect_actions"] += 1
+            if name == "PICKUP" and len(operation) >= 2:
+                item = operation[1]
+                self.by_product[f"pickup_requested_calls:{item}"] += 1
+                if unit_index in successes:
+                    units = successes[unit_index][2]
+                    self.by_product[f"pickup_success_calls:{item}"] += 1
+                    self.by_product[f"pickup_units:{item}"] += units
         for order in list(action.get("market", []))[:MAX_ORDERS]:
             if not order:
                 continue

@@ -3741,3 +3741,21 @@ The combined policy confirmed against 1.23.0 on 20 fresh paired seeds `5000100..
 The external gate used 42 recent public replay opponents. The combined policy won 39 games versus 34 for 1.23.0. It increased own score by **$9,395 +/- $6,177** and match margin by **$10,053 +/- $4,012**. Day-12 productive tiles rose from 55.7 to 61.5. Missed feed fell from 6.7% to 5.9%, missed care fell from 7.5% to 6.5%, and idle work fell from 8.8% to 7.7%. Missed water rose from 10.2% to 11.4%, but the extra early assets and animal service paid for it.
 
 The candidate source is `agents_1.0.x/round50_2_bridge_routes`. It changes only three defaults from 1.23.0: opening bridge wheat 6 to 10, daily work budget 84 to 90 and dynamic herd cap 18 to 14. The work budget limits the actual economic herd plan to 14 animals. Exact configured-policy validation compared 7,190 actions over ten games with zero mismatches and zero failures. Nineteen focused tests passed.
+
+### Closed capacity and portfolio arms
+
+Further fixed-cap changes did not improve the selected policy. Bridge sizes eight and twelve scored -$2,312 +/- $2,770 and -$2,867 +/- $1,218 against size ten. Work budget 87 scored -$1,487 +/- $1,540. Budget 93 first screened at +$2,173 +/- $1,220, then confirmed at only +$251 +/- $630. Budget 96 scored +$2,036 +/- $2,377. Release plant caps 54 and 60 scored +$186 +/- $1,608 and -$1,501 +/- $2,020. The fourth quadrant alone scored -$3,136 +/- $1,088, and the coordinated fourth-quadrant cap and labour arm scored -$2,832 +/- $1,807.
+
+Opening-only wheat fertilizer scored -$2,200 +/- $1,141. A 0.60 goose realization changed no paired result because cow and sheep margins still ranked higher. Holding herd growth for earlier second-quadrant land scored -$2,311 +/- $2,357 and did not recover either public loss. CARE values, route-owner bias, depot timing, depot capacity, distance price, underfoot value and sheep realization were also neutral or negative.
+
+### Exact late wheat pickup reservation
+
+The product-level pickup metric found 160 and 171 failed pickup actions in the two newest public losses. Multiple units requested the same shed stock in one turn. Earlier requests consumed it, so later requests executed with zero units. Opponents lost one pickup action in each game.
+
+The old full pickup budget was positive locally at **+$1,243 +/- $1,178**, but public score fell from $105,254 to $95,863 and wins fell from 12 of 14 to 11. It reduced both shed stock and carrier demand, so units left the shed before next-turn wheat arrived. Exact reservation without demand reduction was neutral locally at +$212 +/- $1,081. Fertilizer-only reservation scored -$65 +/- $929. Whole-season wheat-only reservation confirmed at **+$1,256 +/- $1,031**, but public score still fell to $100,816.
+
+Starting exact wheat reservation on day 18 kept the opening unchanged. It screened at **+$752 +/- $401**, confirmed on 20 fresh pairs at **+$672 +/- $648**, and held on 40 final fresh pairs at **+$491 +/- $399** with no failures. The recent public gate stayed at 12 wins from 14. Mean score was $104,007 against $105,254 for the control, and mean match margin changed by only -$202. In the two traced losses, failed wheat pickups fell from 105 to 46 and from 136 to 55.
+
+Adversarial review found that depot delivery could replace a pickup after its wheat was reserved, including a delivery assignment retained from an earlier hour. The final policy releases any prior delivery assignment and protects the pickup from replacement. Its focused 20-pair regression scored **+$422 +/- $328**. Regression tests cover both same-hour and retained-delivery conflicts.
+
+The selected source is `agents_1.0.x/round50_6_exact_pickup`. It applies only when the configured target is at least 75 tiles. The 50-tile gate compared 4,314 actions with zero mismatches. Exact selected-policy validation compared 7,190 actions with zero mismatches and zero failures. Decision p99 was 5.00 ms. It is the next candidate, not a release.
