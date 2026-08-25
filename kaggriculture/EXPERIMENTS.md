@@ -3727,3 +3727,17 @@ The first full suite passed 420 tests in 233.97 seconds before release preparati
 Adversarial review found that the first discard metric missed overflow from an explicit `DROP`. The simulator removes that overflow before it processes market sales. The corrected metric counts this loss. The new regression test reproduces a full shed, a four-unit drop and a same-turn sale. A ten-pair corrected scorecard still measured zero minimum discard for the accepted route.
 
 The release source is `agents_1.0.x/v1_23_0_depot_routes`. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 5.29 ms. The full suite passed 421 tests in 236.26 seconds. The deterministic archive SHA-256 is `53eaaf77307e7b9970977d25cbd3783f904c9622ed7c48a1bb65d6e2008c65cc`. It is a local release and has not been sent to Kaggle.
+
+## Round 50 bridge and depot routes
+
+Status: selected `round50_2_bridge_routes` as the next candidate. It is not a release.
+
+The corrected 1.23.0 scorecard showed zero minimum shed discard. The next large losses were 51.7% movement, 17.6 lost pending-care units and 9.1 lost care units. WATER created 1,177 work-route tiles per game. Fixed routing and service changes did not improve score. A route-owner bonus of 200 lost **$1,949 +/- $1,670**. Depot start hours 18 and 19 scored -$40 +/- $314 and -$202 +/- $610. Depot target 90 scored +$85 +/- $577. CARE value 1,100 scored -$339 +/- $1,173, and 1,000 scored +$27 +/- $673.
+
+Daily metrics exposed unused opening labour. Days 0 through 8 had 25 to 60 idle unit-turns and only 17 to 21 productive tiles. Version 1.23.0 had returned to the six-wheat bridge and work budget 84 from 1.21.0. Combining its depot routes with 1.22.0's ten-wheat bridge scored **+$3,581 +/- $1,684** on ten paired seeds. Restoring work budget 90 and the economic herd cap 14 added **+$2,758 +/- $2,425** over bridge-only on another ten pairs.
+
+The combined policy confirmed against 1.23.0 on 20 fresh paired seeds `5000100..5000119`. It won 28 of 40 games, scored 70% points and **+$3,559 +/- $2,464**, with no failures. The 50-tile regression won 18 of 20 games and scored **+$3,250 +/- $2,162**.
+
+The external gate used 42 recent public replay opponents. The combined policy won 39 games versus 34 for 1.23.0. It increased own score by **$9,395 +/- $6,177** and match margin by **$10,053 +/- $4,012**. Day-12 productive tiles rose from 55.7 to 61.5. Missed feed fell from 6.7% to 5.9%, missed care fell from 7.5% to 6.5%, and idle work fell from 8.8% to 7.7%. Missed water rose from 10.2% to 11.4%, but the extra early assets and animal service paid for it.
+
+The candidate source is `agents_1.0.x/round50_2_bridge_routes`. It changes only three defaults from 1.23.0: opening bridge wheat 6 to 10, daily work budget 84 to 90 and dynamic herd cap 18 to 14. The work budget limits the actual economic herd plan to 14 animals. Exact configured-policy validation compared 7,190 actions over ten games with zero mismatches and zero failures. Nineteen focused tests passed.
