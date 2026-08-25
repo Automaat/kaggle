@@ -20,7 +20,7 @@ uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
 uv run python tools/scorecard.py champion champion --seeds 10 --output /tmp/scorecard.json
-uv run python tools/package_agent.py agents_1.0.x/v1_22_0_ladder_bridge /tmp/agent.tar.gz --stage 48 --candidate 1.22.0
+uv run python tools/package_agent.py agents_1.0.x/v1_23_0_depot_routes /tmp/agent.tar.gz --stage 49 --candidate 1.23.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
 ```
@@ -60,15 +60,21 @@ Agents follow semantic versioning. `0.N.0` is the historical line: one minor per
 
 A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0 is the first such change: the farm buys a quadrant, staffs it with 12 hands and runs a larger herd, which no amount of tuning had ever made pay. It comes from measuring the labour cost of a tile and from 26 real ladder replays, not from another self-play sweep.
 
-1.22.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
+1.23.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.22.0)
+## Current agent (1.23.0)
 
-The local champion is `agents_1.0.x/v1_22_0_ladder_bridge`. It keeps the 1.21.0 market, route and crop policy. It raises the opening wheat bridge from six to ten. It also lets the economic herd plan select up to 14 animals while keeping 12 as the minimum. It does not force the extra animals.
+The local champion is `agents_1.0.x/v1_23_0_depot_routes`. It assigns tasks by economic value, uses four feed carriers and keeps units on their daily route when values are close. From hour 17, it sends loaded units to a shed port before storage reaches its limit. It sells newly dropped crops and animal products in the same turn. These changes are active only for a configured target of at least 75 tiles.
 
-The final 75-tile confirmation scored 72% points and **+$3,533 +/- $1,971** against 1.21.0 over 40 fresh paired seeds. It won 58 of 80 games with zero failures. The 50-tile regression scored 75% points and **+$4,153 +/- $1,949** over 20 paired seeds.
+The final 75-tile confirmation scored 77% points and **+$3,539 +/- $766** against 1.21.0 over 100 fresh paired seeds. It won 154 of 200 games with zero failures. A direct release gate against 1.22.0 scored 69% points and **+$1,939 +/- $1,876** over 40 fresh paired seeds. It won 55 of 80 games with zero failures. A 50-tile target reproduced 1.21.0 exactly.
 
-The cross-version gate used 160 direct games against versions 1.15.0, 1.16.0, 1.17.0 and 1.19.0. Version 1.22.0 won 105 games and was positive against all four versions. It won 126 of 157 older replay games and ten of 14 new 1.21.0 replay games. Exact configuration equivalence compared 14,380 actions with zero mismatches and zero failures. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 19.08 ms. The full suite has 404 passing tests. The archive SHA-256 is `cd69331e98b21d81505de650925566ee94890f22b417d0ef891306cd98b14301`. This release has not been sent to Kaggle.
+The external replay gate improved the Crop Dusta replacement margin by about $3,700 and the Subramanya N margin by about $1,200. It did not show a common regression against junseok or Ryo Hasegawa. The corrected scorecard measured zero minimum shed discard over ten fresh pairs. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 5.29 ms. The full suite has 421 passing tests. The archive SHA-256 is `53eaaf77307e7b9970977d25cbd3783f904c9622ed7c48a1bb65d6e2008c65cc`. This release has not been sent to Kaggle.
+
+## Previous release (1.22.0)
+
+Version 1.22.0 is `agents_1.0.x/v1_22_0_ladder_bridge`. It raises the opening wheat bridge from six to ten. It also lets the economic herd plan select up to 14 animals while keeping 12 as the minimum. It does not force the extra animals.
+
+It scored 72% points and **+$3,533 +/- $1,971** against 1.21.0 over 40 fresh paired seeds. It won 58 of 80 games with zero failures. The cross-version gate used 160 direct games against versions 1.15.0, 1.16.0, 1.17.0 and 1.19.0. Version 1.22.0 won 105 games and was positive against all four versions.
 
 ## Previous release (1.21.0)
 
@@ -150,5 +156,5 @@ The plan for the next version is [agents_1.0.x/PLAN.md](agents_1.0.x/PLAN.md), a
 ## Submit
 
 ```bash
-uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_22_0_ladder_bridge.tar.gz -m "1.22.0 ladder bridge"
+uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_23_0_depot_routes.tar.gz -m "1.23.0 depot routes"
 ```

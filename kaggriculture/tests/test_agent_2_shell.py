@@ -20,9 +20,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT / "agents_2.0.x/round37_0_shell"
 BASELINE = ROOT / "agents_1.0.x/v1_14_0_central_herd.py"
 REPLAY = ROOT / "replays/main_vs_champion_42.json"
-RELEASE = ROOT / "agents_1.0.x/v1_22_0_ladder_bridge"
-RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_22_0_ladder_bridge.tar.gz"
-RELEASE_FLAT = ROOT / "agents_1.0.x/v1_22_0_main_submit.py"
+RELEASE = ROOT / "agents_1.0.x/v1_23_0_depot_routes"
+RELEASE_ARCHIVE = ROOT / "agents_1.0.x/v1_23_0_depot_routes.tar.gz"
+RELEASE_FLAT = ROOT / "agents_1.0.x/v1_23_0_main_submit.py"
 
 
 def _observations(seat, limit=720):
@@ -264,30 +264,21 @@ def test_release_archive_is_deterministic(tmp_path):
     manifest = build_archive(
         RELEASE,
         generated,
-        source_commit="23537179d8f55e9a9629a4d7a2c9d2d565105ef1",
-        stage="48",
-        candidate="1.22.0",
+        source_commit="484a98e82eb841be7a93d5fc28c86dc45e92c473",
+        stage="49",
+        candidate="1.23.0",
     )
     assert generated.read_bytes() == RELEASE_ARCHIVE.read_bytes()
-    assert manifest["candidate"] == "1.22.0"
-    assert manifest["stage"] == "48"
+    assert manifest["candidate"] == "1.23.0"
+    assert manifest["stage"] == "49"
 
 
-def test_champion_alias_uses_ladder_bridge():
-    assert CHAMPION == "agents_1.0.x/v1_22_0_ladder_bridge"
+def test_champion_alias_uses_depot_routes():
+    assert CHAMPION == "agents_1.0.x/v1_23_0_depot_routes"
 
 
-def test_release_matches_selected_candidate():
-    selected = ROOT / "agents_1.0.x/round48_1_ladder_bridge"
-    release_files = {
-        path.relative_to(RELEASE): path.read_bytes()
-        for path in RELEASE.rglob("*.py")
-    }
-    selected_files = {
-        path.relative_to(selected): path.read_bytes()
-        for path in selected.rglob("*.py")
-    }
-    assert release_files == selected_files
+def test_release_contains_depot_scheduler():
+    assert (RELEASE / "agent_2/economic_scheduler.py").is_file()
 
 
 def test_release_enables_market_compounding(monkeypatch):

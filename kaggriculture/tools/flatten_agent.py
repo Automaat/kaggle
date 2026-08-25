@@ -23,6 +23,7 @@ ORDER = (
     "domain",
     "tasks",
     "daily_routes",
+    "economic_scheduler",
     "model",
     "state",
     "baseline",

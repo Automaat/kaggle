@@ -3725,3 +3725,5 @@ The scorecard now reports discard by product, discard by day and work-route dist
 The first full suite passed 420 tests in 233.97 seconds before release preparation. A direct gate against 1.22.0 then used 40 fresh paired seeds `4902600..4902639`. Version 1.23.0 won 55 of 80 games, scored 69% points and **+$1,939 +/- $1,876**, with no failures.
 
 Adversarial review found that the first discard metric missed overflow from an explicit `DROP`. The simulator removes that overflow before it processes market sales. The corrected metric counts this loss. The new regression test reproduces a full shed, a four-unit drop and a same-turn sale. A ten-pair corrected scorecard still measured zero minimum discard for the accepted route.
+
+The release source is `agents_1.0.x/v1_23_0_depot_routes`. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 5.29 ms. The full suite passed 421 tests in 236.26 seconds. The deterministic archive SHA-256 is `53eaaf77307e7b9970977d25cbd3783f904c9622ed7c48a1bb65d6e2008c65cc`. It is a local release and has not been sent to Kaggle.
