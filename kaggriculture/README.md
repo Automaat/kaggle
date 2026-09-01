@@ -20,7 +20,7 @@ uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
 uv run python tools/scorecard.py champion champion --seeds 10 --output /tmp/scorecard.json
-uv run python tools/package_agent.py agents_1.0.x/v1_23_0_depot_routes /tmp/agent.tar.gz --stage 49 --candidate 1.23.0
+uv run python tools/package_agent.py agents_1.0.x/v1_24_0_market_profile /tmp/agent.tar.gz --stage 54 --candidate 1.24.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
 ```
@@ -60,15 +60,25 @@ Agents follow semantic versioning. `0.N.0` is the historical line: one minor per
 
 A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0 is the first such change: the farm buys a quadrant, staffs it with 12 hands and runs a larger herd, which no amount of tuning had ever made pay. It comes from measuring the labour cost of a tile and from 26 real ladder replays, not from another self-play sweep.
 
-1.23.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
+1.24.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.23.0)
+## Current agent (1.24.0)
 
-The local champion is `agents_1.0.x/v1_23_0_depot_routes`. It assigns tasks by economic value, uses four feed carriers and keeps units on their daily route when values are close. From hour 17, it sends loaded units to a shed port before storage reaches its limit. It sells newly dropped crops and animal products in the same turn. These changes are active only for a configured target of at least 75 tiles.
+The local champion is `agents_1.0.x/v1_24_0_market_profile`. It keeps the bridge and depot policy, reserves late wheat and fertilizer pickups, and selects one of two water policies from the opponent's visible day-1 cash. The selected policy remains fixed for the game.
+
+The fresh confirmation against Round 51 used 100 paired seeds. Version 1.24.0 scored **+$186 +/- $181**, with a lower 95% bound of $5 and no failures. The 50-tile regression was exact. The regression pool won 208 of 210 games.
+
+The newest 20 public games from 1.23.0 exposed a 5/20 win rate and a $79,128 mean score. Replacing 1.23.0 on the same seeds, seats and recorded opponent actions with 1.24.0 raised this to 11/20 wins and a $94,106 mean score. Own score rose by $14,977 and match margin rose by $16,456. The first eight real 1.24.0 public games produced six wins, a $88,951 mean score and a +$16,946 mean margin. Its displayed rating reached 993.8, up from 844.6 for 1.23.0.
+
+The submitted file is byte-identical to `agents_1.0.x/v1_24_0_main_submit.py`. Its SHA-256 is `772d9607cb757fa3850351d9a5cce2c2cb6e6424b1f6ea60a02dda7df4e79970`. The archive SHA-256 is `8d79e12a392e3c5d7dbf5d84f497020dd8fa345c2d3f3776438f0956d8fa0dbf`. Package and single-file validation each compared 14,380 actions with no mismatch or failure. The full suite has 443 passing tests.
+
+## Previous release (1.23.0)
+
+Version 1.23.0 is `agents_1.0.x/v1_23_0_depot_routes`. It assigns tasks by economic value, uses four feed carriers and keeps units on their daily route when values are close. From hour 17, it sends loaded units to a shed port before storage reaches its limit. It sells newly dropped crops and animal products in the same turn. These changes are active only for a configured target of at least 75 tiles.
 
 The final 75-tile confirmation scored 77% points and **+$3,539 +/- $766** against 1.21.0 over 100 fresh paired seeds. It won 154 of 200 games with zero failures. A direct release gate against 1.22.0 scored 69% points and **+$1,939 +/- $1,876** over 40 fresh paired seeds. It won 55 of 80 games with zero failures. A 50-tile target reproduced 1.21.0 exactly.
 
-The external replay gate improved the Crop Dusta replacement margin by about $3,700 and the Subramanya N margin by about $1,200. It did not show a common regression against junseok or Ryo Hasegawa. The corrected scorecard measured zero minimum shed discard over ten fresh pairs. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 5.29 ms. The full suite has 421 passing tests. The archive SHA-256 is `53eaaf77307e7b9970977d25cbd3783f904c9622ed7c48a1bb65d6e2008c65cc`. This release has not been sent to Kaggle.
+The external replay gate improved the Crop Dusta replacement margin by about $3,700 and the Subramanya N margin by about $1,200. It did not show a common regression against junseok or Ryo Hasegawa. The corrected scorecard measured zero minimum shed discard over ten fresh pairs. Archive and single-file validation each compared 28,760 actions over 40 games with zero mismatches and zero failures. Decision p99 was 5.29 ms. The full suite has 421 passing tests. The archive SHA-256 is `53eaaf77307e7b9970977d25cbd3783f904c9622ed7c48a1bb65d6e2008c65cc`. Its completed Kaggle rating is 844.6.
 
 ## Previous release (1.22.0)
 
@@ -156,5 +166,5 @@ The plan for the next version is [agents_1.0.x/PLAN.md](agents_1.0.x/PLAN.md), a
 ## Submit
 
 ```bash
-uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_23_0_depot_routes.tar.gz -m "1.23.0 depot routes"
+uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_24_0_main_submit.py -m "1.24.0 opponent-aware market profile"
 ```

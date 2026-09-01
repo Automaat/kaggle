@@ -3823,3 +3823,21 @@ A one-level selector was trained on the first 33 games. At day 1, an opponent wi
 The first fresh screen scored +$170 +/- $351 on 20 paired seeds. The confirmation used 100 new paired seeds `5300040..5300139`. It won 97 of 200 games with ten ties and scored **+$186 +/- $181**, with no failures. The lower 95% bound was $5. A 40-pair 50-tile regression scored $0 +/- $0.
 
 The five-pair regression pool won 208 of 210 games and was positive against all 21 opponents. It scored +$7,962 +/- $5,943 against the configured local champion. Timing validation measured 14,380 decisions. Candidate p99 was 24.09 ms and the CPU ratio against Round 51 was 0.97.
+
+## Round 54 live release and current ladder failures
+
+Status: released and submitted as 1.24.0. Submission 55942705 completed validation without an error.
+
+The 20 newest 1.23.0 public games had five wins, a $79,128 mean score and a -$14,213 mean match margin. Winning opponents averaged $98,629. They bought their first extra quadrant before day 9. Version 1.23.0 still had 25 tiles on day 9, while winning opponents averaged 52 tiles and 47 productive assets.
+
+The largest full-game gaps were productive occupancy at 74.5% against 87.0%, work at 32.2% against 38.3%, and productive assets on day 15 at 62.1 against 69.8. Version 1.23.0 requested 501 pickups per game against 214 for winning opponents. Its failed requests included 102 wheat and 39 fertilizer pickups per game. Winning opponents also finished more feed, care, harvest and plant work while skipping more safe watering.
+
+Version 1.24.0 was run against the same seeds, seats and recorded opponent actions. It won 11 of 20 games, scored $94,106 and held a +$2,243 mean margin. Relative to the real 1.23.0 results, own score rose by $14,977 and match margin rose by $16,456. No game failed. The nine remaining losses all trailed by at least ten productive assets on day 9. Their mean day-9 gap was 24.2 assets.
+
+Two large alternatives were rejected. The full fixed top-player calendar won nine games and scored $81,536. A top-player opening followed by the current planner won ten and scored $88,514. Both changed shared prices in the wrong direction. Whole-season exact pickup reservation raised own score by $572 but reduced wins from eleven to nine. Removing wasted work can also help the opponent through the shared market.
+
+The first eight real 1.24.0 public games produced six wins, a $88,951 mean score and a +$16,946 mean margin. The scores were $115,667 to $58,192, $73,465 to $55,048, $70,868 to $78,880, $116,933 to $70,429, $86,045 to $79,650, $117,559 to $75,029, $62,505 to $61,043 and $68,567 to $97,771. The displayed rating reached 993.8, up from 844.6 for 1.23.0.
+
+The second loss confirms the remaining scale gap. The opponent bought all four quadrants by day 12, reached 90 productive assets and 18 animals, and scored $97,771. Version 1.24.0 held 75 tiles, peaked at 60 productive assets and carried 14 animals. The opponent completed 37.6% work with 49.8% movement and 251 pickups. Version 1.24.0 completed 33.8% work with 52.3% movement and 395 pickups. The opponent accepted 98 crop deaths but protected animal service, with 2.2% missed feed and 2.7% missed care. This is a different economic policy, not a small routing correction.
+
+The next large experiment must join three decisions in one rolling plan: early crop and animal investment, land timing, and the daily supply route. It must score both our cash and the opponent's price response. A fixed crop calendar, static asset cap, or global pickup rule does not meet this requirement.

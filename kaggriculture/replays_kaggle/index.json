@@ -1,4 +1,468 @@
 {
+  "103754538": {
+    "episode": 103754538,
+    "file": "episode-103754538-replay.json.gz",
+    "rewards": [
+      77645.0,
+      58339.0
+    ],
+    "seed": 279725981,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Miz",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "103819279": {
+    "episode": 103819279,
+    "file": "episode-103819279-replay.json.gz",
+    "rewards": [
+      33720.0,
+      69429.0
+    ],
+    "seed": 478652620,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "Violet Notes"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "103989198": {
+    "episode": 103989198,
+    "file": "episode-103989198-replay.json.gz",
+    "rewards": [
+      88419.0,
+      74397.0
+    ],
+    "seed": 2034942732,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "mech_39",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104118573": {
+    "episode": 104118573,
+    "file": "episode-104118573-replay.json.gz",
+    "rewards": [
+      99032.0,
+      74093.0
+    ],
+    "seed": 1024635635,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "Julian Kerignard"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104299442": {
+    "episode": 104299442,
+    "file": "episode-104299442-replay.json.gz",
+    "rewards": [
+      112779.0,
+      111413.0
+    ],
+    "seed": 197042844,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "lxh unbound",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104319289": {
+    "episode": 104319289,
+    "file": "episode-104319289-replay.json.gz",
+    "rewards": [
+      105314.0,
+      109324.0
+    ],
+    "seed": 338731759,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Paul Pawletta",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104321703": {
+    "episode": 104321703,
+    "file": "episode-104321703-replay.json.gz",
+    "rewards": [
+      85830.0,
+      76221.0
+    ],
+    "seed": 1113444739,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "H\u01b0ng Tr\u1ea7n",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104464453": {
+    "episode": 104464453,
+    "file": "episode-104464453-replay.json.gz",
+    "rewards": [
+      89391.0,
+      73731.0
+    ],
+    "seed": 1902331244,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "nya654nya",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104469040": {
+    "episode": 104469040,
+    "file": "episode-104469040-replay.json.gz",
+    "rewards": [
+      57256.0,
+      91835.0
+    ],
+    "seed": 974103459,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "WBF_USA_NYC"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104472946": {
+    "episode": 104472946,
+    "file": "episode-104472946-replay.json.gz",
+    "rewards": [
+      124084.0,
+      106019.0
+    ],
+    "seed": 222641361,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "linyifangzhenshuai",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104485027": {
+    "episode": 104485027,
+    "file": "episode-104485027-replay.json.gz",
+    "rewards": [
+      108208.0,
+      90453.0
+    ],
+    "seed": 1486188303,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Clement Ling",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104485770": {
+    "episode": 104485770,
+    "file": "episode-104485770-replay.json.gz",
+    "rewards": [
+      127447.0,
+      127922.0
+    ],
+    "seed": 662721198,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "TakahiroHon"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104495351": {
+    "episode": 104495351,
+    "file": "episode-104495351-replay.json.gz",
+    "rewards": [
+      80695.0,
+      114872.0
+    ],
+    "seed": 723518826,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "BorisV"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104500196": {
+    "episode": 104500196,
+    "file": "episode-104500196-replay.json.gz",
+    "rewards": [
+      116277.0,
+      121424.0
+    ],
+    "seed": 83138459,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Oblivix",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104501707": {
+    "episode": 104501707,
+    "file": "episode-104501707-replay.json.gz",
+    "rewards": [
+      50809.0,
+      53589.0
+    ],
+    "seed": 1090366893,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Ryan Triplett",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104502438": {
+    "episode": 104502438,
+    "file": "episode-104502438-replay.json.gz",
+    "rewards": [
+      45023.0,
+      40903.0
+    ],
+    "seed": 1357202620,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "Roland Luethy"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104532848": {
+    "episode": 104532848,
+    "file": "episode-104532848-replay.json.gz",
+    "rewards": [
+      49580.0,
+      84814.0
+    ],
+    "seed": 301682688,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "Will"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104541934": {
+    "episode": 104541934,
+    "file": "episode-104541934-replay.json.gz",
+    "rewards": [
+      24762.0,
+      62921.0
+    ],
+    "seed": 244649248,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "\u03b1\u03af\u03bd\u03b9\u03b3\u03bc\u03b1"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104549292": {
+    "episode": 104549292,
+    "file": "episode-104549292-replay.json.gz",
+    "rewards": [
+      125139.0,
+      152470.0
+    ],
+    "seed": 1402703264,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "straw_Yu"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104552780": {
+    "episode": 104552780,
+    "file": "episode-104552780-replay.json.gz",
+    "rewards": [
+      65003.0,
+      88815.0
+    ],
+    "seed": 1514138904,
+    "steps": 720,
+    "submission": 55763388,
+    "teams": [
+      "Marcin Skalski",
+      "Rojiomote"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104564390": {
+    "episode": 104564390,
+    "file": "episode-104564390-replay.json.gz",
+    "rewards": [
+      70646.0,
+      71304.0
+    ],
+    "seed": 0,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_VALIDATION"
+  },
+  "104564529": {
+    "episode": 104564529,
+    "file": "episode-104564529-replay.json.gz",
+    "rewards": [
+      55048.0,
+      73465.0
+    ],
+    "seed": 185232149,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Paarth Patel",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104565063": {
+    "episode": 104565063,
+    "file": "episode-104565063-replay.json.gz",
+    "rewards": [
+      115667.0,
+      58192.0
+    ],
+    "seed": 502253221,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "Time to Win"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104565354": {
+    "episode": 104565354,
+    "file": "episode-104565354-replay.json.gz",
+    "rewards": [
+      117559.0,
+      75029.0
+    ],
+    "seed": 1308891506,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "misaki"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104565804": {
+    "episode": 104565804,
+    "file": "episode-104565804-replay.json.gz",
+    "rewards": [
+      116933.0,
+      70429.0
+    ],
+    "seed": 875180041,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "zzx Hee"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104566211": {
+    "episode": 104566211,
+    "file": "episode-104566211-replay.json.gz",
+    "rewards": [
+      78880.0,
+      70868.0
+    ],
+    "seed": 1365700340,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "nuggettttt",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104566654": {
+    "episode": 104566654,
+    "file": "episode-104566654-replay.json.gz",
+    "rewards": [
+      86045.0,
+      79650.0
+    ],
+    "seed": 184782185,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "Tam1m"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104567124": {
+    "episode": 104567124,
+    "file": "episode-104567124-replay.json.gz",
+    "rewards": [
+      68567.0,
+      97771.0
+    ],
+    "seed": 1492996992,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "yuto083"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104567524": {
+    "episode": 104567524,
+    "file": "episode-104567524-replay.json.gz",
+    "rewards": [
+      62505.0,
+      61043.0
+    ],
+    "seed": 1036447724,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "Yuyajk"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "94617873": {
     "episode": 94617873,
     "file": "episode-94617873-replay.json.gz",
