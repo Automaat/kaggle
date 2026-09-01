@@ -3843,3 +3843,29 @@ The second loss confirms the remaining scale gap. The opponent bought all four q
 The next three losses show the same policy gap without a fourth quadrant. Their winners used 75 tiles but held about 73 productive assets on days 12 to 18, against 54 to 64 for 1.24.0. They completed 38.6% work with 44.3% movement and only 142 pickups per game. Version 1.24.0 completed 33.5% work with 52.8% movement and 405 pickups. The winners planted 181 times against 120, harvested 366 times against 329, and intentionally missed 38.4% of watering. The largest immediate target is therefore supply movement and selective watering, followed by a rolling asset admission plan that fills the released capacity.
 
 The next large experiment must join three decisions in one rolling plan: early crop and animal investment, land timing, and the daily supply route. It must score both our cash and the opponent's price response. A fixed crop calendar, static asset cap, or global pickup rule does not meet this requirement.
+
+## Round 55 adaptive capacity profile
+
+Status: selected `round55_1_joint_capacity` as the next candidate. It is not a release.
+
+The current public games confirmed that safe watering is the main work limit. A strict policy keeps urgent water and production-day water that gives a yield bonus. It skips other safe water. The saved work supports four more plants in the day-11 to day-13 compounding group.
+
+The global policy was not safe. It raised own score by $10,284 on the newest 12 public replay opponents. It then scored -$720 +/- $853 on 20 fresh paired seeds. Fertilizer pickup batches, fast-opponent asset rules and hard task bundles also failed. These paths are not in the selected source.
+
+A day-3 opponent profile separated the public policy groups. The selected rule activates strict water and 16 extra plant slots only when visible opponent cash is at most $213.50. It keeps the 1.24.0 policy for a richer opponent. The rule is active only when the configured target is at least 75 tiles.
+
+| Gate | Candidate | 1.24.0 | Change |
+|:---|---:|---:|---:|
+| Older 20 public wins | 11 | 11 | 0 |
+| Older 20 public score | $93,763 | $94,106 | -$343 |
+| Older 20 match margin | $5,595 | $2,243 | +$3,352 |
+| Newest 12 public wins | 7 | 7 | 0 |
+| Newest 12 public score | $95,569 | $84,143 | +$11,426 |
+| Newest 12 match margin | $22,658 | $10,809 | +$11,849 |
+| All 32 public wins | 18 | 18 | 0 |
+| All 32 public score | $94,440 | $90,370 | +$4,071 |
+| All 32 match margin | $11,993 | $5,455 | +$6,538 |
+
+Twenty fresh mirror pairs scored $0 +/- $0 because the selector kept the control policy. A ten-pair 50-tile gate also scored $0 +/- $0. The 21-opponent regression pool kept 409 wins in 420 games and raised mean own score by $318 per opponent. No game failed.
+
+The selected source contains only the day-3 profile, selective water rule and conditional four-plant increase. The final source reproduced every score from the tested profile before rejected experiment paths were removed. Seven focused tests pass.
