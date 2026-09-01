@@ -68,7 +68,7 @@ The local champion is `agents_1.0.x/v1_24_0_market_profile`. It keeps the bridge
 
 The fresh confirmation against Round 51 used 100 paired seeds. Version 1.24.0 scored **+$186 +/- $181**, with a lower 95% bound of $5 and no failures. The 50-tile regression was exact. The regression pool won 208 of 210 games.
 
-The newest 20 public games from 1.23.0 exposed a 5/20 win rate and a $79,128 mean score. Replacing 1.23.0 on the same seeds, seats and recorded opponent actions with 1.24.0 raised this to 11/20 wins and a $94,106 mean score. Own score rose by $14,977 and match margin rose by $16,456. The first eight real 1.24.0 public games produced six wins, a $88,951 mean score and a +$16,946 mean margin. Its displayed rating reached 993.8, up from 844.6 for 1.23.0.
+The newest 20 public games from 1.23.0 exposed a 5/20 win rate and a $79,128 mean score. Replacing 1.23.0 on the same seeds, seats and recorded opponent actions with 1.24.0 raised this to 11/20 wins and a $94,106 mean score. Own score rose by $14,977 and match margin rose by $16,456. The first 12 real 1.24.0 public games produced seven wins, a $84,143 mean score and a +$10,809 mean margin. Its displayed rating reached 993.8 before it settled at 907.3, still above 844.6 for 1.23.0.
 
 The submitted file is byte-identical to `agents_1.0.x/v1_24_0_main_submit.py`. Its SHA-256 is `772d9607cb757fa3850351d9a5cce2c2cb6e6424b1f6ea60a02dda7df4e79970`. The archive SHA-256 is `8d79e12a392e3c5d7dbf5d84f497020dd8fa345c2d3f3776438f0956d8fa0dbf`. Package and single-file validation each compared 14,380 actions with no mismatch or failure. The full suite has 443 passing tests.
 

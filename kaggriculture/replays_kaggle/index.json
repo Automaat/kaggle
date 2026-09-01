@@ -463,6 +463,70 @@
     ],
     "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
   },
+  "104567989": {
+    "episode": 104567989,
+    "file": "episode-104567989-replay.json.gz",
+    "rewards": [
+      83357.0,
+      99834.0
+    ],
+    "seed": 141704955,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Malte Bories",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104568447": {
+    "episode": 104568447,
+    "file": "episode-104568447-replay.json.gz",
+    "rewards": [
+      49348.0,
+      63433.0
+    ],
+    "seed": 22674391,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "Sanskar Omar"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104568870": {
+    "episode": 104568870,
+    "file": "episode-104568870-replay.json.gz",
+    "rewards": [
+      94461.0,
+      91404.0
+    ],
+    "seed": 1716096020,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Prajwal Dongre",
+      "Marcin Skalski"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
+  "104569337": {
+    "episode": 104569337,
+    "file": "episode-104569337-replay.json.gz",
+    "rewards": [
+      57523.0,
+      62715.0
+    ],
+    "seed": 1066092438,
+    "steps": 720,
+    "submission": 55942705,
+    "teams": [
+      "Marcin Skalski",
+      "Ztr0"
+    ],
+    "type": "EpisodeType.EPISODE_TYPE_PUBLIC"
+  },
   "94617873": {
     "episode": 94617873,
     "file": "episode-94617873-replay.json.gz",
