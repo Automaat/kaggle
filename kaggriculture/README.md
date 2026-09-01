@@ -68,7 +68,7 @@ The local champion is `agents_1.0.x/v1_25_0_adaptive_capacity`. It keeps the 1.2
 
 Across 32 public replay opponents, version 1.25.0 kept 18 wins, raised own score by $4,071 and raised match margin by $6,538 against 1.24.0. On the newest 12 games, own score rose by $11,426. Twenty fresh mirror pairs and the 50-tile gate were exact. The 21-opponent regression pool kept 409 wins in 420 games and raised mean own score by $318 per opponent.
 
-The submitted single-file candidate is `agents_1.0.x/v1_25_0_main_submit.py`. Its SHA-256 is `fe8b0f27f8ee6776962424d3324e355340ed87420fdc8559028e464e3030555f`. The archive SHA-256 is `f80f8562dc9f3cc7e8d087eba6dd127955933c114eb7b86e79e81e05f7c27782`. Archive and single-file validation each compared 14,380 actions with no mismatch or failure. Decision p99 was below 19 ms. The full suite has 450 passing tests.
+The submitted single-file candidate is `agents_1.0.x/v1_25_0_main_submit.py`. Its SHA-256 is `fe8b0f27f8ee6776962424d3324e355340ed87420fdc8559028e464e3030555f`. The archive SHA-256 is `f80f8562dc9f3cc7e8d087eba6dd127955933c114eb7b86e79e81e05f7c27782`. Archive and single-file validation each compared 14,380 actions with no mismatch or failure. Decision p99 was below 19 ms. The full suite has 450 passing tests. Kaggle submission 55945804 completed validation.
 
 ## Previous release (1.24.0)
 
