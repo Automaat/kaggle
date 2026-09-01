@@ -20,7 +20,7 @@ uv run python tools/bandit.py --grid KAGG_LAND=1,2 --floor 40
 uv run python tools/trace.py main.py starter 42
 uv run python tools/labour.py main.py champion
 uv run python tools/scorecard.py champion champion --seeds 10 --output /tmp/scorecard.json
-uv run python tools/package_agent.py agents_1.0.x/v1_24_0_market_profile /tmp/agent.tar.gz --stage 54 --candidate 1.24.0
+uv run python tools/package_agent.py agents_1.0.x/v1_25_0_adaptive_capacity /tmp/agent.tar.gz --stage 55 --candidate 1.25.0
 uv run python tools/equivalence.py /tmp/agent.tar.gz --seeds 100
 uv run pytest -q tests/
 ```
@@ -60,17 +60,19 @@ Agents follow semantic versioning. `0.N.0` is the historical line: one minor per
 
 A **major** bump means the strategy itself changed, not that it was tuned. 1.0.0 is the first such change: the farm buys a quadrant, staffs it with 12 hands and runs a larger herd, which no amount of tuning had ever made pay. It comes from measuring the labour cost of a tile and from 26 real ladder replays, not from another self-play sweep.
 
-1.24.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
+1.25.0 uses the package artifact format developed on the Agent 2 branch but remains in the 1.x release line. The immutable source directory and deterministic tar archive carry the same version.
 
-## Current agent (1.24.0)
+## Current agent (1.25.0)
 
-The local champion is `agents_1.0.x/v1_24_0_market_profile`. It keeps the bridge and depot policy, reserves late wheat and fertilizer pickups, and selects one of two water policies from the opponent's visible day-1 cash. The selected policy remains fixed for the game.
+The local champion is `agents_1.0.x/v1_25_0_adaptive_capacity`. It keeps the 1.24.0 market profile. On day 3, it checks visible opponent cash. Against a low-cash opponent, it skips safe water that gives no yield bonus and permits four more plants in the early compounding group. The change is active only for a target of at least 75 tiles.
 
-The fresh confirmation against Round 51 used 100 paired seeds. Version 1.24.0 scored **+$186 +/- $181**, with a lower 95% bound of $5 and no failures. The 50-tile regression was exact. The regression pool won 208 of 210 games.
+Across 32 public replay opponents, version 1.25.0 kept 18 wins, raised own score by $4,071 and raised match margin by $6,538 against 1.24.0. On the newest 12 games, own score rose by $11,426. Twenty fresh mirror pairs and the 50-tile gate were exact. The 21-opponent regression pool kept 409 wins in 420 games and raised mean own score by $318 per opponent.
 
-The newest 20 public games from 1.23.0 exposed a 5/20 win rate and a $79,128 mean score. Replacing 1.23.0 on the same seeds, seats and recorded opponent actions with 1.24.0 raised this to 11/20 wins and a $94,106 mean score. Own score rose by $14,977 and match margin rose by $16,456. The first 12 real 1.24.0 public games produced seven wins, a $84,143 mean score and a +$10,809 mean margin. Its displayed rating reached 993.8 before it settled at 907.3, still above 844.6 for 1.23.0.
+The submitted single-file candidate is `agents_1.0.x/v1_25_0_main_submit.py`. Its SHA-256 is `fe8b0f27f8ee6776962424d3324e355340ed87420fdc8559028e464e3030555f`. The archive SHA-256 is `f80f8562dc9f3cc7e8d087eba6dd127955933c114eb7b86e79e81e05f7c27782`. Archive and single-file validation each compared 14,380 actions with no mismatch or failure. Decision p99 was below 19 ms. The full suite has 450 passing tests.
 
-The submitted file is byte-identical to `agents_1.0.x/v1_24_0_main_submit.py`. Its SHA-256 is `772d9607cb757fa3850351d9a5cce2c2cb6e6424b1f6ea60a02dda7df4e79970`. The archive SHA-256 is `8d79e12a392e3c5d7dbf5d84f497020dd8fa345c2d3f3776438f0956d8fa0dbf`. Package and single-file validation each compared 14,380 actions with no mismatch or failure. The full suite has 443 passing tests.
+## Previous release (1.24.0)
+
+Version 1.24.0 introduced the opponent-aware market profile. The first 12 public games produced seven wins, an $84,143 mean score and a +$10,809 mean margin. Its displayed rating reached 993.8 before it settled at 907.3. The submitted file SHA-256 is `772d9607cb757fa3850351d9a5cce2c2cb6e6424b1f6ea60a02dda7df4e79970`.
 
 ## Previous release (1.23.0)
 
@@ -166,5 +168,5 @@ The plan for the next version is [agents_1.0.x/PLAN.md](agents_1.0.x/PLAN.md), a
 ## Submit
 
 ```bash
-uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_24_0_main_submit.py -m "1.24.0 opponent-aware market profile"
+uv run kaggle competitions submit kaggriculture -f agents_1.0.x/v1_25_0_main_submit.py -m "1.25.0 adaptive capacity profile"
 ```

@@ -3846,7 +3846,7 @@ The next large experiment must join three decisions in one rolling plan: early c
 
 ## Round 55 adaptive capacity profile
 
-Status: selected `round55_1_joint_capacity` as the next candidate. It is not a release.
+Status: accepted for local release 1.25.0.
 
 The current public games confirmed that safe watering is the main work limit. A strict policy keeps urgent water and production-day water that gives a yield bonus. It skips other safe water. The saved work supports four more plants in the day-11 to day-13 compounding group.
 
@@ -3869,3 +3869,5 @@ A day-3 opponent profile separated the public policy groups. The selected rule a
 Twenty fresh mirror pairs scored $0 +/- $0 because the selector kept the control policy. A ten-pair 50-tile gate also scored $0 +/- $0. The 21-opponent regression pool kept 409 wins in 420 games and raised mean own score by $318 per opponent. No game failed.
 
 The selected source contains only the day-3 profile, selective water rule and conditional four-plant increase. The final source reproduced every score from the tested profile before rejected experiment paths were removed. Seven focused tests pass.
+
+The release source is `agents_1.0.x/v1_25_0_adaptive_capacity`. Archive and single-file validation each compared 14,380 actions with no mismatch or failure. Decision p99 was below 19 ms. The full suite passed 450 tests. The single-file SHA-256 is `fe8b0f27f8ee6776962424d3324e355340ed87420fdc8559028e464e3030555f`. The archive SHA-256 is `f80f8562dc9f3cc7e8d087eba6dd127955933c114eb7b86e79e81e05f7c27782`.

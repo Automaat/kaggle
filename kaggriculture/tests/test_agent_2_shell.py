@@ -273,8 +273,8 @@ def test_release_archive_is_deterministic(tmp_path):
     assert manifest["stage"] == "49"
 
 
-def test_champion_alias_uses_market_profile():
-    assert CHAMPION == "agents_1.0.x/v1_24_0_market_profile"
+def test_champion_alias_uses_adaptive_capacity():
+    assert CHAMPION == "agents_1.0.x/v1_25_0_adaptive_capacity"
 
 
 def test_release_contains_depot_scheduler():
